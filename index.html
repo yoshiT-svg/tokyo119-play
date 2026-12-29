@@ -4397,6 +4397,19 @@ html[lang="en"] .np .rec dl {
 @media (min-width:700px){#guideTabs{grid-template-columns:repeat(8,1fr)}}
 .gtb.nw td:last-child{white-space:nowrap}.gtb.hf{table-layout:fixed}.gtb td em{font-style:normal;font-weight:800;color:#ffc94d;white-space:nowrap}
 .gtb.hf td{white-space:normal!important}
+
+/* ===== 監査後の配置直し：コンボの札・お知らせ・速度計・地区名・窓口・最初から */
+#combo{position:absolute;right:calc(146px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));padding:4px 10px;border-radius:8px;background:rgba(70,30,4,.82);color:#ffb74d;font-size:13px;font-weight:900;line-height:1.35;text-align:center;white-space:nowrap}#combo:empty{display:none}#combo small{display:block;font-size:10px;font-weight:700;color:#ffe0b2;font-variant-numeric:tabular-nums}
+#site{align-items:center;justify-content:center}#site .panel{height:auto}.sitep .sts{font-size:13px;line-height:1.6}
+.mpanel>#reset119{display:block!important;width:100%;min-height:44px;margin-top:14px;font-size:13px;opacity:.8}.mpanel>#reset119[hidden]{display:none!important}#reset119.arm{opacity:1;background:#a3160c!important;color:#fff!important}
+@media (min-width:561px){#hud:has(#gauge:not([style*="none"])) #msg{bottom:calc(96px + env(safe-area-inset-bottom))!important}#hud:has(#gauge:not([style*="none"])) :is(#toast119,#capBar){bottom:calc(94px + env(safe-area-inset-bottom))}#hud:has(#gauge:not([style*="none"])):has(#toast119:not([hidden]),#capBar:not([hidden])) #msg{bottom:calc(158px + env(safe-area-inset-bottom))!important}body.sus #area{top:calc(142px + env(safe-area-inset-top))}}
+@media (max-width:560px){#combo{right:calc(10px + env(safe-area-inset-right));top:calc(160px + env(safe-area-inset-top))}
+#hud:has(#fpan:not([hidden])) #guide{top:calc(276px + env(safe-area-inset-top))!important}#hud:has(#fpan:not([hidden])) #msg{top:calc(318px + env(safe-area-inset-top))!important}
+#hud:has(#capBar:not([hidden])) #msg{top:calc(384px + env(safe-area-inset-top))!important}#hud:has(#capBar:not([hidden])) #banner{top:calc(440px + env(safe-area-inset-top))!important}}
+@media (min-width:561px) and (max-height:480px){#hud:has(#fpan:not([hidden])) #banner{top:calc(136px + env(safe-area-inset-top))}#hud:has(#capBar:not([hidden])):has(#toast119:not([hidden])) #toast119{bottom:calc(130px + env(safe-area-inset-bottom))}#hud:has(#capBar:not([hidden])):has(#toast119:not([hidden])) #msg{display:none}}
+@media (max-width:560px){#toast119{bottom:auto!important;top:calc(494px + env(safe-area-inset-top))}.mpanel>#reset119{margin-bottom:44px}}
+.sitep .srow .big{font-size:15px;letter-spacing:.02em;padding-left:8px;padding-right:8px}
+#area small{display:block;font-size:11px;font-weight:700;letter-spacing:.02em;margin-top:2px}
 </style>
 </head>
 <body>
@@ -4404,7 +4417,7 @@ html[lang="en"] .np .rec dl {
 <div id="vig"></div>
 <div id="hud">
   <div id="tl">
-    <div class="rk"><span id="rank">巡査</span><b id="score">0</b><span class="u">pt</span><span id="combo"></span></div>
+    <div class="rk"><span id="rank">巡査</span><b id="score">0</b><span class="u">pt</span></div>
     <div class="br"><span class="k">HP</span><div class="bar hp"><i id="hpLag"></i><i id="hpbar"></i></div><b id="hpn">100</b></div>
     <div class="br" id="susRow" hidden><span class="k">疑惑</span><div class="bar s"><i id="susbar"></i></div><b id="susn"></b></div>
     <div id="armor" class="sm"></div>
@@ -4412,10 +4425,10 @@ html[lang="en"] .np .rec dl {
     <div class="br"><span class="k" id="wname">🔫 拳銃</span><b id="ammo">12/12</b></div>
     <div class="br"><span class="k" id="secK">治安</span><div class="bar s"><i id="secbar"></i></div><b id="secn">80%</b></div>
     <div id="stats" class="sm"></div>
-    <div id="tlBtns"><button id="pauseBtn" class="hb" aria-label="一時停止"><svg class="ico" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg></button><button id="viewBtn" class="hb">🎥</button><button id="offBtn" class="hb" hidden title="非番（勤務終了）"><svg class="ico" viewBox="0 0 24 24"><path d="M5 4v16M5 5h12l-2.5 4L17 13H5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>非番</button></div>
+    <div id="tlBtns"><button id="pauseBtn" class="hb" aria-label="一時停止"><svg class="ico" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg></button><button id="viewBtn" class="hb">🎥</button><button id="offBtn" class="hb" hidden title="勤務を終える"><svg class="ico" viewBox="0 0 24 24"><path d="M5 4v16M5 5h12l-2.5 4L17 13H5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>終了</button></div>
   </div>
   <div id="guide"><div id="garrow">↑</div><div><div id="gtext">110番を待機中</div><div id="gsub"></div></div></div>
-  <div id="fpan" hidden><div id="fpT"></div><div class="fr"><span>火</span><i><u id="fpF"></u></i></div><div class="fr"><span>建物</span><i><u id="fpS"></u></i><em id="fpD"></em></div><div class="fr" id="fpTk" hidden><span>水</span><i><u id="fpK"></u></i><em id="fpKn"></em></div><div id="fpV"></div><div id="fpWb"><div id="fpW">➤</div><small id="fpWn"></small></div></div><div id="apan" hidden><div id="apT"></div><div class="fr"><span>容体</span><i><u id="apH"></u></i><em id="apHn"></em></div><div class="fr" id="apAr"><span>処置</span><i><u id="apA"></u></i><em id="apAn"></em></div><div class="fr" id="apKr" hidden><span>気絶</span><i><u id="apK"></u></i><em id="apKn"></em></div><div id="apV"></div></div><div id="rhy" hidden><canvas id="rhyC" width="240" height="240"></canvas><b id="rhyT"></b></div><div id="capBar" hidden></div><div id="toast119" hidden></div><div id="award119" hidden></div><div id="invBar" hidden></div>
+  <div id="fpan" hidden><div id="fpT"></div><div class="fr"><span>火</span><i><u id="fpF"></u></i></div><div class="fr"><span>建物</span><i><u id="fpS"></u></i><em id="fpD"></em></div><div class="fr" id="fpTk" hidden><span>水</span><i><u id="fpK"></u></i><em id="fpKn"></em></div><div id="fpV"></div><div id="fpWb"><div id="fpW">➤</div><small id="fpWn"></small></div></div><div id="apan" hidden><div id="apT"></div><div class="fr"><span>容体</span><i><u id="apH"></u></i><em id="apHn"></em></div><div class="fr" id="apAr"><span>処置</span><i><u id="apA"></u></i><em id="apAn"></em></div><div class="fr" id="apKr" hidden><span>気絶</span><i><u id="apK"></u></i><em id="apKn"></em></div><div id="apV"></div></div><div id="rhy" hidden><canvas id="rhyC" width="240" height="240"></canvas><b id="rhyT"></b></div><div id="combo"></div><div id="capBar" hidden></div><div id="toast119" hidden></div><div id="award119" hidden></div><div id="invBar" hidden></div>
   <div id="incList"></div>
   <div id="misBox" hidden></div><div id="killLog"></div><div id="chain"></div>
   <div id="area"></div><div id="msg"></div><div id="banner"></div><div id="wasted">救急搬送</div><canvas id="gauge"></canvas>
@@ -4455,7 +4468,7 @@ html[lang="en"] .np .rec dl {
     <div id="asel"></div>
     <div class="sect" id="secDiff">DIFFICULTY / 難易度</div><div id="diffSel"><button data-d="easy">イージー</button><button data-d="normal">ノーマル</button><button data-d="hard">ハード</button></div><div id="diffInfo"></div>
     <div id="startWrap"><button class="b big" id="startBtn">▶ 出勤</button><button class="b" id="restartBtn" hidden>🆕 最初から<small>巡査から</small></button><button class="b" id="offMBtn" hidden>🏁 非番（勤務終了）</button><button class="b" id="quitBtn" hidden>🏠 記録せずにホームへ</button></div><button class="b" id="off119" hidden>🏁 勤務を終える</button><div id="g119"><button class="b" id="help119">📖 遊び方</button><button class="b" id="rank119">⬆ 階級の解説</button></div><div id="p119b"><div class="s119">乗る車両</div><div id="v119"></div><div class="s119">設定</div></div>
-    <div class="opts"><button class="b" id="viewMBtn">視点</button><button class="b" id="todBtn">時間帯</button><button class="b" id="qBtn">画質</button><button class="b" id="sndBtn">音</button><button class="b" id="ctrlBtn">操作</button><button class="b" id="sensBtn">ハンドル感度</button><button class="b" id="wxBtn">天気</button><button class="b" id="hapBtn">振動</button><button class="b" id="plockBtn">FPSマウス</button><button class="b" id="fsBtn">⛶ 全画面</button><button class="b" id="langBtn">🌐 言語：日本語</button></div>
+    <div class="opts"><button class="b" id="viewMBtn">視点</button><button class="b" id="todBtn">時間帯</button><button class="b" id="qBtn">画質</button><button class="b" id="sndBtn">音</button><button class="b" id="ctrlBtn">操作</button><button class="b" id="sensBtn">ハンドル感度</button><button class="b" id="wxBtn">天気</button><button class="b" id="hapBtn">振動</button><button class="b" id="plockBtn">FPSマウス</button><button class="b" id="fsBtn">⛶ 全画面</button><button class="b" id="langBtn">🌐 言語：日本語</button></div><button class="b" id="reset119" hidden></button>
     <details id="mDetails">
       <summary>くわしい説明（全部）</summary>
       <div data-i18n-html>
@@ -4573,7 +4586,7 @@ html[lang="en"] .np .rec dl {
 <script>
 (()=>{
 'use strict';
-const BUILD_ID='3252cb4c58';window.__BUILD=BUILD_ID;
+const BUILD_ID='3d20ff8258';window.__BUILD=BUILD_ID;
 // 共通の土台：DOM参照・保存(store)・乱数(RR)・数学ヘルパー
 const $ = id => document.getElementById(id);
 const cv = $('c');
@@ -4898,7 +4911,7 @@ function i18nRefresh() {
   $('msg').innerHTML = '';
   $('banner').innerHTML = '';
   const off = $('offBtn');
-  if (!off.querySelector('svg')) off.textContent = T_('🏁 非番');
+  if (!off.querySelector('svg')) off.textContent = '🏁 終了';
   $('fsBtn').textContent = isFS() ? T_('⛶ 全画面解除') : T_('⛶ 全画面');
   refreshMenu();
   if (G.started) {
@@ -9313,7 +9326,8 @@ Object.assign(WPN, {
 });
 WPN.rocket.cd = 2;
 FOOTW.length = 0;
-FOOTW.push('wgun', 'hose', 'pee', 'rocket');
+FOOTW.push('wgun', 'hose', 'pee', 'rocket', 'rifle');
+WPN.rifle.sn = 'ライフル';
 // 車両ごとの放水：bgun 消防バイク・foam 大型化学車の泡・lcannon はしご車の先の放水銃
 Object.assign(WPN, {
   bgun: { n: '小型放水銃', sn: '放水銃', ic: '🏍', water: 1, cd: 0.033, v: 390, n1: 2, pw: 0.0072, R: 32, rng: 300, cone: 3.2, ex: 0, sp: 0.02, dr: 3.6, inf: 0, veh: 0, aw: 0, tier: 0 },
@@ -9379,7 +9393,7 @@ const AIDV = ['bscoot', 'amb', 'sbike', 'scar', 'limo'];
 for (const k of [...FIREV, ...AIDV]) VEH[k].max0 = VEH[k].max;
 // 処置：soft ふつうの処置・rough 荒療治。gain は「応急処置」の進み（患者の状態ごと）
 const FOOT_FIRE = FOOTW.slice(),
-  FOOT_AID = ['cpr', 'breath', 'aed', 'lariat', 'dkick', 'pile'];
+  FOOT_AID = ['cpr', 'breath', 'aed', 'lariat', 'dkick', 'pile', 'rifle'];
 const MV0 = { aid: 1, cd: 0, rng: 60, ex: 0, inf: 0, veh: 0, aw: 0, tier: 0 };
 Object.assign(WPN, {
   cpr: { ...MV0, n: '心臓マッサージ', sn: '心マ', ic: '🫀', btn: '押す', soft: 1 },
@@ -9471,6 +9485,22 @@ const ARMS = {
   sus: 3, // 1件ごとに上がる疑惑
   gap: 4, // 装備中の次の通報までの秒
   far: 1500 // 装備中の通報の距離の上限
+};
+
+// 【調整値】勢力の組員（名前・縄張り・体力・武器・見た目・セリフ・車は config/factions.js の FAC＝警視庁24時と同じ）
+const YAKC = {
+  dmg: 0.5, // 自分が受けるダメージの倍率（警視庁24時の武器の値に掛ける。こちらは素手で戦うので半分）
+  npc: 0.5, // 組員どうしのダメージの倍率（警視庁24時と同じ）
+  pt: [200, 400], // 鎮圧の点：組員・幹部
+  ar: [150, 200], // 手錠で逮捕した時の上乗せ：組員・幹部
+  sp: 76, // 走る速さ
+  see: 420, // 抗争現場の組員が気づいて動き出す距離
+  stay: 25, // 鎮火・搬送のあとに残る秒数
+  hold: 70, // 飛び道具の組員が近づく距離
+  gapP: 0.45, // 自分への攻撃どうしの最短の間隔（一斉に撃たれないように）
+  boss: 0.45, // 抗争現場に幹部がいる割合（縄張りの組だけ）
+  flee: 0.4, // トクリュウが逃げ出す体力の割合
+  fleeR: 600 // 逃げ切られる距離（150m）
 };
 
 // 警察拠点（警視庁本部・警察署・交番）・勢力の拠点（組事務所／アジト）・トクリュウの仮設アジト候補地・第2弾の予約地点
@@ -11885,7 +11915,7 @@ function doAction() {
     const v = nearPV();
     if (v) {
       if (v.spec && v.spec.draw === 'heli' && !v.spec.robot && !heliRankOK()) {
-        showMsg('🚁 ヘリコプターは【' + RANKS[VEH.heli.rk][0] + '】以上で使用可能（チート装備なら階級に関係なく乗れる）', 2.4);
+        showMsg('🚁 ヘリコプターは【' + RANKS[VEH.heli.rk][0] + '】以上で使用可能', 2.4);
         return;
       }
       enterVehicle(v);
@@ -11942,7 +11972,7 @@ function cuffTarget(r) {
   }
   // ヤクザの組員は peds に入っていないので別に走査する。かけられるのは倒れている・ひるみ中の組員だけ（距離は通常と同じ）
   for (const f of YAKZ.list) {
-    if (f.gone || (f.st !== 'down' && !(f.shock > 0))) continue;
+    if (f.gone || f.byNpc || (f.st !== 'down' && !(f.shock > 0))) continue;
     const d = hyp(f.x - p.x, f.y - p.y);
     if (d > R) continue;
     const front = Math.abs(angDiff(p.a, Math.atan2(f.y - p.y, f.x - p.x))) < 1.2;
@@ -12043,7 +12073,7 @@ function exitVehicle() {
   unstickH(player);
   OF.scope = false;
   SND.click();
-  showMsg(T_`🚶 ${v.spec.sn || v.spec.name}を降りた（もう一度 G / アクションで乗る）`, 1.8);
+  showMsg(`🚶 ${v.spec.sn || v.spec.name}を降りた（もう一度${isTouch ? '◎' : 'G'}で乗る）`, 1.8);
   hudExtra();
 }
 function enterVehicle(v) {
@@ -12059,7 +12089,7 @@ function enterVehicle(v) {
   if (v.siren || v.sirenL) OF.siren = true;
   if (v.siren) OF.sirenSnd = true;
   SND.click();
-  showMsg(T_`🚒 ${VEH[k].name}に乗った（G / アクションで降りる）`, 1.6);
+  showMsg(`🚒 ${VEH[k].sn || VEH[k].name}に乗った（${isTouch ? '◎' : 'G'}で降りる）`, 1.6);
   hudExtra();
 }
 // 拠点で車両に乗る（いま乗っている車両は返却）
@@ -14302,6 +14332,7 @@ function misfire(q, src) {
   const inc = incNear(q.x, q.y, 600);
   if (inc) inc.misfire++;
   DUTY.misfire++;
+  if (src.w === 'rifle') rifleCiv(q);
   addSheet(1, src.by === 'car' ? '市民をはねた' : '市民誤射');
   secAdd(-3, q.x, q.y);
   addScore(-300);
@@ -17664,9 +17695,13 @@ function fbBlast(o, x, y, h, w) {
   return r;
 }
 const FBL = { n: 0 }; // 建物に効いた爆発の数
+const lmCore = s => FBS.find(f => f.lm && f.lit && f.st < 4 && Math.abs(s.x - f.o.cx) < 14 && Math.abs(s.y - f.o.cy) < 14 && s.h < Math.max(fbTop(f) * 1.25, f.H) + 40);
 function lmNear(s) {
-  const f = FBS.find(f => f.lm && f.lit && f.st < 4 && s.h < fbTop(f) + 20 && rectDist(s.x, s.y, f.o) < 24);
-  if (f) fbBlastF(f, s.x, s.y, s.h, s.w);
+  const f = FBS.find(f => f.lm && f.lit && f.st < 4 && s.h < fbTop(f) + 20 && (rectDist(s.x, s.y, f.o) < 24 || f.b.solids.some(o => o.lm && rectDist(s.x, s.y, o) < 6)));
+  if (!f) return;
+  // 同じ名所の別の棟に当たった時は、火のある中心へ爆風を届かせる
+  const far = rectDist(s.x, s.y, f.o) >= 24;
+  fbBlastF(f, far ? f.o.cx : s.x, far ? f.o.cy : s.y, s.h, s.w);
 }
 function fbBlastF(f, x, y, h, w) {
   FBL.n++;
@@ -17869,10 +17904,13 @@ function fireDone(inc) {
     cmbM = 1,
     nosp = 0;
   if (!fell) {
-    FIRE.combo = G.time - FIRE.comboT <= 45 ? (FIRE.combo || 0) + 1 : 1;
-    FIRE.comboT = G.time;
-    cmb = FIRE.combo;
-    cmbM = Math.min(2, 1 + 0.1 * (cmb - 1));
+    // 爆破で消した分は、倍率も付かず、コンボの数にも入れない（放水より得にならないように）
+    if (!inc.blastN) {
+      FIRE.combo = G.time - FIRE.comboT <= 45 ? (FIRE.combo || 0) + 1 : 1;
+      FIRE.comboT = G.time;
+      cmb = FIRE.combo;
+      cmbM = Math.min(2, 1 + 0.1 * (cmb - 1));
+    }
     if (inc.blds.length === 1 && !inc.small && inc.blds[0].warned) nosp = 100; // 延焼の前兆が出たのに、燃え移る前に鎮火：延焼阻止ボーナス
     ttlAdd('fire');
   }
@@ -18717,6 +18755,7 @@ const callCfg = () => CALLS.filter(c => c.rk <= curRk()).pop();
 // ===== 勤務の顔ぶれ：通常／夜勤／雨天（勤務開始ごとに決まる。勤務が終わると元の天候・時刻に戻す）
 const WX119 = { mode: 'normal', prev: null };
 function wxRoll() {
+  capEnd();
   if (WX119.prev) {
     // 前の勤務の顔ぶれを一度戻してから引き直す（夜勤のあと通常勤務なのに夜のまま、を防ぐ）
     G.tod = WX119.prev.tod;
@@ -18733,6 +18772,7 @@ function wxRoll() {
   return WX119.mode;
 }
 function wxRestore() {
+  capEnd(); // 首都大火の途中なら、先に大火の夜を解く（逆だと夜のまま残る）
   if (!WX119.prev) return;
   G.tod = WX119.prev.tod;
   G.night = WX119.prev.night;
@@ -18785,24 +18825,28 @@ function sunSpot() {
   }
   return s;
 }
+// 賄賂の条件：裏金がいる・1階級だけ・消防司監まで
+const SUN = { ura: 500, top: 8 };
 function openSun() {
   const k = curRk(),
-    t = Math.min(k + 2, RANKS.length - 1),
+    t = Math.min(k + 1, SUN.top),
     used = !!DUTY.sunN,
-    can = FIRE.duty && !used && k + 2 <= RANKS.length - 1;
+    can = FIRE.duty && !used && k < SUN.top && DARK.ura >= SUN.ura;
   const why = !FIRE.duty
     ? '勤務中だけ使える'
     : used
       ? 'この勤務ではもう賄賂を渡した（1勤務に1回まで）'
-      : k + 2 > RANKS.length - 1
-        ? '残り2階級未満では使えない（二階級特進の行き先がない）'
-        : '';
+      : k >= SUN.top
+        ? `賄賂で上がれるのは${RANKS[SUN.top][0]}まで`
+        : DARK.ura < SUN.ura
+          ? `裏金が足りない（${manN(SUN.ura)}以上が必要。闇病院で手に入る）`
+          : '';
   openPanel(
     { k: 'sun', name: '池袋サンシャイン60' },
     `<div class="sth">💴 池袋サンシャイン60</div><div class="sts">「昇進の話なら、こちらへ。対価は"信用"で払ってもらう」</div>
-<div class="sts">いまの階級 <b>${RANKS[k][0]}</b>${can ? ` → <b>${RANKS[t][0]}</b>（二階級特進）` : ''}</div>
-<div class="sts">代償：疑惑が <b>90%</b> まで上がり、裏金 <b>${manN(DARK.ura)}</b> は全額没収される</div>
-<div class="srow"><button class="b big" id="sunYes"${can ? '' : ' disabled'}>💴 賄賂を渡して二階級特進</button><button class="b big" id="sClose">やめる</button></div>
+<div class="sts">いまの階級 <b>${RANKS[k][0]}</b>${can ? ` → <b>${RANKS[t][0]}</b>` : ''}</div>
+<div class="sts">必要：裏金 <b>${manN(SUN.ura)}</b> 以上。代償：疑惑が <b>90%</b> まで上がり、裏金 <b>${manN(DARK.ura)}</b> は全額没収される</div>
+<div class="srow"><button class="b big" id="sunYes"${can ? '' : ' disabled'}>💴 賄賂を渡して昇進</button><button class="b big" id="sClose">やめる</button></div>
 ${why ? `<div class="sts dim">${why}</div>` : ''}`
   );
   $('sClose').onclick = () => closeSite();
@@ -18820,7 +18864,7 @@ ${why ? `<div class="sts dim">${why}</div>` : ''}`
       toolsRefresh();
       closeSite();
       SND.cash();
-      showBanner('💴 賄賂で二階級特進', RANKS[k][0] + ' → ' + RANKS[t][0] + '（裏金 ' + manN(lost) + ' は没収、疑惑は90%）', '#ffca28');
+      showBanner('💴 賄賂で昇進', RANKS[k][0] + ' → ' + RANKS[t][0] + '（裏金 ' + manN(lost) + ' は没収、疑惑は90%）', '#ffca28');
       hudExtra();
     };
   padFocusFirst($('site'));
@@ -18970,7 +19014,7 @@ function legend119(x, y, S) {
   let u = x;
   ctx.textAlign = 'left';
   ctx.font = '700 10px "Noto Sans JP",sans-serif';
-  for (const [c, t] of [['#e53935', '消防署'], ['#ffffff', '病院'], ['#ff9800', '丼'], ['#9c27b0', '闇病院'], ['#ffd54f', '本部'], ['#ff5722', '■装備庫'], ['#90caf9', '■特別']]) {
+  for (const [c, t] of [['#e53935', '消防署'], ['#ffffff', '病院'], ['#ff9800', '丼'], ['#9c27b0', '闇病院'], ['#ffd54f', '本部'], ['#ff7a30', '◆組'], ['#ff5722', '■装備庫'], ['#90caf9', '■特別']]) {
     ctx.fillStyle = c;
     ctx.beginPath();
     ctx.arc(u + 5, y, 4, 0, 6.3);
@@ -19017,6 +19061,7 @@ function setSide(s) {
   FOOTW.length = 0;
   FOOTW.push(...(s === 'aid' ? FOOT_AID : FOOT_FIRE));
   if (OF.wi >= FOOTW.length || G.started) OF.wi = 0;
+  if (OF.mag.rifle == null) OF.mag.rifle = WPN.rifle.mag;
   toolsRefresh();
 }
 function aidReset() {
@@ -19080,9 +19125,7 @@ function aidStart(kind, near, spot) {
   let fac = null;
   if (vip === 'pol') q.lk = { hd: 'pcap', hc: '#1a1a1a', sk: '#e9c39b', bd: 'suit', c1: '#1b2547', c2: '#161d36', c3: '#d4af37', sc: [1.08, 1.02] };
   else if (vip) {
-    const ks = FAC_KEYS.filter(k => FAC[k].hq),
-      own = facAt(S.x, S.y);
-    fac = ks.includes(own) && RR() < 0.7 ? own : pick(ks);
+    fac = facVip(S.x, S.y);
     q.lk = Object.assign({}, FAC[fac].blk, { it: null });
   }
   if (cond === 'drunk') q.lk = Object.assign({}, q.lk || {}, { hd: 'short', bd: 'suit', c1: '#4a4f5c', c2: '#33363f', c3: '#b0392e', sk: '#f0a58c', hc: '#2a2420', sc: [1, 1] });
@@ -19113,7 +19156,7 @@ function aidStart(kind, near, spot) {
     dist: D.n
   };
   q.inc = inc;
-  inc.who = vip === 'pol' ? '警察幹部' : vip ? FAC[fac].n + 'の' + VIPS[vip].n : C.n + 'の人';
+  inc.who = vip === 'pol' ? '警察幹部' : vip ? FAC[fac].n + 'の' + facBoss(fac, vip) : C.n + 'の人';
   inc.n = vip ? inc.who : ACAUSE[cause].n;
   if (ACAUSE[cause].car) {
     const v = makeNPC('sedan'),
@@ -19130,8 +19173,7 @@ function gangStart() {
   if (!inc) return null;
   inc.cause = 'gang';
   inc.gang = true;
-  inc.n = ACAUSE.gang.n;
-  yakSpawnAt(inc, inc.x, inc.y, 2 + ((RR() * 2) | 0), pick(FAC_KEYS.filter(k => FAC[k].hq)));
+  yakClash(inc); // 縄張りの組 × 乱入した組
   if (RR() < 0.5) {
     // 2人目は近くの歩道に。建物にめり込む場所なら、別の現場として出す
     const cand = { x: inc.x + 34, y: inc.y + 14 };
@@ -19139,7 +19181,7 @@ function gangStart() {
     if (i2) {
       i2.cause = 'gang';
       i2.gang = true;
-      i2.n = ACAUSE.gang.n;
+      i2.n = inc.n;
     }
   }
   return inc;
@@ -19168,8 +19210,8 @@ function aidNext() {
 function aidCall(i) {
   SND.radio();
   if (i.gang) {
-    showBanner('119番 救急（抗争現場）', i.dist + ' ・ ' + i.who + '。組員が襲ってくる', '#ff8a65');
-    showMsg('🐉 抗争の巻き添えだ。患者を手当てして搬送。襲ってくる組員は技で鎮圧（+200pt）・倒せば逮捕（+150pt）もできる', 4.5);
+    showBanner('119番 救急（抗争現場）', i.dist + ' ・ ' + i.n, '#ff8a65');
+    showMsg(`🐉 ${i.n}に巻き込まれた人がいる。手当てして搬送しよう。組員は技で鎮圧できる`, 4.5);
     return;
   }
   showBanner('119番 救急', i.dist + ' ・ ' + i.who, i.q.vip ? '#ce93d8' : '#4dd0e1');
@@ -19365,6 +19407,7 @@ function aidCure(q) {
 }
 // ===== 荒療治：近づく → 当てる
 function roughStart(k) {
+  OF.cw = 'lariat';
   const p = player,
     R = k === 'dkick' ? 135 : k === 'lariat' ? 62 : 26;
   // 相手：患者・警官・記者のうち、向いている方向のいちばん近い人
@@ -20143,6 +20186,7 @@ function foeHit(f, A, pw) {
     cop = f.foe === 'cop',
     yak = f.foe === 'yak';
   f.hp -= k === 'pile' ? 999 : k === 'lariat' ? 55 : 45 + 60 * pw;
+  f.flP = G.time; // 自分にやられた：しばらくは自分をねらう
   if (f.hp > 0) {
     f.shock = 1.1;
     f.flT = G.time;
@@ -20166,6 +20210,10 @@ function foeHit(f, A, pw) {
     showMsg('📷 記者のカメラを壊した！', 2.2);
     return;
   }
+  copDowned();
+}
+// 警官を倒した（技でも銃でも）：相棒がひるむ。2人とも倒せば追ってこない
+function copDowned() {
   for (const m of COP.men) if (foeUp(m)) m.shock = Math.max(m.shock, 1.2); // 相棒がひるむ
   if (COP.men.every(m => !foeUp(m))) {
     COP.left = [...COP.left, ...COP.men];
@@ -20424,50 +20472,15 @@ function copMen(dt, dCar, foot, ps) {
     }
   } else COP.far = 0;
 }
-// ===== ヤクザの拠点火災：ロケットで爆破すると組員が出てくる（sim/fire119.js の fbBlast から呼ばれる）
+// ===== 勢力の組員の一覧（出現と動きは sim/yakuza119.js）
 const YAKZ = { list: [], n: 0, sw: false, done: false }; // list：出てきた組員（foe='yak'）。n：この勤務で鎮圧した数。sw：降車後に一度だけ技へ持ち替える予約。done：鎮圧完了バナーを出したか
-const YAK_PT = 200, // 鎮圧1人の点。既存の目安（抗争の戦闘員の制圧150・救出+300）の間。集団で襲ってくる分、戦闘員より少し上
-  YAK_ARREST_PT = 150, // 倒した組員を手錠で逮捕した時の上乗せ。鎮圧（+200）より小さく、抗争の制圧1人分（150）と同額
-  YAK_DMG = 5, // 組員1発のダメージ（4〜6の中間）
-  YAK_GAP = 0.9; // 1人あたりの攻撃間隔（秒）
-function yakLk(fac) {
-  const F = fac && FAC[fac],
-    L = F ? F.lk : { hd: 'regent', bd: 'sukajan', c1: '#2e7d32', c2: '#1d1d22', c3: '#ffca28', sc: [1, 1] };
-  return Object.assign({}, L, { sk: pick(['#e9c39b', '#f0cfa8', '#d9ab80']), hc: L.hd === 'blond' ? '#e8c34a' : '#151210', it: null });
-}
-// 組員を出す共通処理（拠点火災・抗争現場の複合出動で使う）。出たら一度だけラリアットへ自動で持ち替える
-function yakSpawnAt(inc, x, y, n, fac) {
-  for (let i = 0; i < n; i++) {
-    const a = (i / n) * 6.283 + RR() * 0.8,
-      f = mkFoe('yak', x + Math.cos(a) * (14 + RR() * 10), y + Math.sin(a) * (14 + RR() * 10), yakLk(fac));
-    f.inc = inc;
-    f.atkT = 0.5 + RR() * 0.5;
-    f.dnT = 0;
-    YAKZ.list.push(f);
-  }
-  toolsRefresh();
-  YAKZ.done = false;
-  YAKZ.sw = true; // 出現したら一度だけラリアットへ自動で持ち替える（徒歩なら今すぐ、乗車中なら降車後。yakAutoSwitch）
-  if (player.spec.draw === 'foot') yakAutoSwitch();
-}
-// 拠点火災（ghq）をロケットで爆破した時に呼ばれる。1件につき最大2回まで、1回に3〜4人
-function yakSpawnFrom(inc, o) {
-  if (!inc || inc.done || inc.kind !== 'ghq') return;
-  inc.yakN = (inc.yakN || 0) + 1;
-  if (inc.yakN > 2) return;
-  const pt = inc.pt || { lx: inc.x, ly: inc.y },
-    fac = o && o.site ? o.site.fac : null;
-  yakSpawnAt(inc, pt.lx, pt.ly, 3 + ((RR() * 2) | 0), fac);
-  showBanner('🏚 ヤクザの拠点から組員が出てきた！', '武器はラリアットに持ち替えた。技で鎮圧 +' + YAK_PT + 'pt、倒した組員は手錠で逮捕 +' + YAK_ARREST_PT + 'pt', '#ff8a65');
-  SND.alert();
-}
-// 出現時の自動持ち替え：現在の武器が技でない時だけラリアットに合わせる（自分で切り替えた場合は奪わない。一度きり）
+// 出現時の自動持ち替え：技もライフルも持っていない時だけ、最後に使った方（はじめはライフル）に合わせる。一度きり
 function yakAutoSwitch() {
-  if (!YAKZ.sw) return;
+  if (!YAKZ.sw || !YAKZ.list.some(f => foeUp(f) && !f.wait) || AID.carry || AID.act) return;
   YAKZ.sw = false;
   const cur = FOOTW[OF.wi];
-  if (cur && WPN[cur] && WPN[cur].rough) return; // すでに技を持っている
-  const i = FOOTW.indexOf('lariat');
+  if (cur === 'rifle' || (WPN[cur] && WPN[cur].rough)) return;
+  const i = FOOTW.indexOf(OF.cw === 'lariat' ? 'lariat' : 'rifle');
   if (i < 0) return;
   OF.wi = i;
   OF.rl = 0;
@@ -20475,75 +20488,13 @@ function yakAutoSwitch() {
   G.wSwT = G.time;
   hudExtra();
 }
-// 技で倒した（foeHit から）。疑惑は上げない（正当防衛）
-function yakDown(f) {
-  YAKZ.n++;
-  ttlAdd('subdue');
-  addScore(YAK_PT);
-  floatText(f.x, f.y - 44, '+' + YAK_PT + 'pt', '#ffd54f', true);
-  if (!YAKZ.list.some(foeUp)) {
-    YAKZ.done = true;
-    showBanner('鎮圧完了！', '組員を全員のした（正当防衛：疑惑は上がらない）', '#ffee58');
-  }
-}
-// 倒れている（または ひるんでいる）組員を手錠で逮捕した（sim/onfoot.js の tryCuff から）。鎮圧の点に上乗せ
-function yakArrest(f) {
-  if (!f || f.gone) return;
-  ttlAdd('arrest');
-  f.gone = true;
-  YAKZ.list = YAKZ.list.filter(x => x !== f);
-  addScore(YAK_ARREST_PT);
-  SND.cuff();
-  HAP.play('cuff');
-  floatText(f.x, f.y - 44, '+' + YAK_ARREST_PT + 'pt', '#ffd54f', true);
-  showMsg('🔗 組員を逮捕した！ +' + YAK_ARREST_PT + 'pt', 2.4);
-  if (!YAKZ.list.length && !YAKZ.done) {
-    YAKZ.done = true;
-    showBanner('鎮圧完了！', '組員を全員確保した（正当防衛：疑惑は上がらない）', '#ffee58');
-  }
-  toolsRefresh();
-}
-// 組員の毎フレーム処理（sim/dark119.js の updateDark から updatePress/updateCop と並べて呼ばれる）
-function updateYakz(dt) {
-  const p = player,
-    foot = p.spec.draw === 'foot';
-  if (foot) yakAutoSwitch(); // 乗車中に出現した場合は、降りた時点で一度だけラリアットへ持ち替える
-  for (const f of YAKZ.list) {
-    if (f.gone) continue;
-    if (f.st === 'down') {
-      foeFall(f, dt);
-      f.dnT += dt;
-      if (f.dnT > 7) f.gone = true; // 倒れて7秒で消える（手錠で逮捕しに行く猶予）
-      continue;
-    }
-    if (!f.inc || f.inc.done) {
-      f.gone = true; // 火災が片づいたら撤退
-      continue;
-    }
-    if (AID.act && AID.act.q === f) continue; // 大技でつかまれている間
-    const d = hyp(f.x - p.x, f.y - p.y);
-    if (d > 1100) {
-      f.gone = true;
-      continue;
-    }
-    if (d > 20) foeRun(f, p.x, p.y, 76, dt);
-    else {
-      foeRun(f, f.x, f.y, 0, dt);
-      f.a = wrapA(f.a + clamp(angDiff(f.a, Math.atan2(p.y - f.y, p.x - f.x)), -6 * dt, 6 * dt));
-    }
-    // 殴るのは徒歩の時だけ（乗車中は追跡だけ）
-    f.atkT -= dt;
-    if (foot && d < 24 && f.shock <= 0 && f.atkT <= 0) {
-      f.atkT = YAK_GAP;
-      fireHurt(YAK_DMG, f.x, f.y);
-      floatText(p.x, p.y - 30, pick(['いてっ！', '組員に殴られた！', 'ぐはっ！']), '#ff8a80');
-    }
-  }
-  if (YAKZ.list.some(f => f.gone)) {
-    YAKZ.list = YAKZ.list.filter(f => !f.gone);
-    if (!YAKZ.list.length) YAKZ.sw = false; // 組員がいなくなったら持ち替え予約も消す
-    toolsRefresh();
-  }
+// 組員の点：その場で階級の点と勤務の合計に入れる（addScore は警視庁24時の勤務点なので使わない）
+function yakPts(v) {
+  const r0 = curRk();
+  G.career += v;
+  store.set('career', G.career);
+  if (FIRE.duty) FIRE.shift.pts += v;
+  if (curRk() > r0) rankUpShow();
 }
 // ===== 隊員NPC（相棒）：勤務中についてきて、徒歩の放水を手伝う。複雑なAIは持たず、追従＋放水補助のみ
 const MATE = { list: [] };
@@ -20591,6 +20542,364 @@ function updateMate(dt) {
       }
     }
   });
+}
+
+// 勢力の組員：警視庁24時の9勢力（FAC）をもとに、縄張り・武器・体力・幹部・敵対関係で動く。
+// 出る場所は2つ：拠点の火災（ロケットで爆破すると、その組の組員が出てくる）と、抗争現場（縄張りの組 × 乱入した組）
+const facHQ = k => !!FAC[k].hq;
+// 固定の拠点を持つ、いちばん近い組（トクリュウの地区で組長・幹部が見つかった時など）
+function facNear(x, y) {
+  let b = null,
+    bd = 1e18;
+  for (const k in GHQ) {
+    const d = (GHQ[k].o.cx - x) ** 2 + (GHQ[k].o.cy - y) ** 2;
+    if (d < bd) {
+      bd = d;
+      b = k;
+    }
+  }
+  return b;
+}
+// 要人の組：7割はその土地の組、3割は敵対する組
+function facVip(x, y) {
+  const own = facAt(x, y),
+    k = facHQ(own) ? own : facNear(x, y);
+  return RR() < 0.7 ? k : rivalsOf(k, 4).find(facHQ) || k;
+}
+const facBoss = (fac, vip) => (vip === 'boss' ? KING_T[fac] : FAC[fac].boss);
+function mkYak(fac, boss, x, y, inc, wait) {
+  const F = FAC[fac],
+    w = pick(boss ? F.bw : F.w),
+    W = EW[w],
+    L = boss ? F.blk : F.lk,
+    it = L.it && !W.melee && !(W.it === 'pistol' && L.it === 'case') ? L.it : W.it,
+    f = mkFoe('yak', x, y, Object.assign({}, L, { sk: pick(['#e9c39b', '#f0cfa8', '#d9ab80']), hc: L.hd === 'blond' ? '#e8c34a' : L.hd === 'hood' ? '#111' : '#151210', it, it2: L.it === 'chain' ? 'chain' : null }));
+  f.hp = f.hpMax = F.hp[boss ? 1 : 0];
+  Object.assign(f, { en: true, es: 'fight', fac, boss: !!boss, w, h: (boss ? 1.04 : 1) * (0.97 + RR() * 0.06), inc, wait: !!wait, dnT: 0, fireT: 0.6 + RR() * 1.2, burstN: 0, burstT: 0, swing: 0, fireF: 0, sayT: 1 + RR() * 5, side: RR() < 0.5 ? 1 : -1 });
+  return f;
+}
+// 組員を出す：n人のうち最初の nb 人が幹部。wait＝自分が近づくまで現場で待つ
+function yakSpawnAt(inc, x, y, n, fac, wait, nb = 0) {
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * 6.283 + RR() * 0.8;
+    YAKZ.list.push(mkYak(fac, i < nb, x + Math.cos(a) * (14 + RR() * 10), y + Math.sin(a) * (14 + RR() * 10), inc, wait));
+  }
+  toolsRefresh();
+  YAKZ.done = false;
+  YAKZ.k = YAKZ.k || 0;
+  YAKZ.sw = true; // 一度だけライフル（か技）へ自動で持ち替える（乗車中なら降りた時。yakAutoSwitch）
+  if (player.spec.draw === 'foot') yakAutoSwitch();
+}
+// 拠点の火災をロケットで爆破した：1回目は組員3〜4人、2回目は幹部1人と組員2〜3人
+function yakSpawnFrom(inc, o) {
+  if (!inc || inc.done || inc.kind !== 'ghq') return;
+  inc.yakN = (inc.yakN || 0) + 1;
+  if (inc.yakN > 2) return;
+  const pt = inc.pt || { lx: inc.x, ly: inc.y },
+    fac = (o && o.site && o.site.fac) || facNear(inc.x, inc.y),
+    F = FAC[fac],
+    b = inc.yakN === 2;
+  yakSpawnAt(inc, pt.lx, pt.ly, 3 + ((RR() * 2) | 0), fac, false, b ? 1 : 0);
+  showBanner(b ? `${F.n}の${F.boss}が出てきた！` : `${F.n}の組員が出てきた！`, `武器は${yakArms(fac)}。技で鎮圧 +${YAKC.pt[b ? 1 : 0]}pt（銃なら半分）、手錠で逮捕 +${YAKC.ar[b ? 1 : 0]}pt`, F.col);
+  SND.alert();
+}
+const yakArms = k => [...new Set([...FAC[k].w, ...FAC[k].bw].map(w => EW[w].n))].join('・');
+// 抗争現場：患者のまわりで、縄張りの組と乱入した組がにらみ合う
+function yakClash(inc) {
+  const own = facAt(inc.x, inc.y),
+    riv = rivalsOf(own, 1)[0],
+    hz = inc.s === 0 || inc.s === 2,
+    big = curRk() >= 5 ? 1 : 0;
+  inc.fcs = [own, riv];
+  inc.n = `${FAC[own].s}×${FAC[riv].s}の抗争`;
+  [own, riv].forEach((k, i) => {
+    const g = i ? 1 : -1;
+    yakSpawnAt(inc, inc.x + (hz ? 58 * g : 0), inc.y + (hz ? 0 : 58 * g), 2 + (RR() < 0.5 ? 1 : 0) + (i ? 0 : big), k, true, !i && RR() < YAKC.boss ? 1 : 0);
+    const cx = inc.x + (hz ? 104 * g : 0),
+      cy = inc.y + (hz ? 0 : 104 * g);
+    gangCar(inc, k, cx, cy, (hz ? 0 : Math.PI / 2) + (RR() - 0.5) * 0.7);
+  });
+}
+function yakSay(f, t) {
+  floatText(f.x, f.y - 34, t || pick(f.boss ? FAC[f.fac].sayB : FAC[f.fac].say), FAC[f.fac].col);
+}
+// 全員が片づいた時の知らせ（自分が1人でも倒していれば）
+function yakCheck() {
+  if (YAKZ.done || YAKZ.list.some(foeUp)) return;
+  YAKZ.done = true;
+  if (YAKZ.k) showBanner('鎮圧完了！', '正当防衛なので疑惑は上がらない', '#ffee58');
+  YAKZ.k = 0;
+}
+// 自分の技で倒した（foeHit から）
+function yakDown(f, k = 1) {
+  const v = YAKC.pt[f.boss ? 1 : 0] * k;
+  f.state = 'walk';
+  YAKZ.n++;
+  YAKZ.k = (YAKZ.k || 0) + 1;
+  ttlAdd('subdue');
+  yakPts(v);
+  if (FIRE.duty) FIRE.shift.yk = (FIRE.shift.yk || 0) + 1;
+  floatText(f.x, f.y - 44, `${f.boss ? FAC[f.fac].s + 'の' + FAC[f.fac].boss + ' ' : ''}+${v}pt`, '#ffd54f', true);
+  yakCheck();
+}
+// 倒れている（または ひるんでいる）組員を手錠で逮捕した（sim/onfoot.js の tryCuff から）
+function yakArrest(f) {
+  if (!f || f.gone) return;
+  const v = YAKC.ar[f.boss ? 1 : 0],
+    F = FAC[f.fac];
+  ttlAdd('arrest');
+  f.gone = true;
+  YAKZ.list = YAKZ.list.filter(x => x !== f);
+  YAKZ.k = (YAKZ.k || 0) + 1;
+  yakPts(v);
+  if (FIRE.duty) FIRE.shift.ya = (FIRE.shift.ya || 0) + 1;
+  SND.cuff();
+  HAP.play('cuff');
+  floatText(f.x, f.y - 44, '+' + v + 'pt', '#ffd54f', true);
+  showMsg(`🔗 ${F.n}の${f.boss ? F.boss : '組員'}を逮捕した！ +${v}pt`, 2.4);
+  yakCheck();
+  toolsRefresh();
+}
+// 敵対する組員に倒された：点は入らない
+function yakKO(g, a) {
+  Object.assign(g, { st: 'down', state: 'walk', kt: 0, z: 0, vz: 70, kvx: Math.cos(a) * 60, kvy: Math.sin(a) * 60, byNpc: true });
+  yakCheck();
+}
+// 攻撃1発：T は相手（自分か、敵対する組員）
+function yakAttack(f, T, W, d) {
+  const isP = T === player,
+    a = Math.atan2(T.y - f.y, T.x - f.x);
+  let hit = false;
+  f.fireF = 0.08;
+  if (W.melee) {
+    f.swing = 0.3;
+    if (d < W.rng + 12) hit = RR() < (isP ? hitChanceP(f, W, d) : 0.75);
+    if (hit) SND.thud(T.x, T.y);
+    else SND.swish(f.x, f.y);
+  } else {
+    hit = RR() < (isP ? hitChanceP(f, W, d) : hitChanceN(W));
+    const e = hit ? 3 : 26,
+      ex = T.x + Math.cos(a) * (hit ? 0 : 60) + (RR() - 0.5) * e,
+      ey = T.y + Math.sin(a) * (hit ? 0 : 60) + (RR() - 0.5) * e;
+    if (W.fire) {
+      emit('fire', ex, ey, 12, { sp: 60, life: 0.7, size: 6 });
+      SND.boomS(ex, ey, 0.4);
+    } else {
+      for (let k = 0; k < (W.spread ? 3 : 1); k++) ykTracer(f.x + Math.cos(a) * 6, f.y + Math.sin(a) * 6, 12, ex + (k ? (RR() - 0.5) * 18 : 0), ey + (k ? (RR() - 0.5) * 18 : 0), 9);
+      if (W.spread) SND.shotgun(f.x, f.y);
+      else SND.gun(f.x, f.y);
+    }
+  }
+  if (!hit) return;
+  let dm = W.dmg;
+  if (W.spread) dm *= clamp(1.25 - d / W.rng, 0.35, 1);
+  if (isP) {
+    fireHurt(dm * YAKC.dmg, f.x, f.y);
+    if (G.time - (YAKZ.owT || -9) > 1.2) {
+      YAKZ.owT = G.time;
+      floatText(player.x, player.y - 30, `${W.n}を食らった！`, '#ff8a80');
+    }
+    return;
+  }
+  T.hp -= dm * YAKC.npc;
+  T.flT = G.time;
+  if (T.hp <= 0) yakKO(T, a);
+}
+// だれをねらうか：近い方。にらみ合いの最中でも、そばに来た自分は放っておかない
+function yakTarget(f, dP) {
+  let b = null,
+    bd = 1e9;
+  for (const g of YAKZ.list) {
+    if (g === f || g.fac === f.fac || g.inc !== f.inc || g.wait || !foeUp(g) || g.es === 'flee' || (AID.act && AID.act.q === g)) continue;
+    const d = hyp(g.x - f.x, g.y - f.y);
+    if (d < bd) {
+      bd = d;
+      b = g;
+    }
+  }
+  return !b || dP < Math.min(110, bd + 10) || G.time - (f.flP || -99) < 6 ? [player, dP] : [b, bd];
+}
+// 組員の毎フレームの処理（sim/dark119.js の updateDark から呼ばれる）
+function updateYakz(dt) {
+  const p = player,
+    foot = p.spec.draw === 'foot';
+  if (foot) yakAutoSwitch(); // 乗車中に出現した場合は、降りた時点で一度だけ持ち替える
+  YAKZ.pT = (YAKZ.pT || 0) - dt;
+  // 1人でも気づいたら、その現場の全員が動き出す
+  for (const f of YAKZ.list)
+    if (f.wait && f.inc && !f.inc.done && hyp(f.x - p.x, f.y - p.y) < YAKC.see) {
+      for (const g of YAKZ.list) if (g.inc === f.inc) g.wait = false;
+      if (f.inc.fcs) showMsg(`🐉 ${f.inc.n}の真っただ中だ。襲ってくる組員を鎮圧しよう`, 3.4);
+      break;
+    }
+  for (const f of YAKZ.list) {
+    if (f.gone) continue;
+    f.swing = Math.max(0, f.swing - dt);
+    f.fireF = Math.max(0, f.fireF - dt);
+    if (f.st === 'down') {
+      foeFall(f, dt);
+      f.dnT += dt;
+      if (f.dnT > 7) f.gone = true; // 倒れて7秒で消える（逮捕しに行く猶予）
+      continue;
+    }
+    if (AID.act && AID.act.q === f) continue; // 大技でつかまれている間
+    const dP = hyp(f.x - p.x, f.y - p.y),
+      F = FAC[f.fac];
+    if (f.wait) {
+      if (!f.inc || f.inc.done) f.gone = true;
+      else foeRun(f, f.x, f.y, 0, dt);
+      continue;
+    }
+    // 現場が片づいても、しばらくは残って襲ってくる（離れるか、時間が来たら撤退）
+    if (!f.inc || f.inc.done) {
+      f.lvT = (f.lvT || 0) + dt;
+      if (f.lvT > YAKC.stay || dP > 500) f.gone = true;
+    }
+    if (dP > 1100) f.gone = true;
+    if (f.gone) continue;
+    // トクリュウ：弱ると散って逃げる。150m離されると取り逃がし
+    if (F.flee && f.es !== 'flee' && f.hp < f.hpMax * YAKC.flee) {
+      f.es = 'flee';
+      yakSay(f, pick(['やべっ、逃げろ！', '捕まるかよ！', '解散、解散！']));
+    }
+    if (f.es === 'flee') {
+      const a = Math.atan2(f.y - p.y, f.x - p.x) + f.side * 0.25,
+        ox = f.x,
+        oy = f.y;
+      foeRun(f, f.x + Math.cos(a) * 60, f.y + Math.sin(a) * 60, YAKC.sp * 0.92, dt);
+      if (f.shock <= 0 && f.spd > 30 && hyp(f.x - ox, f.y - oy) < f.spd * dt * 0.4) f.side = -f.side * (1 + RR() * 2);
+      if (Math.abs(f.side) > 6) f.side = Math.sign(f.side);
+      if (dP > YAKC.fleeR) {
+        f.gone = true;
+        showMsg(`🏃 ${F.n}の${f.boss ? F.boss : '構成員'}に逃げられた`, 2.4);
+      }
+      continue;
+    }
+    const [T, d] = yakTarget(f, dP),
+      W = EW[f.w],
+      near = W.melee ? 17 : Math.min(YAKC.hold, W.rng * 0.6),
+      clear = W.melee || d > W.rng || !occluded(f.x, f.y, T.x, T.y);
+    if (d > near || !clear) foeRun(f, T.x, T.y, YAKC.sp * (F.spd || 1) * (T === p ? 1 : 0.7), dt);
+    else {
+      foeRun(f, f.x, f.y, 0, dt);
+      f.a = wrapA(f.a + clamp(angDiff(f.a, Math.atan2(T.y - f.y, T.x - f.x)), -6 * dt, 6 * dt));
+    }
+    f.sayT -= dt;
+    if (f.sayT <= 0 && dP < 240) {
+      f.sayT = 7 + RR() * 7;
+      yakSay(f);
+    }
+    f.fireT -= dt;
+    f.burstT -= dt;
+    if (f.shock > 0) {
+      f.burstN = 0;
+      continue;
+    }
+    // 自分をねらうのは徒歩の時だけ（乗車中は追ってくるだけ）
+    if (T === p && (!foot || AID.cine)) continue;
+    if (f.burstN > 0) {
+      if (f.burstT <= 0) {
+        f.burstN--;
+        f.burstT = W.bi;
+        yakAttack(f, T, W, d);
+      }
+      continue;
+    }
+    if (f.fireT > 0 || d > (W.melee ? W.rng + 8 : W.rng) || !clear || (T === p && YAKZ.pT > 0)) continue;
+    if (T === p) YAKZ.pT = YAKC.gapP;
+    f.fireT = W.cd * (0.85 + RR() * 0.35);
+    if (W.burst) {
+      f.burstN = W.burst - 1;
+      f.burstT = W.bi;
+    }
+    yakAttack(f, T, W, d);
+  }
+  if (YAKZ.list.some(f => f.gone)) {
+    YAKZ.list = YAKZ.list.filter(f => !f.gone);
+    if (!YAKZ.list.length) {
+      YAKZ.sw = false;
+      YAKZ.k = 0;
+    }
+    toolsRefresh();
+  }
+}
+// ===== 地図：縄張りの色と、組の拠点（◆）
+function facLayer119(x, sc) {
+  for (const b of blocks) {
+    if (b.water || b.type === 'park' || b.type === 'palace') continue;
+    const k = facAt(b.cx, b.cy);
+    if (k === 'tokuryu') continue;
+    x.fillStyle = FAC[k].col;
+    x.globalAlpha = 0.3;
+    x.fillRect(b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0);
+  }
+  x.globalAlpha = 1;
+  for (const k in GHQ) {
+    const o = GHQ[k].o,
+      r = 8 / sc;
+    x.fillStyle = FAC[k].col;
+    x.strokeStyle = '#000';
+    x.lineWidth = 1.6 / sc;
+    x.beginPath();
+    x.moveTo(o.cx, o.cy - r);
+    x.lineTo(o.cx + r, o.cy);
+    x.lineTo(o.cx, o.cy + r);
+    x.lineTo(o.cx - r, o.cy);
+    x.closePath();
+    x.fill();
+    x.stroke();
+  }
+}
+
+// アサルトライフル：東京119で使える銃はこれだけ。弾数・連射・射程・威力は警視庁24時の WPN.rifle のまま。
+// 消防でも救急でも最初から持っている（config/fire119.js の FOOT_FIRE・config/aid119.js の FOOT_AID）
+const RIFLE = {
+  pt: 0.5, // 銃で倒した組員の点の倍率（技なら1）
+  cop: 8, // 警官を撃ち倒した時の疑惑
+  press: 8, // 記者を撃ち倒した時の疑惑
+  civ: 6 // 市民に当てた時の疑惑（1人につき1回）
+};
+// 背負っている間は撃てない
+function rifleOK() {
+  if (AID.act && AID.act.k !== 'cpr') return false;
+  if (!AID.carry) {
+    OF.cw = 'rifle';
+    return true;
+  }
+  if (G.time - (OF.rfMsg || -9) > 1.5) {
+    OF.rfMsg = G.time;
+    showMsg('🎒 おんぶ中は撃てない', 1.4);
+  }
+  return false;
+}
+// 組員・警官・記者に当たった。組員は何発で倒れるか（killFrac）が警視庁24時と同じ
+function foeShot(f, k, src) {
+  if (!foeUp(f)) return;
+  const yak = f.foe === 'yak',
+    a = Math.atan2(f.y - src.y, f.x - src.x),
+    mx = f.hpMax || 100;
+  f.hp -= yak ? mx * killFrac(k, hyp(f.x - src.x, f.y - src.y)) : WPN[k].inf;
+  f.flT = f.flP = G.time;
+  if (f.wait) for (const g of YAKZ.list) if (g.inc === f.inc) g.wait = false; // 遠くから撃つと、その場の全員が気づく
+  if (typeof hitMark === 'function') hitMark(f.hp <= 0, false);
+  if (f.hp > 0) {
+    f.shock = Math.max(f.shock, 0.25);
+    return;
+  }
+  Object.assign(f, { st: 'down', kt: 0, z: 0, vz: 60, kvx: Math.cos(a) * 70, kvy: Math.sin(a) * 70 });
+  if (yak) {
+    yakDown(f, RIFLE.pt);
+    return;
+  }
+  const cop = f.foe === 'cop';
+  if (DARK.sus < 97) susAdd(Math.min(97 - DARK.sus, cop ? RIFLE.cop : RIFLE.press), cop ? '警官を撃った' : '記者を撃った');
+  if (cop) copDowned();
+}
+// 市民に当てた（sim/civilians.js の misfire から）
+function rifleCiv(q) {
+  if (q.rfHit) return;
+  q.rfHit = 1;
+  susAdd(RIFLE.civ, '市民に当ててしまった');
 }
 
 // 東京119 第3弾：大型機の乗り場・イージス艦への要請・め組・首都大火・名声と支配力・結末
@@ -20967,11 +21276,19 @@ function megSpray(M, m, dt) {
 }
 // ===== 首都大火：強風の夜、名所を含む3か所が同時に燃える
 const CAP = { on: false, incs: [], next: CAPC.every, t: 0, tod: 0 };
+// 大火の夜を終えて、始まる前の時刻と天気に戻す
+function capEnd() {
+  if (!CAP.on) return;
+  CAP.on = false;
+  G.tod = CAP.tod;
+  G.night = CAP.night;
+  G.weather = CAP.wx;
+}
 function capReset() {
   aegisReset();
   AEGIS.base = null;
   GUARD.out = false;
-  if (CAP.on) G.night = (G.tod = CAP.tod) === 2;
+  capEnd();
   Object.assign(CAP, { on: false, incs: [], next: CAPC.every, t: 0 });
   Object.assign(MEG, { act: null, press: false, pr: 2 });
 }
@@ -20984,7 +21301,7 @@ function capStart(first) {
     if (i) L.push(i);
   }
   if (L.length < 2) return false;
-  Object.assign(CAP, { on: true, incs: L, t: 0, tod: G.tod });
+  Object.assign(CAP, { on: true, incs: L, t: 0, tod: G.tod, night: G.night, wx: G.weather });
   G.tod = 2;
   G.night = true;
   G.weather = 'clear';
@@ -21008,9 +21325,7 @@ function updateCap(dt) {
   const n = CAP.incs.length,
     ok = CAP.incs.filter(i => i.blds[0].st < 4).length,
     pts = ok * CAPC.pt + (ok === n ? CAPC.all : 0);
-  CAP.on = false;
-  G.tod = CAP.tod;
-  G.night = G.tod === 2;
+  capEnd();
   G.career += pts;
   store.set('career', G.career);
   FIRE.shift.pts += pts;
@@ -24474,7 +24789,7 @@ function heliExit() {
   OF.scope = false;
   SND.click();
   DUTY.heliLand = (DUTY.heliLand || 0) + 1;
-  showMsg('🚶 着陸してヘリを降りた（もう一度 G / アクションで乗る）', 1.8);
+  showMsg(`🚶 着陸してヘリを降りた（もう一度${isTouch ? '◎' : 'G'}で乗る）`, 1.8);
   hudExtra();
 }
 // 大破：空中で爆発 → 地上へ緊急脱出（残骸は真下の地面か近くの道路）
@@ -25076,7 +25391,7 @@ function robotExit() {
   unstickH(player, 6);
   OF.scope = false;
   SND.click();
-  showMsg('🚶 湾岸ガーディアンを降りた（そのまま立たせてある。もう一度 G / アクションで乗る）', 2);
+  showMsg(`🚶 ガーディアンを降りた（もう一度${isTouch ? '◎' : 'G'}で乗る）`, 2);
   hudExtra();
 }
 // 勤務の始め・終わり：立像に戻す
@@ -32310,7 +32625,8 @@ function update(dt) {
     G.lastDist = dn;
     const a = $('area');
     const di = DIDX.get(dn);
-    a.innerHTML = dn.n;
+    const fk = DIST_FAC[dn.n];
+    a.innerHTML = dn.n + (fk ? `<small style="color:${FAC[fk].col}">${FAC[fk].n}の縄張り</small>` : '');
     a.style.opacity = 1;
     clearTimeout(G.areaT);
     G.areaT = setTimeout(() => (a.style.opacity = 0), 2200);
@@ -32614,7 +32930,7 @@ function updateHUD() {
   // 連続鎮火コンボ（スコアのとなり。45秒の残り時間つき）
   const cmbN = FIRE.combo || 0,
     cmbLeft = 45 - (G.time - (FIRE.comboT ?? -99));
-  hudSet('combo', cmbN >= 2 && cmbLeft > 0 ? `🔥${cmbN}連続 ×${Math.min(2, 1 + 0.1 * (cmbN - 1)).toFixed(1)}（${Math.ceil(cmbLeft)}秒）` : '');
+  hudSet('combo', cmbN >= 2 && cmbLeft > 0 ? `🔥${cmbN}連続 ×${Math.min(2, 1 + 0.1 * (cmbN - 1)).toFixed(1)}<small>残り${Math.ceil(cmbLeft)}秒</small>` : '');
   const hp = Math.ceil(OF.hp);
   hudSet('hpn', hp);
   if (OF.hp < HUDFX.hpLag - 0.5 && HUDFX.hpHold <= 0) HUDFX.hpHold = 0.24;
@@ -32696,7 +33012,7 @@ function updateHUD() {
       return;
     }
     $('garrow').textContent = '📻';
-    $('gtext').textContent = T_('110番を待機中（パトロール）');
+    $('gtext').textContent = T_('119番を待機中');
     $('gsub').textContent = T_`治安 平均${Math.round(G.sec)}%・取り戻した地区 ${rcCount()}/${DSEC.length}`;
     g.classList.remove('hot');
     return;
@@ -37374,6 +37690,14 @@ function traceRay(m, aw, pp, maxD, humans) {
       if (al < -6 || al > maxD + 6 || Math.abs(-dx * sa + dy * ca) > 8) continue;
       TRH.push(q);
     }
+  // 東京119：組員・警官・記者（peds に入っていない）
+  if (humans)
+    for (const q of foeList()) {
+      const dx = q.x - m[0],
+        dy = q.y - m[1],
+        al = dx * ca + dy * sa;
+      if (al > -6 && al < maxD + 6 && Math.abs(-dx * sa + dy * ca) < 8) TRH.push(q);
+    }
   const st = humans ? 5 : 10;
   // 国家非常事態の敵ヘリ（sim/invasion.js）：球に当たる距離
   const ih = invRayHeli(m, ca * cp, sa * cp, spp, maxD);
@@ -37424,6 +37748,18 @@ function aimTrace(p, k, maxD) {
 function autoAim(m, aw, k) {
   let best = null,
     bs = 1e9;
+  // 東京119：組員に寄せる（警官と記者には寄せない）
+  for (const q of YAKZ.list) {
+    if (!foeUp(q)) continue;
+    const dx = q.x - m[0],
+      dy = q.y - m[1],
+      d = hyp(dx, dy),
+      da = Math.abs(angDiff(aw, Math.atan2(dy, dx))),
+      s = d * (1 + da * 2);
+    if (d < 2 || d > 45 * M2PX || da > 0.49 || s >= bs || occluded(m[0], m[1], q.x, q.y)) continue;
+    bs = s;
+    best = q;
+  }
   for (const q of peds) {
     if (!(q.en && q.state === 'en') && !(k === 'taser' && q.cs && q.sus && q.state === 'csRun')) continue; // スタンガンは逃げる小さな事案の犯人も
     if (q.gone) continue;
@@ -37447,7 +37783,7 @@ function fireWeapon(k) {
   else if (W.water) fireWater(k);
   else if (W.proj) fireProjectile(k);
   else if (k === 'katana' || W.melee) katanaSwing();
-  else fireHitscan(k);
+  else if (k !== 'rifle' || rifleOK()) fireHitscan(k);
 }
 // ===== 銃（即着弾）
 function fireHitscan(k) {
@@ -37547,6 +37883,12 @@ function shotResult(k, r, m, pel) {
     p = player;
   if (r.t === 'h') {
     const q = r.q;
+    if (q.foe) {
+      foeShot(q, k, { x: p.x, y: p.y });
+      HAP.play('hit');
+      emit('spark', r.x, r.y, 2, { sp: 40, life: 0.2, size: 1.1, h: r.h, vh: 20, color: '#fff' });
+      return;
+    }
     let dm = (W.inf / pel) * atkMul(); // 応援部が応援中は1.5倍
     const src = { by: 'player', w: k, x: p.x, y: p.y, snipe: k === 'sniper', d: r.d };
     const kf = q.en && q.state === 'en' ? killFrac(k, hyp(q.x - p.x, q.y - p.y)) : 0;
@@ -38039,6 +38381,13 @@ function shotHit(s) {
   const lf = lmHit(s.x, s.y, s.h);
   if (lf) {
     fbBlastF(lf, s.x, s.y, s.h, s.w);
+    miniBoom(s.x, s.y, 0.9, false, false, s.h, s);
+    return true;
+  }
+  // 柱の間など、当たる物がないまま名所の中心まで来た弾は、そこで爆発する（ビッグサイトの足もとの火）
+  const cf = lmCore(s);
+  if (cf) {
+    fbBlastF(cf, s.x, s.y, s.h, s.w);
     miniBoom(s.x, s.y, 0.9, false, false, s.h, s);
     return true;
   }
@@ -41006,6 +41355,20 @@ function mmExtra(tx, ty, rot, S, mx, my) {
     ctx.fill();
     ctx.stroke();
   }
+  // 勢力の組員：組の色の点（幹部は大きい）
+  for (const f of YAKZ.list) {
+    if (!foeUp(f)) continue;
+    const x = tx(f.x),
+      y = ty(f.y);
+    if (hyp(x - mx, y - my) > lim) continue;
+    ctx.fillStyle = FAC[f.fac].col;
+    ctx.strokeStyle = '#000';
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.arc(x, y, f.boss ? 3.2 : 2.3, 0, 6.3);
+    ctx.fill();
+    ctx.stroke();
+  }
   for (const g of HIDE) {
     const [x, y, e] = edgeP(tx(g.x), ty(g.y));
     mmIcon(x, y, rot, '◆', FAC.tokuryu.col, e ? 9 : 11);
@@ -41125,6 +41488,7 @@ function mmIcon(x, y, rot, t, col, fs) {
 }
 // 静的レイヤー：9勢力の縄張りの色・組事務所／アジト・警察拠点（本部・署・交番）
 function mmLayers(x, sc) {
+  facLayer119(x, sc);
   siteIcons119(x, sc);
   spotIcons119(x, sc);
   if (1) return;
@@ -50468,7 +50832,7 @@ function hFootMinY(th, kn, ank) {
 function officerLook() {
   // 消防士：防火衣と銀色のヘルメット（独自デザイン）
   // 救急隊員：白いヘルメットと水色の感染防止衣（独自デザイン）
-  if (isAidSide()) return { hd: 'helmet', hc: '#f4f6f7', sk: '#e9c39b', bd: 'jersey', c1: '#cfe0ea', c2: '#2d5f9a', c3: '#ffffff', it: null, ff: 1, sc: [1, 1], me: 1 };
+  if (isAidSide()) return { hd: 'helmet', hc: '#f4f6f7', sk: '#e9c39b', bd: 'jersey', c1: '#cfe0ea', c2: '#2d5f9a', c3: '#ffffff', it: G.started && FOOTW[OF.wi] === 'rifle' && !AID.carry ? 'rifle' : null, ff: 1, sc: [1, 1], me: 1 };
   if (1) return { hd: 'helmet', hc: '#d9dee2', sk: '#e9c39b', bd: 'jersey', c1: '#c9a24a', c2: '#c9a24a', c3: '#f3efdc', it: G.started ? (WPN[FOOTW[OF.wi]].aid ? null : FOOTW[OF.wi]) : 'hose', ff: 1, sc: [1, 1], me: 1 };
   const a = G.armor,
     w = G.started ? FOOTW[OF.wi] : 'pistol';
@@ -61074,6 +61438,7 @@ function drawAid3D(R_, U_, vis) {
       o = { state: 'post', pose: P.pose, mx: P.mx };
     } else if (down) o = { state: 'down', kt: f.kt, wz: f.z };
     else if (still) o = { state: 'post', pose: { th: [0, 0], kn: [0, 0], an: [0, 0], dy: 0, lean: -0.05 + fl * 0.8, ua: [1.5, 1.5], ea: [1.5, 1.5], ax: [0.3, -0.3] } };
+    else if (f.foe === 'yak' && f.spd < 6 && !fl) o = { state: 'en', sp: 0 }; // 武器を構える
     else if (f.spd < 6) o = { state: 'post', pose: { th: [0.25, -0.15], kn: [0.3, 0.2], an: [0, 0], dy: -0.3, lean: -0.18 + fl * 0.9, ua: [1.25, 1.25], ea: [0.5, 0.5], ax: [-0.1, 0.1] } };
     else o = { state: 'walk', pose: { run: 1, lean: -0.26 } };
     human3D(DYN, Object.assign({ ...f, kt: 9, t: 9, talk: 0, wz: 0, sp: 70 }, o), d > 520, d, d < 200);
@@ -61093,8 +61458,8 @@ function drawAid3D(R_, U_, vis) {
       continue;
     }
     // 足もとの輪：技が当たる相手（警官は赤、記者は紫）。輪の欠けは残りの体力
-    const c = press ? [0.9, 0.5, 1] : [1, 0.25, 0.2];
-    ring(ADD, f.x, f.y, 0.9, 9, 10.8, [...c, f.hp > 60 ? 0.65 : 0.25 + 0.3 * Math.abs(Math.sin(G.time * 8))], 2, 24);
+    const c = press ? [0.9, 0.5, 1] : f.foe === 'yak' ? C(FAC[f.fac].col).slice(0, 3) : [1, 0.25, 0.2];
+    ring(ADD, f.x, f.y, 0.9, 9, 10.8, [...c, f.hp > (f.hpMax || 100) * 0.6 ? 0.65 : 0.25 + 0.3 * Math.abs(Math.sin(G.time * 8))], 2, 24);
   }
   if (COP.v && (COP.on || COP.left.length) && vis(COP.v.x, COP.v.y, 1600) >= 0) {
     veh3D(DYN, COP.v, false);
@@ -64003,11 +64368,11 @@ function offDuty() {
     return;
   }
   b.classList.add('arm');
-  b.textContent = T_('もう一度で非番');
+  b.textContent = 'もう一度で終了';
   clearTimeout(offT);
   offT = setTimeout(() => {
     b.classList.remove('arm');
-    b.textContent = T_('🏁 非番');
+    b.textContent = '🏁 終了';
   }, 3000);
 }
 $('startBtn').onclick = e => {
@@ -65007,11 +65372,13 @@ function dutyToast(r) {
   el.hidden = false;
   clearTimeout(el._t);
   el._t = setTimeout(() => (el.hidden = true), 4200);
-  if (r.up) {
-    const k = curRk(),
-      v = [...(isAidSide() ? AIDV : FIREV), ...FIREV, ...AIDV].find(q => VEH[q].rk === k);
-    setTimeout(() => showBanner(RANKS[k][0] + 'に昇進', k === ROCKET_RK ? 'ロケットランチャー解禁。119番は同時に3件まで入る' : k === 2 ? '119番が同時に2件まで入る。🏍 緑のスーパーバイク解禁' : k === 6 ? '🏎 赤いスーパーカーと、裏金が増えるリムジンを解禁' : k === AEGIS_RK ? '⚓ イージス艦を解禁。本部かお台場の岸から発射を要請できる' : k === GOV_RK ? 'ついに頂点へ' : v ? VEH[v].name + 'が使えるようになった（消防署で乗り換え）' : '次の階級を目指そう', '#ffd54f'), r.aw ? 6000 : 2600);
-  }
+  if (r.up) rankUpShow(r.aw ? 6000 : 2600);
+}
+// 昇進の知らせ（結果の知らせのあとに出す）
+function rankUpShow(wait = 2600) {
+  const k = curRk(),
+    v = [...(isAidSide() ? AIDV : FIREV), ...FIREV, ...AIDV].find(q => VEH[q].rk === k);
+  setTimeout(() => showBanner(RANKS[k][0] + 'に昇進', k === ROCKET_RK ? 'ロケットランチャー解禁。119番は同時に3件まで入る' : k === 2 ? '119番が同時に2件まで入る。🏍 緑のスーパーバイク解禁' : k === 6 ? '🏎 赤いスーパーカーと、裏金が増えるリムジンを解禁' : k === AEGIS_RK ? '⚓ イージス艦を解禁。本部かお台場の岸から発射を要請できる' : k === GOV_RK ? 'ついに頂点へ' : v ? VEH[v].name + 'が使えるようになった（消防署で乗り換え）' : '次の階級を目指そう', '#ffd54f'), wait);
 }
 // 小便で消し止めた時の表彰状（画面は止めない）
 function awardShow(a) {
@@ -65079,6 +65446,7 @@ function menu119() {
   $('startBtn').innerHTML = G.started ? '▶ 再開' : ad ? '🚑 勤務を始める' : '🚒 勤務を始める';
   $('off119').hidden = !(G.started && FIRE.duty);
   $('v119').classList.toggle('v8', !ad);
+  resetArm(false);
   const k = curRk();
   $('r119').innerHTML = `${RANKS[k][0]}<small>累計 ${G.career.toLocaleString()}pt${k < RANKS.length - 1 ? ` ・ ${RANKS[k + 1][0]}まで ${(RANKS[k + 1][1] - G.career).toLocaleString()}pt` : ''}${DARK.ura || DARK.sus >= 1 ? ` ・ 💴 ${manN(DARK.ura)} ・ 👁 疑惑${Math.round(DARK.sus)}%` : ''}${peeN ? ` ・ 💛 小便の表彰 ${peeN}回` : ''}${titleNow() ? ` ・ 🏅 ${titleNow()}` : ''}</small><div class="fs119"><span>🌟 表の名声 <b>${fameV()}</b></span><span>🌑 裏の支配力 <b>${shadowV()}</b></span><small>${k >= GOV_RK ? '結末 ' + store.get('ends', []).length + '/3' : '都知事になった時、この2つで結末が変わる'}</small></div>`;
 }
@@ -65099,13 +65467,13 @@ function fireCard(r) {
     mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   const sh = r.shift;
   $('fcardB').innerHTML = sh
-    ? `<div class="fch"><div><div class="fct">勤務終了</div><div class="fcs">${RANKS[curRk()][0]}</div></div><b class="fcp1">${sh.pts >= 0 ? '+' : ''}${sh.pts.toLocaleString()}<small>pt</small></b></div><table><tr><td>消し止めた火災</td><td>${sh.n}件</td></tr>${sh.an ? `<tr><td>救急で助けた人</td><td>${sh.an}人${sh.cu ? `（一撃回復 ${sh.cu}）` : ''}</td></tr>` : ''}${sh.rkS || sh.rkA || sh.rkB || sh.rkC ? `<tr><td>救急の評価</td><td>${['S', 'A', 'B', 'C'].filter(g => sh['rk' + g]).map(g => `${g} ${sh['rk' + g]}件`).join(' ・ ')}</td></tr>` : ''}${sh.ura ? `<tr><td>裏金</td><td>+${manN(sh.ura)}</td></tr>` : ''}<tr><td>救出した人</td><td>${sh.sv}人</td></tr><tr><td>意識不明の人</td><td>${sh.dd}人</td></tr><tr><td>全壊した建物</td><td>${sh.lost}棟</td></tr>${sh.pee ? `<tr><td>💛 小便での表彰</td><td>${sh.pee}回</td></tr>` : ''}${sh.mvp ? `<tr class="mvp"><td>📰 本日のMVP現場</td><td>${sh.mvp.label} +${sh.mvp.pts.toLocaleString()}pt</td></tr>` : ''}</table>`
+    ? `<div class="fch"><div><div class="fct">勤務終了</div><div class="fcs">${RANKS[curRk()][0]}</div></div><b class="fcp1">${sh.pts >= 0 ? '+' : ''}${sh.pts.toLocaleString()}<small>pt</small></b></div><table><tr><td>消し止めた火災</td><td>${sh.n}件</td></tr>${sh.an ? `<tr><td>救急で助けた人</td><td>${sh.an}人${sh.cu ? `（一撃回復 ${sh.cu}）` : ''}</td></tr>` : ''}${sh.rkS || sh.rkA || sh.rkB || sh.rkC ? `<tr><td>救急の評価</td><td>${['S', 'A', 'B', 'C'].filter(g => sh['rk' + g]).map(g => `${g} ${sh['rk' + g]}件`).join(' ・ ')}</td></tr>` : ''}${sh.ura ? `<tr><td>裏金</td><td>+${manN(sh.ura)}</td></tr>` : ''}<tr><td>救出した人</td><td>${sh.sv}人</td></tr><tr><td>意識不明の人</td><td>${sh.dd}人</td></tr><tr><td>全壊した建物</td><td>${sh.lost}棟</td></tr>${sh.yk || sh.ya ? `<tr><td>組員の鎮圧・逮捕</td><td>${sh.yk || 0}人 ・ ${sh.ya || 0}人</td></tr>` : ''}${sh.pee ? `<tr><td>💛 小便での表彰</td><td>${sh.pee}回</td></tr>` : ''}${sh.mvp ? `<tr class="mvp"><td>📰 本日のMVP現場</td><td>${sh.mvp.label} +${sh.mvp.pts.toLocaleString()}pt</td></tr>` : ''}</table>`
     : r.jail
     ? `<div class="fct bad">逮捕された</div><p class="fcp">闇病院との関係が明るみに出た。${r.jail.from === r.jail.to ? '階級の点数が0に戻った' : r.jail.from + 'から' + r.jail.to + 'に降格'}。裏金 ${manN(r.jail.lost)} を没収。疑惑は30%に下がった。</p><p class="fcp">疑惑は、ふつうの消火と搬送、闇病院での口止めで下げられます。</p>`
     : r.aid
     ? `<div class="fch"><span class="fcr r${r.rk}">${r.rk}</span><div><div class="fct">${AID_END[r.aid]}</div><div class="fcs">${r.dist} ・ ${r.who} ・ ${mmss(r.t)}</div></div><b class="fcp1">${r.pts >= 0 ? '+' : ''}${r.pts.toLocaleString()}<small>pt</small></b></div>${r.aid === 'lost' ? '<p class="fcp">容体のゲージが尽きる前に、応急処置をして病院へ運ぼう。</p>' : `<table><tr><td>基本点</td><td>${r.base}</td></tr><tr><td>到着の速さ</td><td>${f1(r.kA)}</td></tr><tr><td>処置と搬送の速さ</td><td>${f1(r.kT)}</td></tr><tr><td>容体 ${Math.round(r.hp)}%</td><td>${f1(r.kH)}</td></tr><tr><td>処置の的確さ（合った処置 ${r.skill}%）</td><td>評価に反映</td></tr>${r.kX !== 1 ? `<tr class="${r.kX < 1 ? 'bad' : ''}"><td>${r.aid === 'cure' ? '一撃回復' : r.aid === 'yami' ? '搬送先を報告できない' : '気絶させて運んだ'}</td><td>${f1(r.kX)}</td></tr>` : ''}${r.bonus ? `<tr><td>評価ランク ${r.rk} ボーナス</td><td>+${r.bonus}pt</td></tr>` : ''}</table>`}${r.up ? `<div class="fcu">⬆ ${RANKS[rankIdx(G.career)][0]}に昇進</div>` : ''}`
     : r.faint
-    ? '<div class="fct bad">過労で倒れた</div><p class="fcp">体力が尽き、救急車で運ばれた。炎の近くや小さな放水は体力を使います。🍚スタミナ丼で回復できます。</p>'
+    ? '<div class="fct bad">過労で倒れた</div><p class="fcp">体力が尽き、救急車で運ばれた。炎や煙、組員の攻撃で体力が減ります。🍚スタミナ丼で回復できます。</p>'
     : `<div class="fch"><span class="fcr r${r.rk === '爆' || r.rk === '壊' ? 'X' : r.rk}">${r.rk}</span><div><div class="fct">${r.rk === '壊' ? '焼け落ちた' : r.rk === '爆' ? '爆破で鎮火' : '鎮火'}</div><div class="fcs">${r.dist} ・ ${mmss(r.t)}${r.n > 1 ? ` ・ ${r.n}棟に延焼` : ''}</div></div><b class="fcp1">${r.pts >= 0 ? '+' : ''}${r.pts.toLocaleString()}<small>pt</small></b></div>
 <table><tr><td>基本点</td><td>${r.base}</td></tr><tr><td>到着の速さ</td><td>${f1(r.kA)}</td></tr><tr><td>鎮火の速さ</td><td>${f1(r.kT)}</td></tr>${r.rk === '爆' ? `<tr class="bad"><td>${r.kB > 0.5 ? '特殊装備で爆破' : '爆破で消火'}</td><td>${f1(r.kB)}</td></tr>` : r.meg ? '<tr class="bad"><td>め組が手伝った</td><td>×0.70</td></tr>' : `<tr><td>建物の残り ${Math.round(r.keep * 100)}%${r.lost ? `（全壊${r.lost}棟）` : ''}</td><td>${f1(r.kK)}</td></tr>`}${r.cmb > 1 ? `<tr><td>連続鎮火コンボ（${r.cmb}連続）</td><td>${f1(r.cmbM)}</td></tr>` : ''}${r.nosp ? `<tr><td>延焼阻止ボーナス</td><td>+${r.nosp}pt</td></tr>` : ''}</table>${r.sv ? `<div class="fcs">救出 ${r.sv}人 +${r.sv * 300}pt</div>` : ''}${r.dd ? `<div class="fcs">意識不明 ${r.dd}人 −${r.dd * 150}pt</div>` : ''}${r.aw ? `<div class="fcu">💛 表彰「${r.aw.name}」 +${r.aw.pt.toLocaleString()}pt</div>` : ''}${r.up ? `<div class="fcu">⬆ ${RANKS[rankIdx(G.career)][0]}に昇進</div>` : ''}`;
   $('fcardN').hidden = false;
@@ -65308,11 +65676,41 @@ function nearFire() {
   }
   return b;
 }
+// 最初から：3秒以内に2回押すと、階級・裏金・疑惑・実績・契約・結末をすべて消す（設定は残す）
+let rsT = 0;
+const hasSave = () => !!(G.career || DARK.sus || DARK.ura || DARK.hush || peeN || MEG.n || END.seen || Object.keys(DARK.yowa).length || Object.values(DARK.up).some(v => v) || Object.values(ST119).some(v => v) || Object.values(TTL).some(v => v) || store.get('ends', []).length);
+function resetArm(on) {
+  const b = $('reset119');
+  clearTimeout(rsT);
+  b.classList.toggle('arm', on);
+  b.textContent = on ? 'もう一度押すと、階級も裏金もすべて消える' : '🆕 最初からやり直す';
+  b.hidden = G.started || !hasSave();
+  if (on) rsT = setTimeout(() => resetArm(false), 3000);
+}
+function resetAll() {
+  G.career = 0;
+  Object.assign(DARK, { sus: 0, ura: 0, yowa: {}, up: { car: 0, water: 0, yami: 0 }, hush: 0, lastBand: 0 });
+  darkSave();
+  applyUpg();
+  peeN = 0;
+  for (const o of [ST119, TTL]) for (const k in o) o[k] = 0;
+  MEG.n = 0;
+  END.seen = null;
+  for (const [k, v] of [['career', 0], ['pee', 0], ['st119', ST119], ['ttl119', TTL], ['meg', 0], ['gov', null], ['ends', []]]) store.set(k, v);
+}
+$('reset119').onclick = () => {
+  if (G.started) return;
+  SND.click();
+  if (!$('reset119').classList.contains('arm')) return resetArm(true);
+  resetAll();
+  menu119();
+  $('r119').scrollIntoView({ block: 'center' });
+};
 setSide(AID.side);
 applyUpg();
 DARK.lastBand = DARK.sus >= ACFG.cop.at ? 2 : DARK.sus >= ACFG.press.at ? 1 : 0;
 menu119();
-window.__F = { shots, SPX, armsWant, ARMS, CAP, MEG, END, ST119, SPOT119, fameV, shadowV, endKey, showEnding, capStart, megCall, updateFinal, openMeg, spotNear, spotAct, aegisRemote, aegisFire, AEGIS, takeVeh119, fireLock, updateMeg, AID, DARK, COP, PRESS, foeList, toolsRefresh, COND, aidStart, aidSpot, aidNext, aidCall, aidIncs, aidAct, aidMove, aidDone, aidArrive, aidPick, setSide, susAdd, yamiDeal, openYami, arrest119, nearSite, hospOK, updateAid, SITES, hudAid, hudFire, AIDV, AKIND, callCfg, CALLS, peeAward, awardShow, updateDuty119, callT: () => callT, dutyBegin, LMF, lmFire, rescueFind, rescueAct, RSQ, updateLadder, ladderTip, setCall: v => (callT = v), shiftCard, fireName, vehOK, p119, FIREV, FBS, FIRE, FCFG, HYD, DROPS, fbOf, fbOK, fireStart, firePick, fireStartAt, fireBegin, fireNext, fbTick, fbHurt, fbStage, fbBlast, fbWater, fbFlash, updateFire, fireReset, fireCard, fireIncs, hydNear, TTL, TITLES, titleNow, titleNext, WX119, wxRoll, gangStart, yakSpawnAt, MATE, openSun, sunSpot };
+window.__F = { RIFLE, COP, PRESS, foeList, mkFoe, yakSpawnFrom, YAKC, EW, FAC, FAC_KEYS, facAt, rivalsOf, facVip, GHQ, YAKZ, gangStart, resetAll, SUN, CAPC, capEnd, dutyToast, shots, SPX, armsWant, ARMS, CAP, MEG, END, ST119, SPOT119, fameV, shadowV, endKey, showEnding, capStart, megCall, updateFinal, openMeg, spotNear, spotAct, aegisRemote, aegisFire, AEGIS, takeVeh119, fireLock, updateMeg, AID, DARK, toolsRefresh, COND, aidStart, aidSpot, aidNext, aidCall, aidIncs, aidAct, aidMove, aidDone, aidArrive, aidPick, setSide, susAdd, yamiDeal, openYami, arrest119, nearSite, hospOK, updateAid, SITES, hudAid, hudFire, AIDV, AKIND, callCfg, CALLS, peeAward, awardShow, updateDuty119, callT: () => callT, dutyBegin, LMF, lmFire, rescueFind, rescueAct, RSQ, updateLadder, ladderTip, setCall: v => (callT = v), shiftCard, fireName, vehOK, p119, FIREV, FBS, FIRE, FCFG, HYD, DROPS, fbOf, fbOK, fireStart, firePick, fireStartAt, fireBegin, fireNext, fbTick, fbHurt, fbStage, fbBlast, fbWater, fbFlash, updateFire, fireReset, fireCard, fireIncs, hydNear, TTL, TITLES, titleNow, titleNext, WX119, wxRoll, yakSpawnAt, MATE, openSun, sunSpot };
 
 // 東京119の「遊び方と階級」。ui/guide.js の画面（タブ・開閉）を使い、中身だけを差し替える。
 // 数値と一覧は設定（RANKS・CALLS・VEH・ACFG・UPG・ARMS・MEGC・CAPC・ENDC）から作るので、調整しても説明がずれない
@@ -65369,7 +65767,7 @@ function g119Fire() {
     ) +
     gSub('🔥 連続鎮火コンボと延焼阻止') +
     gList([
-      '火災を消すとコンボが始まり、<b>45秒以内</b>に次の火災を消すと続く。基本点に <b>×1.0＋0.1×（コンボ数−1）</b>（最大×2.0）が掛かる。スコアの横に残り時間が出る',
+      '火災を消すとコンボが始まり、<b>45秒以内</b>に次の火災を消すと続く。基本点に <b>×1.0＋0.1×（コンボ数−1）</b>（最大×2.0）が掛かる。画面の🔥の札に残り時間が出る。<b>爆破で消した分は数えない</b>',
       '火が大きくなると風下へ濃い煙が流れ、<b>延焼の前兆</b>を知らせる。隣へ燃え移る前に消し切ると<b>延焼阻止ボーナス +100pt</b>（小火は除く）',
       '勤務中は<b>隊員（相棒）</b>がついてきて、徒歩の放水を手伝ってくれる。' + rkN(5) + 'からは2名になる'
     ]) +
@@ -65382,7 +65780,8 @@ function g119Fire() {
     ]) +
     gSub('🏚 ヤクザの拠点') +
     gList([
-      `拠点の火災を<b>ロケットランチャーで爆破</b>すると、中から組員が3〜4人出てくる（1件につき2回まで）。武器は自動でラリアットに持ち替わるので、降りたら発射ボタンですぐ技が出る。徒歩の技（ラリアット・ドロップキック・大技）で鎮圧すると<b>1人+${YAK_PT}pt</b>。倒した・ひるんだ組員に近づいて◎（手錠）で<b>逮捕</b>すると、さらに<b>1人+${YAK_ARREST_PT}pt</b>（倒した場合は倒れてから7秒以内に）。先に襲ってくるので疑惑は上がらない`
+      `8つの組の拠点（地図の◆）が火災になることがある。<b>ロケットランチャーで爆破</b>すると、1回目は組員3〜4人、2回目は<b>幹部</b>も出てくる。武器は自動でアサルトライフルに持ち替わる（直前に技を使っていたらラリアット）`,
+      `技で鎮圧すると<b>+${YAKC.pt[0]}pt</b>（幹部 +${YAKC.pt[1]}pt）、倒した・ひるんだ相手を手錠で逮捕すると<b>+${YAKC.ar[0]}pt</b>（幹部 +${YAKC.ar[1]}pt）。正当防衛なので疑惑は上がらない。鎮火しても${YAKC.stay}秒は残る。武器の違いは「🌑 裏の顔」の勢力表へ`
     ])
   );
 }
@@ -65415,7 +65814,8 @@ function g119Aid() {
     gSub('🐉 抗争現場への複合出動') +
     gList([
       rkN(3) + 'から、抗争の巻き添えで負傷者が出る現場に呼ばれることがある（患者1〜2名）',
-      '現場では組員2〜3名が襲ってくる。患者の手当てと搬送が本筋で、組員は技で鎮圧 <b>+200pt</b>、倒す・ひるませれば手錠で逮捕 <b>+150pt</b>'
+      `現場では<b>縄張りの組と、乱入した組</b>が争っている。患者の手当てと搬送が本筋で、組員は技で鎮圧 <b>+${YAKC.pt[0]}pt</b>（幹部 +${YAKC.pt[1]}pt）、倒した・ひるんだ相手は手錠で逮捕 <b>+${YAKC.ar[0]}pt</b>（幹部 +${YAKC.ar[1]}pt）`,
+      '組員どうしの争いで倒れた相手からは、点は入らない'
     ]) +
     gSub('コツ') +
     gList([
@@ -65464,9 +65864,16 @@ function g119Dark() {
     gSub('💴 サンシャイン賄賂（池袋サンシャイン60）') +
     gList([
       '池袋サンシャイン60の入口（地図の黄色い四角）に近づいて◎を押すと、賄賂の話になる',
-      '<b>二階級特進</b>（階級の並びで2つ上）の代償に、<b>疑惑が90%まで上がり、裏金は全額没収</b>。1勤務に1回まで。残り2階級未満では使えない',
-      '特進した階級は、その勤務の減点では巻き戻らない。ただし<b>逮捕されると特進は取り消される</b>（1階級降格したまま戻らない）。疑惑90%のままなので、パトカーに捕まらないよう注意'
+      `裏金<b>${manG(SUN.ura)}以上</b>で<b>1階級昇進</b>。代わりに<b>疑惑が90%まで上がり、裏金は全額没収</b>。1勤務に1回、上がれるのは${rkN(SUN.top)}まで`,
+      '昇進した階級は、その勤務の減点では巻き戻らない。ただし<b>逮捕されると昇進は取り消される</b>（1階級降格したまま戻らない）。疑惑90%のままなので、パトカーに捕まらないよう注意'
     ]) +
+    gSub('🐉 東京の9勢力') +
+    gLead('地図の色がついた地区が縄張り、◆が拠点。その地区の抗争・拠点の火災・要人は、おもにその組が相手になる。') +
+    gTable(
+      ['勢力', '縄張り', '武器'],
+      FAC_KEYS.map(k => gRow(`<i class="gdot" style="background:${FAC[k].col}"></i><b>${FAC[k].n}</b>`, FAC[k].dist ? FAC[k].dist.join('・') : 'そのほかの地区', yakArms(k)))
+    ) +
+    gList(['<b>幹部</b>は体力が2倍以上。スクリューパイルドライバーなら一撃で倒せる', '<b>トクリュウ</b>は弱ると散って逃げる。離される前に倒そう']) +
     gSub('💪 記者と警官への反撃') +
     gList([
       `疑惑が${ACFG.press.at}%をこえると、消防でも<b>ラリアット・ドロップキック・スクリューパイルドライバー</b>を使える`,
@@ -65552,6 +65959,13 @@ function g119Gear() {
         gRow('🚀 <b>ロケットランチャー</b>', `爆風で消す。${rkN(ROCKET_RK)}から。特殊装備庫なら誰でも${ARMS.n}発`)
       ]
     ) +
+    gSub('🪖 アサルトライフル') +
+    gList([
+      `消防でも救急でも、<b>最初の階級から持っている</b>。武器の切り替えで選び、赤いボタンの長押しで連射。弾は${WPN.rifle.mag}発で、撃ち切ると自動でリロード（予備の弾は無制限）`,
+      `組員は至近なら1発、離れていても2発で倒れる。射程は約${Math.round(WPN.rifle.rng * PX2M)}m`,
+      `銃で倒すと鎮圧の点は<b>${pc(RIFLE.pt)}</b>。そのあと手錠をかければ、逮捕の点は同じ`,
+      `<b>市民に当てると疑惑 +${RIFLE.civ}%</b>、警官や記者を撃ち倒すと +${RIFLE.cop}%。火は消せない。おんぶ中は撃てない`
+    ]) +
     gSub('切り札') +
     gList([
       `<b>⚓ イージス艦</b>（${rkN(AEGIS_RK)}）：地図で火災を選び、トマホークで建物ごと吹き飛ばす`,
@@ -65575,7 +65989,7 @@ function g119Map() {
         gRow(dot('#ff9800') + `<b>スタミナ丼屋</b>（${n('don')}）`, '食べて体力全回復、持ち帰りの補充'),
         gRow(dot('#9c27b0') + `<b>闇病院</b>（${n('ym')}）`, '裏金、弱み、強化、口止め'),
         gRow(dot('#ff5722', 1) + `<b>🚀 特殊装備庫</b>（${m('arm')}）`, `消防署と本部のとなり。ロケットランチャー${ARMS.n}発。補充も無料`),
-        gRow(dot('#ffca28', 1) + '<b>💴 池袋サンシャイン60</b>', '賄賂で二階級特進（疑惑90%・裏金は全額没収）。勤務中だけ'),
+        gRow(dot('#ffca28', 1) + '<b>💴 池袋サンシャイン60</b>', `裏金${manG(SUN.ura)}以上で1階級昇進（疑惑90%・裏金は全額没収）。勤務中だけ`),
         gRow(dot('#ef5350', 1) + `<b>🚁 ヘリポート</b>（${m('heli')}）`, `消防ヘリに乗る（${rkN(7)}から）`),
         gRow(dot('#ffb74d', 1) + '<b>🤖 お台場の立像</b>', `ガーディアンに乗る（${rkN(8)}から）`),
         gRow(dot('#90caf9', 1) + '<b>⚓ お台場の南の岸</b>', `イージス艦（${rkN(AEGIS_RK)}から）`),
