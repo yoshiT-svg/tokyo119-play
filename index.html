@@ -4376,6 +4376,17 @@ html[lang="en"] .np .rec dl {
 @media (max-width:560px){#capBar{left:10px;transform:none;top:calc(300px + env(safe-area-inset-top));flex-direction:column;align-items:stretch;gap:3px;width:170px}#capBar span{display:flex;justify-content:space-between;overflow:hidden}.ep .big{font-size:16px!important}}
 .kb.lk{opacity:1!important;filter:none;background:rgba(12,14,20,.72)!important;color:#b4bac6!important;border-style:dashed!important}.kb.lk small{opacity:1;color:#9aa1ae}
 @media (max-width:560px){#banner{top:calc(415px + env(safe-area-inset-top))!important}#msg{z-index:3}}
+.mpanel>#g119{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}#g119 .b{min-height:44px;font-size:14px;font-weight:800}
+#guideOv .gpanel{background:#12151d;border-color:#ff6a3d}#guideTabs .gtab{min-height:40px;font-size:13px;opacity:.85}#guideTabs .gtab.on{background:#7a2414;border-color:#ff6a3d}
+#guideBody{font-size:14px;line-height:1.6;color:#eef0f4}#guideBody .gsub{font-size:15px;margin:16px 0 6px;color:#ffc94d}#guideBody .gul li{margin:5px 0}
+.gtb th{font-size:12px}.gtb td{padding:6px 5px;vertical-align:top}.gdot{display:inline-block;width:11px;height:11px;margin-right:7px;vertical-align:-1px}
+.glead{margin:6px 0 10px;font-size:14px}.gst{list-style:none;counter-reset:g;margin:8px 0;padding:0}.gst li{counter-increment:g;position:relative;padding:7px 0 7px 38px}.gst li:before{content:counter(g);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:50%;background:#e8431f;color:#fff;font-weight:900;text-align:center;line-height:26px}.gst b,.gst span{display:block}.gst span{font-size:13px;color:#b9c0cd}
+.gnow{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:baseline;padding:12px 14px;margin:6px 0 12px;border-radius:12px;background:#2a1712}.gnow span{font-size:12px;color:#d8b7a8}.gnow b{font-size:19px}.gnow em{font-style:normal;font-weight:800;color:#ffc94d}.gnow i{grid-column:1/4;height:8px;border-radius:4px;background:#ffffff22;overflow:hidden;margin:6px 0 3px}.gnow u{display:block;height:100%;background:#ff6a3d}.gnow small{grid-column:1/4;font-size:13px}
+.grk>div{padding:9px 12px;border-bottom:1px solid #ffffff1c}.grk>div>div{display:flex;justify-content:space-between;gap:10px}.grk b{font-size:15px}.grk em{font-style:normal;font-variant-numeric:tabular-nums;color:#c4cad6}.grk p{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 0}.grk p span{font-size:12px;line-height:1.4;padding:3px 8px;border-radius:6px;background:#ffffff14}.grk p .no{background:none;padding-left:0;color:#9aa1ae}.grk .now{background:#e8431f33;border-radius:10px;border-bottom-color:transparent}.grk .now b:after{content:'いまここ';font-size:11px;margin-left:8px;padding:2px 7px;border-radius:5px;background:#e8431f;color:#fff}
+#guideTabs{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}#guideTabs .gtab{padding:5px 2px;font-size:12px;white-space:nowrap;min-height:38px}
+@media (min-width:700px){#guideTabs{grid-template-columns:repeat(8,1fr)}}
+.gtb.nw td:last-child{white-space:nowrap}.gtb.hf{table-layout:fixed}.gtb td em{font-style:normal;font-weight:800;color:#ffc94d;white-space:nowrap}
+.gtb.hf td{white-space:normal!important}
 </style>
 </head>
 <body>
@@ -4433,7 +4444,7 @@ html[lang="en"] .np .rec dl {
     <div class="sect" id="secArm">EQUIPMENT / 装備</div>
     <div id="asel"></div>
     <div class="sect" id="secDiff">DIFFICULTY / 難易度</div><div id="diffSel"><button data-d="easy">イージー</button><button data-d="normal">ノーマル</button><button data-d="hard">ハード</button></div><div id="diffInfo"></div>
-    <div id="startWrap"><button class="b big" id="startBtn">▶ 出勤</button><button class="b" id="restartBtn" hidden>🆕 最初から<small>巡査から</small></button><button class="b" id="offMBtn" hidden>🏁 非番（勤務終了）</button><button class="b" id="quitBtn" hidden>🏠 記録せずにホームへ</button></div><button class="b" id="off119" hidden>🏁 勤務を終える</button><div id="p119b"><div class="s119">乗る車両</div><div id="v119"></div><div class="s119">設定</div></div>
+    <div id="startWrap"><button class="b big" id="startBtn">▶ 出勤</button><button class="b" id="restartBtn" hidden>🆕 最初から<small>巡査から</small></button><button class="b" id="offMBtn" hidden>🏁 非番（勤務終了）</button><button class="b" id="quitBtn" hidden>🏠 記録せずにホームへ</button></div><button class="b" id="off119" hidden>🏁 勤務を終える</button><div id="g119"><button class="b" id="help119">📖 遊び方</button><button class="b" id="rank119">⬆ 階級の解説</button></div><div id="p119b"><div class="s119">乗る車両</div><div id="v119"></div><div class="s119">設定</div></div>
     <div class="opts"><button class="b" id="viewMBtn">視点</button><button class="b" id="todBtn">時間帯</button><button class="b" id="qBtn">画質</button><button class="b" id="sndBtn">音</button><button class="b" id="ctrlBtn">操作</button><button class="b" id="sensBtn">ハンドル感度</button><button class="b" id="wxBtn">天気</button><button class="b" id="hapBtn">振動</button><button class="b" id="plockBtn">FPSマウス</button><button class="b" id="fsBtn">⛶ 全画面</button><button class="b" id="langBtn">🌐 言語：日本語</button></div>
     <details id="mDetails">
       <summary>くわしい説明（全部）</summary>
@@ -4471,7 +4482,7 @@ html[lang="en"] .np .rec dl {
     </details>
   </div>
 </div>
-<div id="guideOv" class="ov" hidden><div class="panel gpanel"><div class="ghead"><b>📖 ゲームガイド</b><button class="b" id="guideClose">✕ 閉じる</button></div><div id="guideTabs"></div><div id="guideBody"></div></div></div>
+<div id="guideOv" class="ov" hidden><div class="panel gpanel"><div class="ghead"><b>📖 東京119の遊び方</b><button class="b" id="guideClose">✕ 閉じる</button></div><div id="guideTabs"></div><div id="guideBody"></div></div></div>
 <div id="aegisOv" hidden><div class="aeh"><b>⚓ イージス艦 CIC</b><span id="aeInfo"></span><span class="ctrlWarn" id="aeWarn" hidden></span><button class="b" id="aeExit">⚓ 終了</button></div><div class="aebody"><canvas id="aeMap"></canvas><div class="aeside"><div id="aeList"></div><button class="b big" id="aeFire">🚀 トマホーク発射</button><div class="dim aenote">地図の🔥か一覧で火災を選ぶ。1発で建物ごと吹き飛ばして消す（点数は30%・逃げ遅れがいると巻き込む）</div></div></div></div>
 <div id="droneOv" hidden><div class="aeh"><b>🛸 ドローン基地 管制室</b><span id="drInfo"></span><span class="ctrlWarn" id="drWarn" hidden></span><button class="b" id="drExit">🛸 管制室を出る</button></div><div class="aebody"><canvas id="drMap"></canvas><div class="aeside"><div id="drList"></div><button class="b big" id="drFire">🛸 ドローン出撃</button><div class="dim aenote">目標は右翼・左翼・チンピラと小さな事案だけ（110番の抗争・暴動・厳戒令・拠点襲撃には出撃できない）。集団・カーチェイスは自爆、ほかは低空で近づいてスピーカーで対応。1機で解決。右翼・左翼・チンピラ＝治安は80%までの不足分の半分・スコアなし・表彰なし／小さな事案＝点数と治安の回復が半分</div></div></div></div>
 <div id="raptorOv" hidden><div class="aeh"><b>✈ 国会議事堂 米軍出撃要請</b><span id="rpInfo"></span><span class="ctrlWarn" id="rpWarn" hidden></span><button class="b" id="rpExit">✈ 管制を出る</button></div><div class="aebody"><canvas id="rpMap"></canvas><div class="aeside"><div id="rpList"></div><div style="display:flex;gap:6px;margin-bottom:6px"><button class="b" id="rpModeF" style="flex:1">✈ F-22（厚木）</button><button class="b" id="rpModeS" style="flex:1">🚀 SLCM（潜水艦）</button></div><button class="b big" id="rpFire">✈ F-22 出撃要請</button><div class="dim aenote" id="rpNoteF" data-i18n-html>内閣総理大臣だけ。厚木からスクランブル発進した F-22 ラプターが東京上空へ。目標が2人以上なら JDAM（精密誘導爆弾）、1人なら M61 機関砲で鎮圧（市民の誤射・始末書なし）。点数25%・表彰なし・治安の回復はトマホーク並み。<b>3回ごとに厳戒令</b>（発令中なら重ねない）。職務質問・酔っぱらいには出せない</div><div class="dim aenote" id="rpNoteS" hidden data-i18n-html>東京湾の海中に展開した米原子力潜水艦から、SLCM（潜水艦発射巡航ミサイル）を発射。海中から水面を破って点火し、トマホークと同じ飛び方で目標へ。威力・点数（25%）・治安の回復はトマホーク並み。クールダウン20秒。要請回数と<b>3回ごとの厳戒令</b>は F-22 と共通</div></div></div></div>
@@ -4552,7 +4563,7 @@ html[lang="en"] .np .rec dl {
 <script>
 (()=>{
 'use strict';
-const BUILD_ID='786b2cc979';window.__BUILD=BUILD_ID;
+const BUILD_ID='99900045e3';window.__BUILD=BUILD_ID;
 // 共通の土台：DOM参照・保存(store)・乱数(RR)・数学ヘルパー
 const $ = id => document.getElementById(id);
 const cv = $('c');
@@ -64835,6 +64846,279 @@ applyUpg();
 DARK.lastBand = DARK.sus >= ACFG.cop.at ? 2 : DARK.sus >= ACFG.press.at ? 1 : 0;
 menu119();
 window.__F = { shots, SPX, armsWant, ARMS, CAP, MEG, END, ST119, SPOT119, fameV, shadowV, endKey, showEnding, capStart, megCall, updateFinal, openMeg, spotNear, spotAct, aegisRemote, aegisFire, AEGIS, takeVeh119, fireLock, updateMeg, AID, DARK, COP, PRESS, foeList, toolsRefresh, COND, aidStart, aidSpot, aidNext, aidCall, aidIncs, aidAct, aidMove, aidDone, aidArrive, aidPick, setSide, susAdd, yamiDeal, openYami, arrest119, nearSite, hospOK, updateAid, SITES, hudAid, hudFire, AIDV, AKIND, callCfg, CALLS, peeAward, awardShow, updateDuty119, callT: () => callT, dutyBegin, LMF, lmFire, rescueFind, rescueAct, RSQ, updateLadder, ladderTip, setCall: v => (callT = v), shiftCard, fireName, vehOK, p119, FIREV, FBS, FIRE, FCFG, HYD, DROPS, fbOf, fbOK, fireStart, firePick, fireStartAt, fireBegin, fireNext, fbTick, fbHurt, fbStage, fbBlast, fbWater, fbFlash, updateFire, fireReset, fireCard, fireIncs, hydNear };
+
+// 東京119の「遊び方と階級」。ui/guide.js の画面（タブ・開閉）を使い、中身だけを差し替える。
+// 数値と一覧は設定（RANKS・CALLS・VEH・ACFG・UPG・ARMS・MEGC・CAPC・ENDC）から作るので、調整しても説明がずれない
+const pc = v => Math.round(v * 100) + '%',
+  rkN = k => RANKS[k][0],
+  gSub = t => `<div class="gsub">${t}</div>`,
+  gLead = t => `<p class="glead">${t}</p>`,
+  manG = v => v.toLocaleString() + '万円';
+function g119Start() {
+  return (
+    gLead('東京消防庁の一員として119番に急行する。<b>表では正義のヒーロー、裏では闇社会とつながる男</b>。どちらの道でも、めざすのは東京都知事。') +
+    `<ol class="gst">
+<li><b>消防か救急を選び、勤務を始める</b><span>車両もホーム画面で選べる</span></li>
+<li><b>119番が入ったら、紫の線に沿って急行</b><span>早く着くほど点数が上がる。🚨サイレンで車がよける</span></li>
+<li><b>消防は火を消す。救急は手当てして病院へ</b><span>赤いボタンが道具、◎ボタンが乗り降り・救出・おんぶ</span></li>
+<li><b>点数がたまると昇進</b><span>強い車両と大きな現場が増える</span></li>
+</ol>` +
+    gSub('最初のコツ') +
+    gList([
+      '最初は<b>ポンプ車</b>がおすすめ。乗ったまま、赤いボタンの長押しで放水できる',
+      `体力が0になると過労で倒れ、勤務が終わる。<b>🍚スタミナ丼</b>（最大${BAL.anpan.n}杯）で${pctHP(BAL.anpan.heal)}回復`,
+      `早く昇進したい時は<b>🚀特殊装備庫</b>へ。階級に関係なくロケットランチャーを${ARMS.n}発もらえる`,
+      '階級・裏金・疑惑は自動で保存される。勤務を終えるのは、一時停止の「🏁 勤務を終える」'
+    ])
+  );
+}
+function g119Fire() {
+  return (
+    gSub('火の消し方') +
+    gList([
+      '火は階と区画ごとに燃え広がり、上の階へのぼりやすい。<b>下の階から順に消す</b>',
+      '赤いボタンを押し続けると、近くの燃えている所を自動で狙う。裏側の火は、建物の反対へ回る',
+      '水が空になったら、赤い<b>消火栓</b>の近くに止めると自動で給水。ヘリは川か海の上',
+      '長く燃えた建物は 損傷 → 一部崩落 → 半壊 → 全壊。風下の建物には燃え移るので、先に濡らして防ぐ',
+      'ガス漏れやヤクザの拠点（火薬庫）は爆発する。警告が出たら離れる。<b>化学車の泡</b>なら抑え込める'
+    ]) +
+    gSub('逃げ遅れた人の救出') +
+    gList([
+      '徒歩で建物のそばの◎から突入。上の階ほど時間がかかり、煙で体力も減る',
+      '<b>はしご車</b>は高い階から、<b>ヘリ</b>はワイヤーで救出できる',
+      '1人救出で<b>+300pt</b>、間に合わないと<b>−150pt</b>'
+    ]) +
+    gSub('点数の決まり方') +
+    gTable(
+      ['内容', '倍率'],
+      [
+        gRow('到着の速さ', '×0.7〜1.4'),
+        gRow('鎮火の速さ', '×0.6〜1.6'),
+        gRow('建物の残り具合', '×0.3〜1.0（全壊は0点）'),
+        gRow('ロケットや大型兵器で爆破', `×${FCFG.blastK}`),
+        gRow('🚀特殊装備庫のロケットで爆破', `×${ARMS.kB}`)
+      ]
+    ) +
+    gSub('💛 小便での表彰') +
+    gList([`ほとんど小便だけで消すと表彰。小火で+${PEE_PT.small}pt、名所なら+${PEE_PT.lm.toLocaleString()}pt。小火が狙い目`]) +
+    gSub('🌋 首都大火') +
+    gList([
+      `<b>${rkN(CAPC.rk)}</b>から、1回の勤務で${CAPC.every}件消すと発生。強風の夜に名所を含む3か所が同時に燃える`,
+      `全壊を防いだ建物1つにつき+${CAPC.pt.toLocaleString()}pt、全部守るとさらに+${CAPC.all.toLocaleString()}pt`
+    ])
+  );
+}
+function g119Aid() {
+  const B = { cpr: '🫀 心臓マッサージ、⚡ AED', breath: '💨 人工呼吸' };
+  return (
+    gSub('流れ') +
+    `<ol class="gst">
+<li><b>患者のそばで車両を降りる</b><span>容体のゲージが0になる前に</span></li>
+<li><b>応急処置のゲージをためる</b><span>赤いボタンで処置。左の丸いボタンで処置を切り替え</span></li>
+<li><b>◎でおんぶ → 車両のそばで◎</b><span>緑の印の病院へ。満床の時は次の病院へ</span></li>
+</ol>` +
+    gSub('患者に合う処置') +
+    gTable(
+      ['患者', '効く処置'],
+      [
+        gRow('<b>心停止</b>', B.cpr),
+        gRow('<b>呼吸困難</b>', B.breath),
+        gRow('<b>泥酔</b>', '💪 ラリアット、🦶 ドロップキック、🌀 大技'),
+        gRow('<b>錯乱</b>', '🦶 ドロップキックで止める。💪 🌀 も効く'),
+        gRow('<b>要人</b>', '手当てして病院へ。または気絶させて闇病院へ')
+      ]
+    ) +
+    gSub('コツ') +
+    gList([
+      '心臓マッサージは<b>拍に合わせて</b>押す。うまくいくと<b>一撃回復</b>で、搬送なしの点数2倍',
+      'AEDは長押しでためて、ちょうどよい所で離す',
+      '搬送中にぶつけたり急に曲がったりすると容体が悪くなる。<b>救急車とリムジン</b>は揺れに強い',
+      '泥酔と錯乱のほかの一般の人に荒療治をすると、疑惑が上がる',
+      '助けられないと<b>−200pt</b>'
+    ])
+  );
+}
+function g119Dark() {
+  const S = ACFG.sus,
+    s = v => `<em>${v > 0 ? '+' : '−'}${Math.abs(v)}%</em>`;
+  return (
+    gSub('🏚 闇病院（地図の紫の印）') +
+    gList([
+      '組長・幹部・警察幹部を<b>荒療治で気絶</b>させ、闇病院へ運び込む。その場で次のどちらかを選ぶ',
+      `<b>💴 裏金を取る</b>：${manG(VIPS.exec.ura[0])}〜${manG(VIPS.pol.ura[1])}。リムジンなら1.5倍`,
+      `<b>🤝 弱みを握る</b>：${YOWA_MAX}つでその組を従え、毎分20万円の上納金。警察なら疑惑が4割上がりにくくなる`
+    ]) +
+    gSub('裏金の使い道（闇病院の窓口）') +
+    gTable(
+      ['強化', '1段階ごとの効果', '値段（万円）'],
+      Object.values(UPG).map(u => gRow(`${u.ic} <b>${u.n}</b>`, u.d, u.c.join('→')))
+    ) +
+    gList([`🤫 口止め：疑惑 −${ACFG.hush.cut}%。${ACFG.hush.base}万円から、使うたびに${ACFG.hush.step}万円ずつ高くなる`]) +
+    gSub('👁 疑惑ゲージ') +
+    gTable(
+      ['疑惑', '起きること'],
+      [
+        gRow(`<b>${ACFG.press.at}%から</b>`, '📷 記者がつきまとう。悪事を撮られると余計に上がる'),
+        gRow(`<b>${ACFG.cop.at}%から</b>`, '🚓 パトカーが追ってくる。捕まると逮捕'),
+        gRow('<b>100%</b>', '即逮捕。<b>1階級下がり、裏金の半分を没収</b>。疑惑は30%に戻る')
+      ]
+    ) +
+    gTable(
+      ['上がる', '下がる'],
+      [
+        gRow(`裏金を取る ${s(S.yami)}`, `要人をふつうに病院へ ${s(S.vip)}`),
+        gRow(`弱みを握る ${s(S.favor)}`, `救急の搬送・一撃回復 ${s(S.aid)}`),
+        gRow(`ロケットで爆破 ${s(S.blast)}`, `放水で鎮火 ${s(S.fire)}`),
+        gRow(`特殊装備庫のロケットや大型兵器 ${s(ARMS.sus)}`, `闇病院で口止め ${s(-ACFG.hush.cut)}`)
+      ]
+    ).replace('gtb', 'gtb hf') +
+    gSub('💪 記者と警官への反撃') +
+    gList([
+      `疑惑が${ACFG.press.at}%をこえると、消防でも<b>ラリアット・ドロップキック・スクリューパイルドライバー</b>を使える`,
+      '警官2人をのすと、しばらく追ってこない。闇病院に逃げ込んでもまける',
+      'ただし1人のすごとに疑惑が少し上がる'
+    ])
+  );
+}
+// 階級ごとに増えるもの（設定から集める）
+function rankGets(k) {
+  const L = [];
+  for (const v of [...FIREV, ...AIDV]) if (VEH[v].rk === k && k) L.push((VEH[v].aid ? '🚑 ' : '🚒 ') + VEH[v].sn);
+  if (k === ROCKET_RK) L.push('🚀 ロケットランチャー（弾数制限なし）');
+  if (k === AEGIS_RK) L.push('⚓ イージス艦');
+  if (k === GOV_RK) L.push('🏮 め組', '🎬 結末');
+  const N = { ghq: '🐉 ヤクザの拠点', high: '🏙 高層ビルの火災', lm: '🗼 名所の火災', pol: '🎖 警察幹部', cap: '🌋 首都大火' };
+  for (const n in N) if (kindRk(n) === k) L.push(N[n]);
+  const c = CALLS.findIndex(x => x.rk === k);
+  if (c > 0 && CALLS[c].max > CALLS[c - 1].max) L.push(`📻 同時に${CALLS[c].max}件まで通報`);
+  if (!k) L.push('🚒 消防バイク・ポンプ車', '🚑 ビッグスクーター・救急車');
+  return L;
+}
+function g119Rank() {
+  const k = curRk(),
+    n = RANKS[k + 1],
+    a = RANKS[k][1],
+    w = n ? clamp((G.career - a) / (n[1] - a), 0, 1) : 1;
+  return (
+    `<div class="gnow"><span>いまの階級</span><b>${rkN(k)}</b><em>${G.career.toLocaleString()}pt</em><i><u style="width:${(w * 100).toFixed(1)}%"></u></i><small>${n ? `${n[0]}まで あと ${(n[1] - G.career).toLocaleString()}pt` : '最高の階級'}</small></div>` +
+    `<div class="grk">${RANKS.map((r, i) => `<div class="${i === k ? 'now' : i < k ? 'ok' : ''}"><div><b>${i <= k ? '' : '🔒 '}${r[0]}</b><em>${r[1].toLocaleString()}pt</em></div><p>${rankGets(i).map(t => `<span>${t}</span>`).join('') || '<span class="no">点数を積む時期</span>'}</p></div>`).join('')}</div>` +
+    gSub('昇進のしくみ') +
+    gList([
+      '消防と救急の点数は合計され、必要な点数に届いたその場で昇進する',
+      '失敗の減点でも階級は下がる。<b>逮捕されると1階級降格</b>',
+      `早く上げるなら<b>🚀特殊装備庫</b>。通報がすぐ入り、爆破でも点数は${pc(ARMS.kB)}。疑惑は1件ごとに+${ARMS.sus}%`
+    ]) +
+    gSub('🎬 3つの結末') +
+    gList([
+      '東京都知事になると、それまでの生き方で結末が決まる',
+      '<b>🌟 表の名声</b>：放水での鎮火、救出、搬送、首都大火の終息で上がる。爆破や失敗が多いと伸びない',
+      '<b>🌑 裏の支配力</b>：従えた組と警察、手に入れた裏金、闇病院への搬送で上がる',
+      `名声${ENDC.fame}以上と支配力${ENDC.dark}以上の両方で、特別な結末。それ以外は、より強い方の結末になる`
+    ])
+  );
+}
+function g119Gear() {
+  const D = {
+      fbike: 'いちばん速い。水は少なめで小さな火向き',
+      pumper: '標準。消火栓につながると水が減らない',
+      chem: '泡が広く効き、ガスや火薬庫の爆発を防げる',
+      ladder: '高い階への放水と救出',
+      tank: '大砲で吹き飛ばすか、放水砲で消す',
+      heli: '空中放水・ミサイル・吊り上げ救出',
+      guardian: '冷却放水砲と消火ミサイルを持つ巨大ロボ',
+      bscoot: '渋滞をすり抜けて急行',
+      amb: '搬送中の容体が安定',
+      sbike: '高速。ぶつけると患者に響く',
+      scar: '救急でいちばん速い',
+      limo: 'いちばん揺れない。裏金が1.5倍'
+    },
+    T = L => gTable(['車両', '特徴', '階級'], L.map(k => gRow(`<b>${VEH[k].sn}</b>`, D[k] || '', VEH[k].rk ? rkN(VEH[k].rk) : '最初から'))).replace('gtb', 'gtb nw');
+  return (
+    gSub('🚒 消防の車両') +
+    T(FIREV) +
+    gSub('🚑 救急の車両') +
+    T(AIDV) +
+    gSub('徒歩の道具（消防）') +
+    gTable(
+      ['道具', '使い方'],
+      [
+        gRow('🔫 <b>水鉄砲</b>', 'いつでも使える。小火向き'),
+        gRow('🧯 <b>消火栓ホース</b>', `消火栓から${Math.round(FCFG.hoseL * PX2M)}mまで届く。徒歩ではいちばん頼れる`),
+        gRow('💛 <b>小便</b>', '近づくほど強い。小火なら消せて表彰も'),
+        gRow('🚀 <b>ロケットランチャー</b>', `爆風で消す。${rkN(ROCKET_RK)}から。特殊装備庫なら誰でも${ARMS.n}発`)
+      ]
+    ) +
+    gSub('切り札') +
+    gList([
+      `<b>⚓ イージス艦</b>（${rkN(AEGIS_RK)}）：地図で火災を選び、トマホークで建物ごと吹き飛ばす`,
+      `<b>🏮 め組</b>（${rkN(GOV_RK)}）：国会議事堂で契約（裏金${manG(MEGC.fee)}で${MEGC.n}回）。Fボタンの中から呼び、火消しか闇搬送を任せる`,
+      '戦車・ヘリ・ロボ・イージス艦の爆破は、点数が' + pc(FCFG.blastK) + 'になる。放水ならそのまま'
+    ])
+  );
+}
+function g119Map() {
+  const dot = (c, sq, b) => `<i class="gdot" style="background:${c};border-radius:${sq ? 2 : 50}${sq ? 'px' : '%'};${b ? 'box-shadow:0 0 0 2px ' + b : ''}"></i>`,
+    n = k => SITES.filter(s => s.k === k).length,
+    m = k => SPOT119.filter(s => s.k === k).length;
+  return (
+    gLead('建物の前や光の輪の中で<b>◎</b>を押すと使える。ミニマップを押すと全体の地図が開く。') +
+    gTable(
+      ['場所', 'できること'],
+      [
+        gRow(dot('#ffd54f') + '<b>東京消防庁 本部</b>', '体力の回復、消防と救急の全車両、イージス艦への発射要請'),
+        gRow(dot('#e53935') + `<b>消防署</b>（${n('fs')}）`, '仮眠で体力全回復、スタミナ丼の補充、消防車両の乗り換え'),
+        gRow(dot('#fff', 0, '#2e7d32') + `<b>病院</b>（${n('hp')}）`, '患者の搬送先。手当てで体力全回復、救急車両の乗り換え'),
+        gRow(dot('#ff9800') + `<b>スタミナ丼屋</b>（${n('don')}）`, '食べて体力全回復、持ち帰りの補充'),
+        gRow(dot('#9c27b0') + `<b>闇病院</b>（${n('ym')}）`, '裏金、弱み、強化、口止め'),
+        gRow(dot('#ff5722', 1) + `<b>🚀 特殊装備庫</b>（${m('arm')}）`, `消防署と本部のとなり。ロケットランチャー${ARMS.n}発。補充も無料`),
+        gRow(dot('#ef5350', 1) + `<b>🚁 ヘリポート</b>（${m('heli')}）`, `消防ヘリに乗る（${rkN(7)}から）`),
+        gRow(dot('#ffb74d', 1) + '<b>🤖 お台場の立像</b>', `ガーディアンに乗る（${rkN(8)}から）`),
+        gRow(dot('#90caf9', 1) + '<b>⚓ お台場の南の岸</b>', `イージス艦（${rkN(AEGIS_RK)}から）`),
+        gRow(dot('#ff7043', 1) + '<b>🏮 国会議事堂</b>', `め組との契約、緊急会見で疑惑 −${MEGC.press}%（${rkN(GOV_RK)}から）`)
+      ]
+    ) +
+    gList(['消防署や病院も燃えることがある。被害を受けた施設は使えなくなる'])
+  );
+}
+function g119Ctrl() {
+  return (
+    gSub('📱 スマホ') +
+    gTable(
+      ['ボタン', '役目'],
+      [
+        gRow('<b>左下のスティック</b>', '徒歩の移動、車のハンドル'),
+        gRow('<b>▲ ▼</b>', '車両のアクセル、ブレーキとバック'),
+        gRow('<b>画面をスワイプ</b>', '見回す・狙う'),
+        gRow('<b>大きな赤いボタン</b>', '放水（長押し）、発射、処置'),
+        gRow('<b>その左の丸いボタン</b>', '道具の切り替え'),
+        gRow('<b>◎</b>', '乗り降り、救出、おんぶ、施設に入る。できることに合わせて絵が変わる'),
+        gRow('<b>F</b>', '🍚スタミナ丼、🏮め組などをまとめたボタン'),
+        gRow('<b>サイレン</b>', '鳴らすと一般車が道をゆずる'),
+        gRow('<b>👁 追跡</b>', '視点の切り替え')
+      ]
+    ) +
+    gSub('⌨ パソコン') +
+    gTable(
+      ['キー', '役目'],
+      [
+        gRow('<b>W A S D</b>', '移動・運転'),
+        gRow('<b>F・クリック</b>', '放水・発射・処置'),
+        gRow('<b>G</b>', '◎と同じ'),
+        gRow('<b>Tab</b>', '道具の切り替え'),
+        gRow('<b>H</b>', 'サイレン'),
+        gRow('<b>1 ／ 2</b>', 'め組 ／ スタミナ丼'),
+        gRow('<b>M ／ C ／ P</b>', '全体の地図 ／ 視点 ／ 一時停止'),
+        gRow('<b>Space</b>', 'ヘリの高さ')
+      ]
+    )
+  );
+}
+GUIDE_TABS.length = 0;
+GUIDE_TABS.push(['start', '🔰 はじめに'], ['rank', '⬆ 階級'], ['fire', '🚒 消防'], ['aid', '🚑 救急'], ['dark', '🌑 裏の顔'], ['gear', '🧰 車両'], ['map', '🗺 施設'], ['ctrl', '🎮 操作']);
+GUIDE_TAB = 'start';
+Object.assign(GUIDE_FN, { start: g119Start, rank: g119Rank, fire: g119Fire, aid: g119Aid, dark: g119Dark, gear: g119Gear, map: g119Map, ctrl: g119Ctrl });
+$('help119').onclick = () => openGuide('start');
+$('rank119').onclick = () => openGuide('rank');
 
 // 起動処理と毎フレームのループ frame()
 // 出勤の位置：警視庁本部の前（受付パッドの道路側）。徒歩なら歩道、車両なら車線

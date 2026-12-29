@@ -1,5 +1,5 @@
 // Network-first: always fetch the latest game; cache is only an offline fallback.
-const CACHE = "tokyo119-v1-786b2cc979";
+const CACHE = "tokyo119-v1-99900045e3";
 self.addEventListener("install", e => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
