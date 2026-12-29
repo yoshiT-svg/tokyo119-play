@@ -4563,7 +4563,7 @@ html[lang="en"] .np .rec dl {
 // 不具合の報告用：ゲーム内でエラーが起きたら内容を表示し、コピーしてClaudeに貼れるようにする（ゲームの動きには影響しない）
 (()=>{const en=()=>document.documentElement.lang==='en';const seen=new Set();let txt='';const box=document.getElementById('errBox');
  const show=(msg,where)=>{if(!msg||/ResizeObserver/.test(msg)||seen.has(msg)||seen.size>=3)return;seen.add(msg);let st='';try{const T=window.__T;st=T?` view=${T.G.view} veh=${T.G.vehKey} q=${T.G.q} started=${T.G.started}`:''}catch(e){}
-  txt=`TOKYO KOSO RUSH build=${window.__BUILD||'?'}\n${msg}\n${where||''}\n${navigator.userAgent}\n${st}`;box.querySelector('.em').textContent=(en()?'⚠ Error: ':'⚠ エラー：')+msg;box.hidden=false};
+  txt=`東京119 build=${window.__BUILD||'?'}\n${msg}\n${where||''}\n${navigator.userAgent}\n${st}`;box.querySelector('.em').textContent=(en()?'⚠ Error: ':'⚠ エラー：')+msg;box.hidden=false};
  addEventListener('error',e=>{if(e.filename&&e.filename!==location.href&&!/^blob:|^data:/.test(e.filename))return;show(String(e.message||e.error||'error'),`行${e.lineno}:${e.colno}`+(e.error&&e.error.stack?'\n'+String(e.error.stack).split('\n').slice(0,4).join('\n'):''))});
  addEventListener('unhandledrejection',e=>{const r=e.reason;show('Promise: '+String(r&&r.message||r),r&&r.stack?String(r.stack).split('\n').slice(0,4).join('\n'):'')});
  document.getElementById('errCopy').onclick=()=>{const done=()=>{document.getElementById('errCopy').textContent=en()?'Copied':'コピー済み'};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,()=>{prompt(en()?'Please copy this text':'この文をコピーしてください',txt)});else prompt(en()?'Please copy this text':'この文をコピーしてください',txt)};
@@ -4573,7 +4573,7 @@ html[lang="en"] .np .rec dl {
 <script>
 (()=>{
 'use strict';
-const BUILD_ID='b25c5f2bcf';window.__BUILD=BUILD_ID;
+const BUILD_ID='178553f033';window.__BUILD=BUILD_ID;
 // 共通の土台：DOM参照・保存(store)・乱数(RR)・数学ヘルパー
 const $ = id => document.getElementById(id);
 const cv = $('c');
@@ -11888,7 +11888,7 @@ function doAction() {
     const v = nearPV();
     if (v) {
       if (v.spec && v.spec.draw === 'heli' && !v.spec.robot && !heliRankOK()) {
-        showMsg('🚁 ヘリコプターは【警視総監】以上で使用可能（チート装備なら階級に関係なく乗れる）', 2.4);
+        showMsg('🚁 ヘリコプターは【' + RANKS[VEH.heli.rk][0] + '】以上で使用可能（チート装備なら階級に関係なく乗れる）', 2.4);
         return;
       }
       enterVehicle(v);
@@ -14731,10 +14731,10 @@ function updateDog(dt) {
 
 // 味方（警察官・自衛隊員・ボクサー）の体力・ダウンと、敵対した味方の動き。数値は BAL.allyHp・BAL.host
 //   警察官・自衛隊員：HP 85〜100（人ごとに固定）。プレイヤーや敵の攻撃でHP0になると気絶 → 救急搬送
-//   自分が撃った・殴った警察官：「ニセ警官か！？」と叫んで敵対し、拳銃で撃ってくる。
-//     治安0%の時は近くの警察官が最大2名まで加勢。倒す・🌳4大公園に入る・遠く（1200px）へ15秒離れると追うのをやめる
+//   自分が撃った・殴った警察官：「何者だ！？」と叫んで敵対し、拳銃で撃ってくる。
+//     地区の評判0%の時は近くの警察官が最大2名まで加勢。倒す・🌳4大公園に入る・遠く（1200px）へ15秒離れると追うのをやめる
 //   自分が攻撃したボクサー：敵対して殴りかかってくる（HP80・パンチ16＝雷門仁義組と同じ）。最初の1発だけは市民の誤射
-//   自分が警察官・自衛隊員を倒した：始末書なし・治安だけ下がる
+//   自分が警察官・自衛隊員を倒した：評判だけ下がる（数値の仕組みは従来どおり地区の治安値で持つ）
 function allyHpOf(q) {
   const R = BAL.allyHp;
   return R[0] + Math.floor((q.seed ?? 0.5) * (R[1] - R[0] + 0.999));
@@ -14755,10 +14755,10 @@ function hurtAlly(q, dmg, src) {
   }
   if (q.hp <= 0) allyDown(q, src);
   else if ((wasH || !q.hostile) && RR() < 0.4) {
-    // 敵対した直後は「ニセ警官か！？」を残す
+    // 敵対した直後は「何者だ！？」を残す
     q.talk = 1.4;
     q.say = q.hostile
-      ? pick(['くっ…！', 'ニセ警官め！'])
+      ? pick(['くっ…！', '何をする！'])
       : pick(['うっ、被弾した！', 'くそっ！', '援護を頼む！']);
   }
 }
@@ -14778,19 +14778,19 @@ function allyDown(q, src) {
   q.hostile = null;
   DUTY.allyDown = (DUTY.allyDown || 0) + 1;
   if (src.by === 'player' && q.cop) {
-    // 警察官・自衛隊員を倒した：始末書なし・治安だけ下がる（敵対していた警察官でも同じ。敵対したボクサーは何もなし）
+    // 警察官・自衛隊員を倒した：評判だけ下がる（敵対していた警察官でも同じ。敵対したボクサーは何もなし）
     DUTY.allyDownP = (DUTY.allyDownP || 0) + 1;
     secAdd(-BAL.host.secDown, q.x, q.y);
-    floatText(q.x, q.y - 34, T_`治安 −${BAL.host.secDown * BAL.dsec.main}%`, '#ef9a9a');
+    floatText(q.x, q.y - 34, T_`評判 −${BAL.host.secDown * BAL.dsec.main}%`, '#ef9a9a');
     if (!was)
       showMsg(
-        T_`💥 ${q.sdf ? '自衛隊員' : '警察官'}を誤射で倒してしまった…（始末書なし・この地区の治安 −${BAL.host.secDown * BAL.dsec.main}%）`,
+        T_`💥 ${q.sdf ? '自衛隊員' : '警察官'}を倒してしまった…（この地区の評判 −${BAL.host.secDown * BAL.dsec.main}%）`,
         2.4
       );
   }
   if (hyp(q.x - player.x, q.y - player.y) < 500) floatText(q.x, q.y - 20, '💫 気絶… 🚑', '#fff59d');
 }
-// 警察官が敵対する（join＝治安0%の加勢）
+// 警察官が敵対する（join＝評判0%地区での加勢）
 function copHostile(q, join) {
   if (q.hostile || !q.cop || q.sdf || q.sat || q.yoko || q.helper || q.gone || (q.state === 'down' && q.ko))
     return false;
@@ -14800,13 +14800,13 @@ function copHostile(q, join) {
   q.retreat = false;
   q.leaveT = null;
   q.talk = 2.2;
-  q.say = join ? pick(['加勢する！', 'ニセ警官を止めろ！', '応援に来た、撃て！']) : 'ニセ警官か！？';
+  q.say = join ? pick(['加勢する！', '止めろ！', '応援に来た、撃て！']) : '何者だ！？';
   DUTY.copHostile = (DUTY.copHostile || 0) + 1;
   if (join) return true;
   SND.alert();
-  showMsg('🚨 警察官を攻撃した！「ニセ警官か！？」 拳銃で撃ってくる（🌳4大公園に逃げ込めば振り切れる）', 2.8);
+  showMsg('🚨 警察官を攻撃した！ 拳銃で撃ってくる（🌳4大公園に逃げ込めば振り切れる）', 2.8);
   if (dsecAt(q.x, q.y) < 1) {
-    // その地区の治安0%：近くの警察官が最大2名まで加勢
+    // その地区の評判0%：近くの警察官が最大2名まで加勢
     const C = BAL.host,
       near = peds.filter(
         o =>
@@ -14827,7 +14827,7 @@ function copHostile(q, join) {
       if (n >= C.join) break;
       if (copHostile(o, true)) n++;
     }
-    if (n) showMsg(T_`🚨 治安0%：近くの警察官${n}名も加勢してきた！（🌳4大公園へ）`, 2.6);
+    if (n) showMsg(T_`🚨 近くの警察官${n}名も加勢してきた！（🌳4大公園へ）`, 2.6);
   }
   return true;
 }
@@ -14840,7 +14840,7 @@ function boxerHostile(q) {
   q.hpMax = BAL.host.boxerHp;
   q.hp = Math.min(q.hp, q.hpMax);
   q.talk = 2;
-  q.say = pick(['てめぇ、やる気か！', '警察だろうが容赦しねぇ！', 'かかってこいや！']);
+  q.say = pick(['てめぇ、やる気か！', '消防士だろうが容赦しねぇ！', 'かかってこいや！']);
   DUTY.boxerHostile = (DUTY.boxerHostile || 0) + 1;
   showMsg('🥊 ボクサーを怒らせた！ 殴りかかってくる（🌳4大公園に逃げ込めば振り切れる）', 2.4);
 }
@@ -14919,7 +14919,7 @@ function updateHostile(q, dt) {
   SND.gun(mx, my);
   if (RR() < 0.12) {
     q.talk = 1.4;
-    q.say = pick(['止まれ！', '武器を捨てろ、ニセ警官！', '撃つぞ！']);
+    q.say = pick(['止まれ！', '武器を捨てろ！', '撃つぞ！']);
   }
 }
 
@@ -17876,7 +17876,7 @@ function fireDone(inc) {
     FIRE.comboT = G.time;
     cmb = FIRE.combo;
     cmbM = Math.min(2, 1 + 0.1 * (cmb - 1));
-    if (inc.blds.length === 1 && !inc.small) nosp = 100; // 延焼が一度も起きる前に鎮火：延焼阻止ボーナス
+    if (inc.blds.length === 1 && !inc.small && inc.blds[0].warned) nosp = 100; // 延焼の前兆が出たのに、燃え移る前に鎮火：延焼阻止ボーナス
     ttlAdd('fire');
   }
   const pts = Math.round(pts0 * cmbM) + sv * 300 - dd * 150 + nosp;
@@ -18078,7 +18078,11 @@ function updateWater(dt) {
       const f = lf || hit.fb || (d.k !== 'pee' && fireIncs().length ? fbOf(hit) : null);
       if (f) {
         const hot = fbWater(f, wx, wy, d.h, W.pw * waterK() * (W.foam && f.inc && f.inc.cause === 'gas' ? 2 : 1), W.R);
-        if (hot > 0 && f.inc) f.inc[d.k === 'pee' ? 'wPee' : 'wOth'] = (f.inc[d.k === 'pee' ? 'wPee' : 'wOth'] || 0) + W.pw;
+        if (hot > 0 && f.inc) {
+          // 隊員（mate）の放水は他者の放水量 wOth に数えない（小便表彰の判定を隊員の行動に左右させない）
+          if (d.k === 'pee') f.inc.wPee = (f.inc.wPee || 0) + W.pw;
+          else if (!d.mate) f.inc.wOth = (f.inc.wOth || 0) + W.pw;
+        }
         if (W.foam && f.inc) f.inc.foamed = (f.inc.foamed || 0) + 1;
         if (hot > 0.08 && steamT <= 0) {
           steamT = 0.05;
@@ -18758,7 +18762,9 @@ const titleNow = () => {
   for (const [k, n, s] of TITLES) if (TTL[k] >= n) t = s;
   return t;
 };
-const titleNext = () => TITLES.find(([k, n]) => TTL[k] < n) || null;
+// 次の称号：未達成の中で「あと少し」がいちばん小さいもの（リスト順の最初とは限らない）
+const titleNext = () =>
+  TITLES.filter(([k, n]) => TTL[k] < n).sort((a, b) => a[1] - TTL[a[0]] - (b[1] - TTL[b[0]]))[0] || null;
 function ttlAdd(k) {
   const before = titleNow();
   TTL[k]++;
@@ -18786,8 +18792,14 @@ function openSun() {
   const k = curRk(),
     t = Math.min(k + 2, RANKS.length - 1),
     used = !!DUTY.sunN,
-    can = FIRE.duty && !used && t > k;
-  const why = !FIRE.duty ? '勤務中だけ使える' : used ? 'この勤務ではもう賄賂を渡した（1勤務に1回まで）' : t <= k ? '残り2階級未満では使えない（特進先がない）' : '';
+    can = FIRE.duty && !used && k + 2 <= RANKS.length - 1;
+  const why = !FIRE.duty
+    ? '勤務中だけ使える'
+    : used
+      ? 'この勤務ではもう賄賂を渡した（1勤務に1回まで）'
+      : k + 2 > RANKS.length - 1
+        ? '残り2階級未満では使えない（二階級特進の行き先がない）'
+        : '';
   openPanel(
     { k: 'sun', name: '池袋サンシャイン60' },
     `<div class="sth">💴 池袋サンシャイン60</div><div class="sts">「昇進の話なら、こちらへ。対価は"信用"で払ってもらう」</div>
@@ -19137,7 +19149,7 @@ function gangStart() {
 }
 function aidNext() {
   // 抗争の複合出動は控えめな頻度で混ぜる（消防司令補から。同時に2件は出さない）
-  if (curRk() >= 1 && RR() < 0.12 && !aidIncs().some(i => i.gang)) {
+  if (curRk() >= 3 && RR() < 0.12 && !aidIncs().some(i => i.gang)) {
     const g = gangStart();
     if (g) return g;
   }
@@ -20018,11 +20030,12 @@ ${own.length ? `<div class="ssec">握っている弱み</div><div class="sts">${
   if (COP.on) copLose('🏚 闇病院に隠れてパトカーをまいた');
   padFocusFirst($('site'));
 }
-// 逮捕：1階級下がり、裏金の半分を没収。疑惑は30に戻る
+// 逮捕：1階級下がり、裏金の半分を没収。疑惑は30に戻る。賄賂の特進は取り消し（bribeMin を解除し、降格したまま戻らない）
 function arrest119() {
   if (FIRE.faint) return;
   FIRE.faint = true;
   foeReset();
+  DUTY.bribeMin = 0; // 賄賂の特進は取り消し：現場を片づけた時に特進先へ跳ね戻らないようにする
   const k = curRk(),
     k1 = Math.max(0, k - 1),
     lost = Math.floor(DARK.ura / 2);
@@ -20562,12 +20575,12 @@ function updateMate(dt) {
     }
     foeRun(m, tx, ty, d > 90 ? 135 : d > 26 ? 85 : 0, dt);
     // 放水補助：プレイヤーが徒歩で放水していて狙い（FIRE.tg）が定まっている時だけ、同じ火へ水滴を送る。
-    // 水滴の間隔を倍にして威力は実質半分ほどに抑える。小便には付き合わない
+    // 水滴は約0.09秒に1滴＝毎秒約11滴で、放水銃（毎秒約22滴）の半分ほど。タンクは消費しない。小便には付き合わない
     m.wT -= dt;
     const T = FIRE.tg,
       k = FIRE.sprayK;
     if (m.wT <= 0 && T && k && WPN[k] && WPN[k].water && k !== 'pee' && G.time - (FIRE.sprayT || -9) < 0.25) {
-      m.wT = 0.24;
+      m.wT = 0.09;
       const W = WPN[k],
         dx = T.x - m.x,
         dy = T.y - m.y,
@@ -21158,11 +21171,7 @@ function flagShot(part, x, y, h) {
   SND.ping(x, y);
   if (G.time - MARTIAL.flagT < 0.5) return; // 散弾・連射の同時ヒットは1回に
   MARTIAL.flagT = G.time;
-  if (INVASION.on) {
-    showMsg('🚨 国家非常事態の最中 — 国旗への発砲でも厳戒令は出ない（首都防衛に集中せよ）', 2.4);
-    return;
-  }
-  startMartial();
+  // 東京119：厳戒令（startMartial）は無効化。国旗に当たっても着弾表現だけで、発令はしない
 }
 // 発令：今の110番は打ち切り（犯人たちは皇居へ向かう）→ 皇居の東の通りに9勢力が集結して大抗争。自衛隊が自動で出動
 // why：発令の理由（国旗への発砲／F-22の出撃要請 sim/raptor.js）。F-22 は発令中なら呼ばない（重ねない・罰も増やさない）
@@ -37585,8 +37594,11 @@ function shotResult(k, r, m, pel) {
   }
   if (r.t === 'wall') {
     const o = r.o;
-    if (o.site && o.site.k === 'ghq') raidHQ(o.site.g);
-    else if (o.hideG) raidHQ(o.hideG);
+    if (o.site && o.site.k === 'ghq') {
+      // 東京119：旧「拠点襲撃」（raidHQ）は無効化。拠点は火災→組員出現（fire119/foe119）が正規経路
+    } else if (o.hideG) {
+      // 東京119：仮設アジト襲撃（raidHQ）も無効化
+    }
     // 建物＝コンクリート：火花ではなく白っぽい粉塵と欠片が落ちる
     emit('debris', r.x, r.y, 3, { sp: 55, life: 0.45, size: 1.1, h: r.h, vh: 25, color: '#b8b2a6' });
     emit('tsmoke', r.x, r.y, 1, { sp: 12, life: 0.55, size: 3.2, h: r.h, vh: 8, g: -2, color: '#cfc9bd' });
@@ -38076,9 +38088,11 @@ function shotHit(s) {
   }
   const o = r.o;
   if (o.isB) bdmgHit(o, s.x, s.y, s.h, s.w); // 建物の破損（主砲・ハイドラ70・JAGM。sim/bdamage.js）
-  if (o.site && o.site.k === 'ghq') raidHQ(o.site.g);
-  else if (o.hideG) raidHQ(o.hideG);
-  else if (o.isB && s.k !== 'missile' && s.k !== 'drone') {
+  if (o.site && o.site.k === 'ghq') {
+    // 東京119：旧「拠点襲撃」（raidHQ）は無効化。拠点は火災→組員出現（fire119/foe119）が正規経路
+  } else if (o.hideG) {
+    // 東京119：仮設アジト襲撃（raidHQ）も無効化
+  } else if (o.isB && s.k !== 'missile' && s.k !== 'drone') {
     // JAGM・ALE は撃った時に数えている。ハイドラ70は1斉射で1回まで
     if (!s.sv) propDamage(1);
     else if (!s.sv.p) {
@@ -38739,6 +38753,7 @@ function startShift() {
   hideT = 0;
 }
 function goHome() {
+  wxRestore(); // 記録せずに帰る経路でも、夜勤・雨天の勤務の顔ぶれは元に戻す
   plockExit();
   $('result').hidden = true;
   $('site').hidden = true;
@@ -40252,7 +40267,7 @@ function drawBld(o, cx, cy) {
     ctx.textBaseline = 'middle';
     ctx.fillText('🐎 馬小屋', cx, cy + 0.5);
   }
-  if (o.site && (o.site.k === 'st' || o.site.k === 'hq')) {
+  if (o.site && (o.site.k === 'st' || o.site.k === 'hq' || o.site.k === 'fs' || o.site.k === 'hp' || o.site.k === 'ym' || o.site.k === 'don')) {
     const cx = (rx0 + rx1) / 2,
       cy = (ry0 + ry1) / 2;
     ctx.fillStyle = '#162a54';
@@ -40265,7 +40280,21 @@ function drawBld(o, cx, cy) {
     ctx.font = '900 10px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(o.site.k === 'hq' ? '★ 警視庁本部' : '🚓 警察署', cx, cy + 0.5);
+    ctx.fillText(
+      o.site.k === 'hq'
+        ? '★ 本部'
+        : o.site.k === 'fs'
+          ? '🚒 消防署'
+          : o.site.k === 'hp'
+            ? '🏥 病院'
+            : o.site.k === 'ym'
+              ? '🌙 闇病院'
+              : o.site.k === 'don'
+                ? '🍚 丼屋'
+                : '🚓 警察署',
+      cx,
+      cy + 0.5
+    );
   }
 }
 function floorLines(o, col) {
@@ -40439,7 +40468,7 @@ function nightPass(T) {
   ctx.globalCompositeOperation = 'source-over';
   drawSignals(true);
 }
-// ===== 拠点（2D）：警察拠点の受付パッド・勢力の拠点の名前・トクリュウの仮設アジト・予約地点
+// ===== 拠点（2D）：119の施設（本部・消防署・病院・闇病院・丼屋）の受付パッドと名前・勢力の拠点の名前・予約地点
 function drawSites2D() {
   ctx.save();
   ctx.textAlign = 'center';
@@ -40461,7 +40490,18 @@ function drawSites2D() {
     ctx.font = '900 12px "Hiragino Sans","Noto Sans JP",sans-serif';
     ctx.lineWidth = 3;
     ctx.strokeStyle = 'rgba(0,0,0,.6)';
-    const lb = s.k === 'hq' ? '🏛 警視庁' : s.k === 'st' ? '🏢 ' + s.sn : '🏠 交番';
+    const lb =
+      s.k === 'hq'
+        ? '🏛 ' + s.sn
+        : s.k === 'fs'
+          ? '🚒 ' + s.name
+          : s.k === 'hp'
+            ? '🏥 ' + s.name
+            : s.k === 'ym'
+              ? '🌙 ' + s.name
+              : s.k === 'don'
+                ? '🍚 ' + s.sn
+                : '🏢 ' + s.sn;
     ctx.strokeText(lb, s.x, s.y);
     ctx.fillStyle = '#9fd0ff';
     ctx.fillText(lb, s.x, s.y);
@@ -40476,9 +40516,9 @@ function drawSites2D() {
     ctx.font = '900 11px "Hiragino Sans","Noto Sans JP",sans-serif';
     ctx.lineWidth = 3;
     ctx.strokeStyle = 'rgba(0,0,0,.7)';
-    const lb = (g.cool > 0 ? '🏴（制圧済）' : '◆ ') + FAC[k].n;
+    const lb = '◆ ' + FAC[k].n; // 東京119：拠点襲撃は無効化したので「🏴（制圧済）」は出さない
     ctx.strokeText(lb, g.x, g.y - 8);
-    ctx.fillStyle = g.cool > 0 ? '#9e9e9e' : FAC[k].col;
+    ctx.fillStyle = FAC[k].col;
     ctx.fillText(lb, g.x, g.y - 8);
   }
   for (const g of HIDE) {
@@ -64022,6 +64062,9 @@ function restartReset() {
 function restartCareer() {
   G.career = 0;
   store.set('career', 0);
+  // 通算の実績・称号（ttl119）も消して、本当の最初からに揃える
+  TTL.fire = TTL.save = TTL.arrest = TTL.subdue = 0;
+  store.set('ttl119', TTL);
   if (!ARMOR[G.armor] || ARMOR[G.armor].cheat) {
     G.armor = 'uniform';
     store.set('armor', G.armor);
@@ -65166,9 +65209,9 @@ function hudAid() {
       }
     }
   }
-  // 患者パネルは、患者に関わっている時だけ出す（搬送中・処置中・処置済み・現場に着いて近い時）。道案内だけの間は隠して視界を空ける
+  // 患者パネルは、患者に実際に関わっている時だけ出す（搬送中・処置中・処置済み＝おんぶ待ち）。現場に着いて近くにいるだけでは出さない
   const el = $('apan'),
-    inv = !!i && (AID.carry === i.q || (AID.act && AID.act.q === i.q) || i.q.ready || (i.arrived && bd < 330 * 330));
+    inv = !!i && (AID.carry === i.q || (AID.act && AID.act.q === i.q) || i.q.ready);
   if (el.hidden !== !inv) el.hidden = !inv;
   if (inv) {
     const q = i.q,
@@ -65350,7 +65393,7 @@ function g119Fire() {
     ]) +
     gSub('🏚 ヤクザの拠点') +
     gList([
-      `拠点の火災を<b>ロケットランチャーで爆破</b>すると、中から組員が3〜4人出てくる（1件につき2回まで）。武器は自動でラリアットに持ち替わるので、降りたら発射ボタンですぐ技が出る。徒歩の技（ラリアット・ドロップキック・大技）で鎮圧すると<b>1人+${YAK_PT}pt</b>。倒した組員に近づいて◎（手錠）で<b>逮捕</b>すると、さらに<b>1人+${YAK_ARREST_PT}pt</b>（倒れてから7秒以内に）。先に襲ってくるので疑惑は上がらない`
+      `拠点の火災を<b>ロケットランチャーで爆破</b>すると、中から組員が3〜4人出てくる（1件につき2回まで）。武器は自動でラリアットに持ち替わるので、降りたら発射ボタンですぐ技が出る。徒歩の技（ラリアット・ドロップキック・大技）で鎮圧すると<b>1人+${YAK_PT}pt</b>。倒した・ひるんだ組員に近づいて◎（手錠）で<b>逮捕</b>すると、さらに<b>1人+${YAK_ARREST_PT}pt</b>（倒した場合は倒れてから7秒以内に）。先に襲ってくるので疑惑は上がらない`
     ])
   );
 }
@@ -65382,8 +65425,8 @@ function g119Aid() {
     ]) +
     gSub('🐉 抗争現場への複合出動') +
     gList([
-      rkN(1) + 'から、抗争の巻き添えで負傷者が出る現場に呼ばれることがある（患者1〜2名）',
-      '現場では組員2〜3名が襲ってくる。患者の手当てと搬送が本筋で、組員は技で鎮圧 <b>+200pt</b>、倒せば手錠で逮捕 <b>+150pt</b>'
+      rkN(3) + 'から、抗争の巻き添えで負傷者が出る現場に呼ばれることがある（患者1〜2名）',
+      '現場では組員2〜3名が襲ってくる。患者の手当てと搬送が本筋で、組員は技で鎮圧 <b>+200pt</b>、倒す・ひるませれば手錠で逮捕 <b>+150pt</b>'
     ]) +
     gSub('コツ') +
     gList([
@@ -65433,7 +65476,7 @@ function g119Dark() {
     gList([
       '池袋サンシャイン60の入口（地図の黄色い四角）に近づいて◎を押すと、賄賂の話になる',
       '<b>二階級特進</b>（階級の並びで2つ上）の代償に、<b>疑惑が90%まで上がり、裏金は全額没収</b>。1勤務に1回まで。残り2階級未満では使えない',
-      '特進した階級は、その勤務の減点では巻き戻らない。ただし疑惑90%のままなので、パトカーに捕まらないよう注意'
+      '特進した階級は、その勤務の減点では巻き戻らない。ただし<b>逮捕されると特進は取り消される</b>（1階級降格したまま戻らない）。疑惑90%のままなので、パトカーに捕まらないよう注意'
     ]) +
     gSub('💪 記者と警官への反撃') +
     gList([
