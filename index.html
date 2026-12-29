@@ -4564,7 +4564,7 @@ html[lang="en"] .np .rec dl {
 <script>
 (()=>{
 'use strict';
-const BUILD_ID='c568bcc5a6';window.__BUILD=BUILD_ID;
+const BUILD_ID='577246af94';window.__BUILD=BUILD_ID;
 // 共通の土台：DOM参照・保存(store)・乱数(RR)・数学ヘルパー
 const $ = id => document.getElementById(id);
 const cv = $('c');
@@ -11867,6 +11867,8 @@ function doAction() {
   const p = player,
     sp = hyp(p.vx, p.vy);
   if (p.spec.draw === 'foot') {
+    const ct = cuffTarget();
+    if (ct && ct.foe === 'yak' && tryCuff()) return; // 倒れた組員が手錠の範囲にいれば、おんぶ等より先に逮捕する
     if (aidAct()) return;
     if (rescueAct()) return;
     const s0 = siteAt(p.x, p.y, 12);
@@ -11932,6 +11934,18 @@ function cuffTarget(r) {
       best = q;
     }
   }
+  // ヤクザの組員は peds に入っていないので別に走査する。かけられるのは倒れている・ひるみ中の組員だけ（距離は通常と同じ）
+  for (const f of YAKZ.list) {
+    if (f.gone || (f.st !== 'down' && !(f.shock > 0))) continue;
+    const d = hyp(f.x - p.x, f.y - p.y);
+    if (d > R) continue;
+    const front = Math.abs(angDiff(p.a, Math.atan2(f.y - p.y, f.x - p.x))) < 1.2;
+    const sc = d * (front ? 1 : 1.5);
+    if (sc < bs) {
+      bs = sc;
+      best = f;
+    }
+  }
   return best;
 }
 function canCuff(q) {
@@ -11946,7 +11960,8 @@ function tryCuff() {
   const p = player;
   const e = cuffTarget();
   if (e) {
-    cuffEnemy(e);
+    if (e.foe === 'yak') yakArrest(e); // 組員は q.en 前提の cuffEnemy へ流さず専用処理へ
+    else cuffEnemy(e);
     return true;
   }
   let n = null,
@@ -19174,8 +19189,12 @@ function roughStart(k) {
     bs = 1e9;
   const see = (q, foe) => {
     const d = hyp(q.x - p.x, q.y - p.y);
-    if (d > R + (foe ? 6 : 0)) return;
-    const v = d * (1 + 0.6 * Math.abs(angDiff(p.aimW, Math.atan2(q.y - p.y, q.x - p.x)))) * (foe ? 0.75 : 1);
+    // 敵（foe）には届きやすくする：ラリアット／ドロップキックは距離の下限を80まで広げ、照準の角度の重みも緩める（囲まれても空振りし続けないため。パイルは接近専用のまま）。患者への判定は従来どおり
+    const lim = foe ? (k === 'pile' ? R + 6 : Math.max(R, 80) + 6) : R;
+    if (d > lim) return;
+    const v = foe
+      ? d * (1 + 0.25 * Math.abs(angDiff(p.aimW, Math.atan2(q.y - p.y, q.x - p.x)))) * 0.75
+      : d * (1 + 0.6 * Math.abs(angDiff(p.aimW, Math.atan2(q.y - p.y, q.x - p.x))));
     if (v < bs) {
       bs = v;
       g = q;
@@ -19869,6 +19888,8 @@ function foeReset() {
   Object.assign(PRESS, { q: null, gone: false, inc: null, shot: 0 });
   YAKZ.list = [];
   YAKZ.n = 0;
+  YAKZ.sw = false;
+  YAKZ.done = false;
 }
 // 消防の時も、記者や警察に追われている間（疑惑50%以上）と、ヤクザの組員が出ている間は3つの技を使える
 function toolsRefresh() {
@@ -20211,8 +20232,9 @@ function copMen(dt, dCar, foot, ps) {
   } else COP.far = 0;
 }
 // ===== ヤクザの拠点火災：ロケットで爆破すると組員が出てくる（sim/fire119.js の fbBlast から呼ばれる）
-const YAKZ = { list: [], n: 0 }; // list：出てきた組員（foe='yak'）。n：この勤務で鎮圧した数
+const YAKZ = { list: [], n: 0, sw: false, done: false }; // list：出てきた組員（foe='yak'）。n：この勤務で鎮圧した数。sw：降車後に一度だけ技へ持ち替える予約。done：鎮圧完了バナーを出したか
 const YAK_PT = 200, // 鎮圧1人の点。既存の目安（抗争の戦闘員の制圧150・救出+300）の間。集団で襲ってくる分、戦闘員より少し上
+  YAK_ARREST_PT = 150, // 倒した組員を手錠で逮捕した時の上乗せ。鎮圧（+200）より小さく、抗争の制圧1人分（150）と同額
   YAK_DMG = 5, // 組員1発のダメージ（4〜6の中間）
   YAK_GAP = 0.9; // 1人あたりの攻撃間隔（秒）
 function yakLk(fac) {
@@ -20237,26 +20259,63 @@ function yakSpawnFrom(inc, o) {
     YAKZ.list.push(f);
   }
   toolsRefresh();
-  showBanner('🏚 ヤクザの拠点から組員が出てきた！', '徒歩の技（ラリアット・ドロップキック・大技）で鎮圧しろ。1人 +' + YAK_PT + 'pt', '#ff8a65');
+  YAKZ.done = false;
+  YAKZ.sw = true; // 出現したら一度だけラリアットへ自動で持ち替える（徒歩なら今すぐ、乗車中なら降車後。yakAutoSwitch）
+  if (player.spec.draw === 'foot') yakAutoSwitch();
+  showBanner('🏚 ヤクザの拠点から組員が出てきた！', '武器はラリアットに持ち替えた。技で鎮圧 +' + YAK_PT + 'pt、倒した組員は手錠で逮捕 +' + YAK_ARREST_PT + 'pt', '#ff8a65');
   SND.alert();
+}
+// 出現時の自動持ち替え：現在の武器が技でない時だけラリアットに合わせる（自分で切り替えた場合は奪わない。一度きり）
+function yakAutoSwitch() {
+  if (!YAKZ.sw) return;
+  YAKZ.sw = false;
+  const cur = FOOTW[OF.wi];
+  if (cur && WPN[cur] && WPN[cur].rough) return; // すでに技を持っている
+  const i = FOOTW.indexOf('lariat');
+  if (i < 0) return;
+  OF.wi = i;
+  OF.rl = 0;
+  OF.rlK = null;
+  G.wSwT = G.time;
+  hudExtra();
 }
 // 技で倒した（foeHit から）。疑惑は上げない（正当防衛）
 function yakDown(f) {
   YAKZ.n++;
   addScore(YAK_PT);
   floatText(f.x, f.y - 44, '+' + YAK_PT + 'pt', '#ffd54f', true);
-  if (!YAKZ.list.some(foeUp)) showBanner('鎮圧完了！', '拠点の組員を全員のした（正当防衛：疑惑は上がらない）', '#ffee58');
+  if (!YAKZ.list.some(foeUp)) {
+    YAKZ.done = true;
+    showBanner('鎮圧完了！', '拠点の組員を全員のした（正当防衛：疑惑は上がらない）', '#ffee58');
+  }
+}
+// 倒れている（または ひるんでいる）組員を手錠で逮捕した（sim/onfoot.js の tryCuff から）。鎮圧の点に上乗せ
+function yakArrest(f) {
+  if (!f || f.gone) return;
+  f.gone = true;
+  YAKZ.list = YAKZ.list.filter(x => x !== f);
+  addScore(YAK_ARREST_PT);
+  SND.cuff();
+  HAP.play('cuff');
+  floatText(f.x, f.y - 44, '+' + YAK_ARREST_PT + 'pt', '#ffd54f', true);
+  showMsg('🔗 組員を逮捕した！ +' + YAK_ARREST_PT + 'pt', 2.4);
+  if (!YAKZ.list.length && !YAKZ.done) {
+    YAKZ.done = true;
+    showBanner('鎮圧完了！', '拠点の組員を全員確保した（正当防衛：疑惑は上がらない）', '#ffee58');
+  }
+  toolsRefresh();
 }
 // 組員の毎フレーム処理（sim/dark119.js の updateDark から updatePress/updateCop と並べて呼ばれる）
 function updateYakz(dt) {
   const p = player,
     foot = p.spec.draw === 'foot';
+  if (foot) yakAutoSwitch(); // 乗車中に出現した場合は、降りた時点で一度だけラリアットへ持ち替える
   for (const f of YAKZ.list) {
     if (f.gone) continue;
     if (f.st === 'down') {
       foeFall(f, dt);
       f.dnT += dt;
-      if (f.dnT > 4) f.gone = true; // 倒れて4秒で消える
+      if (f.dnT > 7) f.gone = true; // 倒れて7秒で消える（手錠で逮捕しに行く猶予）
       continue;
     }
     if (!f.inc || f.inc.done) {
@@ -20284,6 +20343,7 @@ function updateYakz(dt) {
   }
   if (YAKZ.list.some(f => f.gone)) {
     YAKZ.list = YAKZ.list.filter(f => !f.gone);
+    if (!YAKZ.list.length) YAKZ.sw = false; // 組員がいなくなったら持ち替え予約も消す
     toolsRefresh();
   }
 }
@@ -32576,7 +32636,9 @@ function hudExtra() {
   if (pw.dataset.l !== pl) pw.innerHTML = pw.dataset.l = pl;
   // アクションボタン：手錠をかけられる相手が近くにいる時は「🔗 手錠」に変わって光る
   const ta = set('tAct', on),
-    cu = on && foot && !!cuffTarget(),
+    cuT = on && foot ? cuffTarget() : null,
+    cu = !!cuT,
+    cuY = !!(cuT && cuT.foe === 'yak'), // 倒れた組員が手錠の範囲にいる間は、手錠表示を最優先にする
     ca = on && !cu ? csNearAct() : null,
     gd = false, // 湾岸ガーディアンの立像（sim/robot.js）
     rb = on && isRobot(),
@@ -32586,7 +32648,9 @@ function hudExtra() {
     sh = null;
   const sp9 = on && !rsc ? (foot && armsWant()) || (bv ? null : spotNear()) : null,
     st9 = on && !rsc && !bv && !sp9 ? siteAt(player.x, player.y, 8) : null;
-  const tl = rsc
+  const tl = cuY
+    ? T_`${ico('cuff', 'ico md')}<small>手錠</small>`
+    : rsc
     ? `<span class="supIc">${rsc[0]}</span><small>${rsc[1]}</small>`
     : sp9
       ? `<span class="supIc">${sp9.ic}</span><small>${sp9.lab}</small>`
@@ -65009,7 +65073,7 @@ function g119Fire() {
     ]) +
     gSub('🏚 ヤクザの拠点') +
     gList([
-      `拠点の火災を<b>ロケットランチャーで爆破</b>すると、中から組員が3〜4人出てくる（1件につき2回まで）。徒歩の技（ラリアット・ドロップキック・大技）で鎮圧すると<b>1人+${YAK_PT}pt</b>。先に襲ってくるので疑惑は上がらない`
+      `拠点の火災を<b>ロケットランチャーで爆破</b>すると、中から組員が3〜4人出てくる（1件につき2回まで）。武器は自動でラリアットに持ち替わるので、降りたら発射ボタンですぐ技が出る。徒歩の技（ラリアット・ドロップキック・大技）で鎮圧すると<b>1人+${YAK_PT}pt</b>。倒した組員に近づいて◎（手錠）で<b>逮捕</b>すると、さらに<b>1人+${YAK_ARREST_PT}pt</b>（倒れてから7秒以内に）。先に襲ってくるので疑惑は上がらない`
     ])
   );
 }
