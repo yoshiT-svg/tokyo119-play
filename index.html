@@ -4573,7 +4573,7 @@ html[lang="en"] .np .rec dl {
 <script>
 (()=>{
 'use strict';
-const BUILD_ID='e2fe81d98d';window.__BUILD=BUILD_ID;
+const BUILD_ID='3252cb4c58';window.__BUILD=BUILD_ID;
 // 共通の土台：DOM参照・保存(store)・乱数(RR)・数学ヘルパー
 const $ = id => document.getElementById(id);
 const cv = $('c');
@@ -5946,9 +5946,6 @@ i18nAdd({
   '（{0}も乱入）': ' ({0} joined in)',
   '🏴 {0}を襲撃！ 戦闘員{1}名と{2}の{3}名が出撃 — 全員を制圧せよ（始末書 +2）': '🏴 You raided {0}! {1} soldiers and a {2~} ({3} in all) are coming out — take them all down (reprimand +2)',
   'トクリュウの仮設アジト': 'Tokuryu Temporary Hideout',
-  '🚨 イージス艦への攻撃——某国がこれを口実に動き出した！（国家非常事態まで3秒）': '🚨 An attack on the Aegis ship — a foreign power is using it as a pretext! (national emergency in 3 sec)',
-  '🚨 国家非常事態の兆候 — イージス艦への攻撃': '🚨 Signs of a national emergency — attack on the Aegis ship',
-  '🚨 同盟国の軍艦を攻撃した！（厳戒令）': '🚨 You attacked an allied warship! (martial law)',
   'イージス艦への攻撃': 'Attack on the Aegis ship',
   '上空': 'airspace',
   '🚨 国家非常事態：首都防衛戦 — 某国武装ヘリ3機が領空侵犯': '🚨 National emergency: Battle for the Capital — 3 foreign gunships violate our airspace',
@@ -30194,15 +30191,7 @@ function shipShot(x, y, h) {
   const I = INVASION;
   if (G.time - I.shipT < 0.5) return; // 散弾・連射の同時ヒットは1回に
   I.shipT = G.time;
-  if (I.on || I.pendT >= 0) return; // 非常事態の最中・発動予約中は命中エフェクトのみ
-  if (raptorRankOK()) {
-    I.pendT = BAL.inv.delay;
-    showMsg('🚨 イージス艦への攻撃——某国がこれを口実に動き出した！（国家非常事態まで3秒）', 3.2);
-    hlSnap('invasion', '🚨 国家非常事態の兆候 — イージス艦への攻撃', 7, 0.3, AEGIS_SHIP.x, AEGIS_SHIP.y);
-  } else {
-    showMsg('🚨 同盟国の軍艦を攻撃した！（厳戒令）', 2.6);
-    startMartial('イージス艦への攻撃');
-  }
+  // 東京119：イージス艦への攻撃では国家非常事態・厳戒令は発動しない（命中エフェクトのみ）
 }
 // ===== 発動
 function invStart() {
@@ -40291,7 +40280,7 @@ function drawBld(o, cx, cy) {
               ? '🌙 闇病院'
               : o.site.k === 'don'
                 ? '🍚 丼屋'
-                : '🚓 警察署',
+                : '🏢 施設',
       cx,
       cy + 0.5
     );
