@@ -1556,6 +1556,15 @@ body {
   opacity: 0.7;
   font-size: 9px;
 }
+#tl .rk #combo {
+  font-size: 10px;
+  font-weight: 800;
+  color: #ffb74d;
+  white-space: nowrap;
+}
+#tl .rk #combo:empty {
+  display: none;
+}
 #tl .br {
   display: flex;
   align-items: center;
@@ -4324,7 +4333,7 @@ html[lang="en"] .np .rec dl {
 .fch{display:flex;align-items:center;gap:12px}.fcr{font:400 44px/1 'Russo One',sans-serif;width:58px;height:58px;display:grid;place-items:center;border-radius:8px;background:#ffffff14}
 .rS{color:#ffd54f}.rA{color:#80d8ff}.rB{color:#a5d6a7}.rC{color:#cfd8dc}.rX{color:#ff7043}
 .fct{font-size:22px;font-weight:900}.fct.bad{color:#ff8a65}.fcs{font-size:13px;opacity:.8}.fcp{line-height:1.7;font-size:14px}.fcp1{margin-left:auto;font-size:26px;font-variant-numeric:tabular-nums}.fcp1 small{font-size:13px;margin-left:2px}
-#fcard table{width:100%;margin:14px 0;border-collapse:collapse;font-size:14px}#fcard td{padding:5px 0;border-bottom:1px solid #ffffff1c}#fcard td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}#fcard .bad td{color:#ff8a65}
+#fcard table{width:100%;margin:14px 0;border-collapse:collapse;font-size:14px}#fcard td{padding:5px 0;border-bottom:1px solid #ffffff1c}#fcard td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}#fcard .bad td{color:#ff8a65}#fcard tr.mvp td{background:rgba(255,213,79,.13);color:#ffe082;font-weight:800}
 .fcu{color:#ffd54f;font-weight:900;margin-bottom:10px}
 @media (max-width:560px){#fpan{left:10px;right:auto;transform:none;top:calc(128px + env(safe-area-inset-top));width:200px}#guide{top:calc(230px + env(safe-area-inset-top))!important}}
 @media (max-height:480px){.kb{min-height:0;flex-direction:row!important;justify-content:center;gap:6px;padding:8px 4px!important}.kb i{font-size:18px}.kb small{display:none}
@@ -4395,7 +4404,7 @@ html[lang="en"] .np .rec dl {
 <div id="vig"></div>
 <div id="hud">
   <div id="tl">
-    <div class="rk"><span id="rank">巡査</span><b id="score">0</b><span class="u">pt</span></div>
+    <div class="rk"><span id="rank">巡査</span><b id="score">0</b><span class="u">pt</span><span id="combo"></span></div>
     <div class="br"><span class="k">HP</span><div class="bar hp"><i id="hpLag"></i><i id="hpbar"></i></div><b id="hpn">100</b></div>
     <div class="br" id="susRow" hidden><span class="k">疑惑</span><div class="bar s"><i id="susbar"></i></div><b id="susn"></b></div>
     <div id="armor" class="sm"></div>
@@ -4564,7 +4573,7 @@ html[lang="en"] .np .rec dl {
 <script>
 (()=>{
 'use strict';
-const BUILD_ID='577246af94';window.__BUILD=BUILD_ID;
+const BUILD_ID='b25c5f2bcf';window.__BUILD=BUILD_ID;
 // 共通の土台：DOM参照・保存(store)・乱数(RR)・数学ヘルパー
 const $ = id => document.getElementById(id);
 const cv = $('c');
@@ -17301,7 +17310,7 @@ function updateBdmg(dt) {
 // 東京119：火災と建物の破壊。建物の外周を「区画×階」に分け、区画ごとに火の強さ q・燃え残り fu・焦げ c・濡れ w を持つ
 //   f.st：壊れ方の段階（0 無傷〜4 全壊）、f.str：建物の強度（火と爆発の両方で減る）
 const FBS = [];
-const FIRE = { duty: false, shift: { n: 0, sv: 0, dd: 0, pts: 0, lost: 0 }, lad: { yaw: 0, pit: 0.12, len: 40, up: 0 }, wind: { a: 0.6, s: 0.5 }, tick: 0, tank: 100, link: null, hyd: null, res: null, shake: 0, resT: 0, faint: false, next: null, lastKind: 'mid' };
+const FIRE = { duty: false, shift: { n: 0, sv: 0, dd: 0, pts: 0, lost: 0 }, lad: { yaw: 0, pit: 0.12, len: 40, up: 0 }, wind: { a: 0.6, s: 0.5 }, tick: 0, tank: 100, link: null, hyd: null, res: null, shake: 0, resT: 0, faint: false, next: null, lastKind: 'mid', combo: 0, comboT: -99 };
 const fHash = (a, b) => {
   const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
   return v - Math.floor(v);
@@ -17482,7 +17491,7 @@ function fireStart(o, k0, pre, cause, small) {
   fbIgnite(f, small && f.P[r1].ax !== f.P[r0].ax ? (r0 + f.nr - 1) % f.nr : r1, k, 0.25);
   if (k + 1 < f.nf) fbIgnite(f, r0, k + 1, 0.2);
   // 通報までに燃え広がった分を先に進める
-  const b0 = pre != null ? pre : f.lm ? (f.n < 120 ? 0.45 : 0.2) : small ? 0.15 : inc.kind === 'low' ? 0.48 : inc.kind === 'mid' || inc.kind === 'ghq' ? 0.36 : 0.2,
+  const b0 = Math.min(0.82, (pre != null ? pre : f.lm ? (f.n < 120 ? 0.45 : 0.2) : small ? 0.15 : inc.kind === 'low' ? 0.48 : inc.kind === 'mid' || inc.kind === 'ghq' ? 0.36 : 0.2) * (WX119.mode === 'night' ? 1.55 : 1)), // 夜勤は発見が遅れ、通報までに育っている
     mb = FCFG.maxB;
   FCFG.maxB = 0;
   inc.small = !!small;
@@ -17549,6 +17558,11 @@ function fbTick(f, dt) {
   f.lv = !lit ? 0 : f.flash > 0 ? 4 : u > 0.35 ? 3 : u > 0.06 || lit > 3 ? 2 : 1;
   if (!lit) return;
   fbHurt(f, (f.burn * 100 * dt * sl) / FCFG.burnDown, false);
+  // 延焼の前兆：燃えている割合が3割を超えたら、風下へ煙が流れて警告する（実際に燃え移る前）
+  if (f.inc && u > 0.3 && !f.warned) {
+    f.warned = 1;
+    if (hyp(f.o.cx - player.x, f.o.cy - player.y) < 700) showMsg('⚠ 火が大きくなってきた！ 風下の建物へ燃え移る前に消そう（延焼なしで消せばボーナス）', 2.8);
+  }
   // となりへの延焼（風下ほど燃え移りやすい）
   if (f.inc && f.inc.blds.length < FCFG.maxB && u > 0.3)
     for (const e of fbNear(f)) {
@@ -17812,6 +17826,8 @@ function updateFire(dt) {
         const c = f.PK[k * f.nr + r];
         emit('ember', c.x + c.ax * 5, c.y + c.ay * 5, 1, { sp: 16, vx: wx + c.ax * 14, vy: wy + c.ay * 14, life: 2.6, size: 1.2, h: (k + 0.6) * f.ch, vh: 30 });
       }
+      // 延焼の前兆の見た目：火が大きくなると、風下へ濃い煙が流れ出す
+      if (f.burn > 0.28 && RR() < 0.6) emit('tsmoke', f.o.cx + Math.cos(FIRE.wind.a) * 26, f.o.cy + Math.sin(FIRE.wind.a) * 26, 1, { sp: 10, vx: wx * 0.8, vy: wy * 0.8, life: 2.6, size: 11, color: '#5d5850', h: f.H * 0.45, vh: 10, g: -3, jit: 16 });
     }
   }
   for (const inc of INC) {
@@ -17850,7 +17866,20 @@ function fireDone(inc) {
     V = inc.vics || [],
     sv = V.filter(v => v.st === 'ok').length,
     dd = V.filter(v => v.st === 'lost').length,
-    pts = Math.round((base * kA * kT * kK * kB) / 10) * 10 + sv * 300 - dd * 150;
+    pts0 = Math.round((base * kA * kT * kK * kB) / 10) * 10;
+  // 連続鎮火コンボ：45秒以内に次の火災を鎮火すると続く。倍率は「コンボ数−1」で ×1.0 から、最大×2.0（基本点だけに掛ける）
+  let cmb = 0,
+    cmbM = 1,
+    nosp = 0;
+  if (!fell) {
+    FIRE.combo = G.time - FIRE.comboT <= 45 ? (FIRE.combo || 0) + 1 : 1;
+    FIRE.comboT = G.time;
+    cmb = FIRE.combo;
+    cmbM = Math.min(2, 1 + 0.1 * (cmb - 1));
+    if (inc.blds.length === 1 && !inc.small) nosp = 100; // 延焼が一度も起きる前に鎮火：延焼阻止ボーナス
+    ttlAdd('fire');
+  }
+  const pts = Math.round(pts0 * cmbM) + sv * 300 - dd * 150 + nosp;
   const m = kA * kT * kK * kB,
     rk = inc.blastN ? '爆' : fell ? '壊' : m > 1.35 ? 'S' : m > 1 ? 'A' : m > 0.65 ? 'B' : 'C';
   // 小便だけ（9割以上）で消した：表彰
@@ -17858,6 +17887,8 @@ function fireDone(inc) {
     aw = !fell && !inc.blastN && wp > 0 && wp >= (wp + (inc.wOth || 0)) * 0.9 ? peeAward(inc) : null;
   const r0 = rankIdx(G.career);
   G.career = Math.max(0, G.career + pts + (aw ? aw.pt : 0));
+  if (DUTY.bribeMin) G.career = Math.max(G.career, DUTY.bribeMin); // 賄賂の特進は勤務中に巻き戻さない
+  mvpTrack(pts + (aw ? aw.pt : 0), inc.dist + 'の火災');
   stAdd(fell || inc.blastN ? { rough: 1, save: sv } : { clean: 1, save: sv });
   secAdd(fell ? -8 : 6, inc.x, inc.y, false);
   Object.assign(FIRE.shift, { n: FIRE.shift.n + (fell ? 0 : 1), sv: FIRE.shift.sv + sv, dd: FIRE.shift.dd + dd, pts: FIRE.shift.pts + pts + (aw ? aw.pt : 0), pee: (FIRE.shift.pee || 0) + (aw ? 1 : 0), lost: FIRE.shift.lost + lost });
@@ -17870,7 +17901,7 @@ function fireDone(inc) {
   if (!fell) SND.fanfare();
   if (aw) awardShow(aw);
   else showBanner(fell ? '焼け落ちた' : '鎮火', fell ? inc.dist + 'の建物が全壊した' : inc.blastN ? '爆破により鎮火（建物の損害あり）' : inc.dist + 'の火災を消し止めた', '#80d8ff');
-  FIRE.res = { t, arr, lost, keep, base, kA, kT, kK, kB, meg: inc.meg && !inc.blastN, pts: pts + (aw ? aw.pt : 0), rk, n: inc.blds.length, dist: inc.dist, sv, dd, aw, up: rankIdx(G.career) > r0 };
+  FIRE.res = { t, arr, lost, keep, base, kA, kT, kK, kB, meg: inc.meg && !inc.blastN, pts: pts + (aw ? aw.pt : 0), rk, cmb, cmbM, nosp, n: inc.blds.length, dist: inc.dist, sv, dd, aw, up: rankIdx(G.career) > r0 };
   if (FIRE.duty) {
     dutyToast(FIRE.res);
     FIRE.res = null;
@@ -18108,13 +18139,13 @@ function fireReset() {
     f.c.fill(0);
     if (f.fu0) f.fu.set(f.fu0);
     else f.fu.fill(1);
-    Object.assign(f, { str: 100, st: 0, sink: 1, lit: 0, burn: 0, lv: 0, flash: 0, flashed: false, blast: 0, inc: null, peak: 0, puffs: [] });
+    Object.assign(f, { str: 100, st: 0, sink: 1, lit: 0, burn: 0, lv: 0, flash: 0, flashed: false, blast: 0, inc: null, peak: 0, puffs: [], warned: 0 });
     if (f.rows) f.rows = null;
     fbMesh(f);
   }
   DROPS.length = JETS.length = 0;
   for (let i = INC.length - 1; i >= 0; i--) if (INC[i].fire) INC.splice(i, 1);
-  Object.assign(FIRE, { tank: 100, res: null, resT: 0, faint: false, tg: null, hyd: null, link: null, wind: { a: RR() * 6.28, s: 0.3 + RR() * 0.7 } });
+  Object.assign(FIRE, { tank: 100, res: null, resT: 0, faint: false, tg: null, hyd: null, link: null, combo: 0, comboT: -99, wind: { a: RR() * 6.28, s: 0.3 + RR() * 0.7 } });
 }
 // 次の火災（いまいる場所から少し離れた所）。同時に3件まで
 function fireNext(kind) {
@@ -18682,8 +18713,112 @@ const kindRk = k => (k === 'cap' ? CAPC.rk : ([...CALLS, ...AMIX].find(c => c.mi
 const kindOK = k => curRk() >= kindRk(k);
 let callT = 0;
 const callCfg = () => CALLS.filter(c => c.rk <= curRk()).pop();
+// ===== 勤務の顔ぶれ：通常／夜勤／雨天（勤務開始ごとに決まる。勤務が終わると元の天候・時刻に戻す）
+const WX119 = { mode: 'normal', prev: null };
+function wxRoll() {
+  if (WX119.prev) {
+    // 前の勤務の顔ぶれを一度戻してから引き直す（夜勤のあと通常勤務なのに夜のまま、を防ぐ）
+    G.tod = WX119.prev.tod;
+    G.night = WX119.prev.night;
+    G.weather = WX119.prev.wx;
+  } else WX119.prev = { tod: G.tod, night: G.night, wx: G.weather };
+  const r = RR();
+  WX119.mode = r < 0.5 ? 'normal' : r < 0.75 ? 'night' : 'rain';
+  if (WX119.mode === 'night') {
+    G.tod = 2;
+    G.night = true;
+  }
+  if (WX119.mode === 'rain') G.weather = 'rain';
+  return WX119.mode;
+}
+function wxRestore() {
+  if (!WX119.prev) return;
+  G.tod = WX119.prev.tod;
+  G.night = WX119.prev.night;
+  G.weather = WX119.prev.wx;
+  WX119.prev = null;
+  WX119.mode = 'normal';
+}
+// ===== 実績と称号（通算。t119_ の追加キー ttl119 に保存）
+const TTL = Object.assign({ fire: 0, save: 0, arrest: 0, subdue: 0 }, store.get('ttl119', {}));
+const TITLES = [
+  ['fire', 10, '🔥 火消しの星'],
+  ['save', 10, '🚑 命の恩人'],
+  ['arrest', 5, '🔗 正義の手錠'],
+  ['subdue', 10, '💪 鎮圧の達人'],
+  ['fire', 30, '🔥 炎の番人'],
+  ['save', 30, '🚑 命の守り人'],
+  ['arrest', 20, '🔗 鬼の逮捕術'],
+  ['subdue', 30, '💪 無双の消防士'],
+  ['fire', 60, '🔥 不死鳥の隊長'],
+  ['save', 60, '🚑 生ける伝説の救命士']
+];
+const titleNow = () => {
+  let t = null;
+  for (const [k, n, s] of TITLES) if (TTL[k] >= n) t = s;
+  return t;
+};
+const titleNext = () => TITLES.find(([k, n]) => TTL[k] < n) || null;
+function ttlAdd(k) {
+  const before = titleNow();
+  TTL[k]++;
+  store.set('ttl119', TTL);
+  const now = titleNow();
+  if (now && now !== before && G.started) showBanner('🏅 称号獲得', now + '（通算の実績）', '#ffd54f');
+}
+// ===== 勤務のMVP現場（その勤務で最も点を稼いだ単独の事案）
+function mvpTrack(pts, label) {
+  if (!FIRE.duty || pts <= 0) return;
+  const S = FIRE.shift;
+  if (!S.mvp || pts > S.mvp.pts) S.mvp = { pts, label };
+}
+// ===== サンシャイン賄賂（119版）：池袋サンシャイン60のスポットを、この1件だけ有効化する
+function sunSpot() {
+  if (!RES.sunshine) return null;
+  let s = SPOT119.find(q => q.k === 'sun');
+  if (!s) {
+    s = { k: 'sun', x: RES.sunshine.x, y: RES.sunshine.y, r: 44, ic: '💴', lab: '賄賂', n: '池袋サンシャイン60', rk: 0, c: '#ffca28' };
+    SPOT119.push(s);
+  }
+  return s;
+}
+function openSun() {
+  const k = curRk(),
+    t = Math.min(k + 2, RANKS.length - 1),
+    used = !!DUTY.sunN,
+    can = FIRE.duty && !used && t > k;
+  const why = !FIRE.duty ? '勤務中だけ使える' : used ? 'この勤務ではもう賄賂を渡した（1勤務に1回まで）' : t <= k ? '残り2階級未満では使えない（特進先がない）' : '';
+  openPanel(
+    { k: 'sun', name: '池袋サンシャイン60' },
+    `<div class="sth">💴 池袋サンシャイン60</div><div class="sts">「昇進の話なら、こちらへ。対価は"信用"で払ってもらう」</div>
+<div class="sts">いまの階級 <b>${RANKS[k][0]}</b>${can ? ` → <b>${RANKS[t][0]}</b>（二階級特進）` : ''}</div>
+<div class="sts">代償：疑惑が <b>90%</b> まで上がり、裏金 <b>${manN(DARK.ura)}</b> は全額没収される</div>
+<div class="srow"><button class="b big" id="sunYes"${can ? '' : ' disabled'}>💴 賄賂を渡して二階級特進</button><button class="b big" id="sClose">やめる</button></div>
+${why ? `<div class="sts dim">${why}</div>` : ''}`
+  );
+  $('sClose').onclick = () => closeSite();
+  if (can)
+    $('sunYes').onclick = () => {
+      DUTY.sunN = 1;
+      DUTY.bribeMin = RANKS[t][1]; // 特進先の点数を下限にして、勤務中の減点で巻き戻らないようにする
+      G.career = Math.max(G.career, DUTY.bribeMin);
+      store.set('career', G.career);
+      const lost = DARK.ura;
+      DARK.ura = 0;
+      DARK.sus = Math.max(DARK.sus, 90);
+      DARK.lastBand = 2;
+      darkSave();
+      toolsRefresh();
+      closeSite();
+      SND.cash();
+      showBanner('💴 賄賂で二階級特進', RANKS[k][0] + ' → ' + RANKS[t][0] + '（裏金 ' + manN(lost) + ' は没収、疑惑は90%）', '#ffca28');
+      hudExtra();
+    };
+  padFocusFirst($('site'));
+}
 function updateDuty119(dt) {
   if (!FIRE.duty || FIRE.faint || CAP.on || END.on) return;
+  sunSpot(); // サンシャイン賄賂のスポット（119ではこの1件だけ有効）
   const C = callCfg(),
     n = fireIncs().length + aidIncs().length;
   if (n >= C.max) {
@@ -18711,6 +18846,7 @@ function updateDuty119(dt) {
   }
   const i = fireNext(kind);
   callT = C.gap[0] + RR() * C.gap[1];
+  if (WX119.mode === 'rain') callT *= 1.5; // 雨天は火災の発生が減る
   if (i) fireCall(i);
 }
 function fireCall(i) {
@@ -18917,6 +19053,11 @@ function aidStart(kind, near, spot) {
   if (!vip) {
     const L = Object.keys(ACAUSE).filter(k => ACAUSE[k].c.includes(cond));
     cause = pick(L);
+    // 雨天は交通事故系の救急が増える
+    if (WX119.mode === 'rain' && RR() < 0.5) {
+      const T = L.filter(k => ACAUSE[k].car || k === 'hitrun');
+      if (T.length) cause = pick(T);
+    }
   }
   const q = mkPed(S.x, S.y, S.b);
   civInit(q);
@@ -18974,7 +19115,32 @@ function aidStart(kind, near, spot) {
   INC.push(inc);
   return inc;
 }
+// 抗争現場への複合出動：負傷者（患者1〜2名）の救急に、襲ってくる組員が加わる
+function gangStart() {
+  const inc = aidStart(pick(['arrest', 'rage']), true);
+  if (!inc) return null;
+  inc.cause = 'gang';
+  inc.gang = true;
+  inc.n = ACAUSE.gang.n;
+  yakSpawnAt(inc, inc.x, inc.y, 2 + ((RR() * 2) | 0), pick(FAC_KEYS.filter(k => FAC[k].hq)));
+  if (RR() < 0.5) {
+    // 2人目は近くの歩道に。建物にめり込む場所なら、別の現場として出す
+    const cand = { x: inc.x + 34, y: inc.y + 14 };
+    const i2 = pushOutH(cand, 7) ? aidStart(pick(['arrest', 'smoke']), true) : aidStart(pick(['arrest', 'smoke']), false, { x: cand.x, y: cand.y, b: blockAt(cand.x, cand.y), s: inc.s });
+    if (i2) {
+      i2.cause = 'gang';
+      i2.gang = true;
+      i2.n = ACAUSE.gang.n;
+    }
+  }
+  return inc;
+}
 function aidNext() {
+  // 抗争の複合出動は控えめな頻度で混ぜる（消防司令補から。同時に2件は出さない）
+  if (curRk() >= 1 && RR() < 0.12 && !aidIncs().some(i => i.gang)) {
+    const g = gangStart();
+    if (g) return g;
+  }
   const M = AMIX.filter(c => c.rk <= curRk()).pop().mix;
   let u = RR() * Object.values(M).reduce((a, b) => a + b, 0),
     kind = 'arrest';
@@ -18992,6 +19158,11 @@ function aidNext() {
 }
 function aidCall(i) {
   SND.radio();
+  if (i.gang) {
+    showBanner('119番 救急（抗争現場）', i.dist + ' ・ ' + i.who + '。組員が襲ってくる', '#ff8a65');
+    showMsg('🐉 抗争の巻き添えだ。患者を手当てして搬送。襲ってくる組員は技で鎮圧（+200pt）・倒せば逮捕（+150pt）もできる', 4.5);
+    return;
+  }
   showBanner('119番 救急', i.dist + ' ・ ' + i.who, i.q.vip ? '#ce93d8' : '#4dd0e1');
   showMsg('📻 ' + ACAUSE[i.cause].ic + ' ' + (i.q.vip ? i.who + 'が路上で負傷' : ACAUSE[i.cause].n) + '。急行しよう', 4);
 }
@@ -19143,6 +19314,9 @@ function cprHit(q, g) {
 // 応急処置を進める。100%で「一撃回復」か「搬送できる」
 function aidGain(q, v, how, skill = 0) {
   if (q.ready && how !== 'pile') return;
+  // 処置の的確さ：患者に合った処置（COND.best）を使った割合を数える（評価ランク用）
+  q.totN = (q.totN || 0) + 1;
+  if (how === COND[q.cond].best) q.bestN = (q.bestN || 0) + 1;
   q.aid = Math.min(100, q.aid + v);
   q.how = how;
   if (q.aid < 100 || q.ready) return;
@@ -19558,13 +19732,21 @@ function aidDone(inc, how, s) {
     kT = clamp(1.5 - (t - arr) / 170, 0.6, 1.5),
     kH = 0.5 + 0.5 * clamp(q.hp / 100, 0, 1),
     kX = how === 'cure' ? 2 : how === 'yami' ? 0.3 : q.ko >= 100 ? 0.6 : 1,
-    pts = lost ? -200 : Math.round((base * kA * kT * kH * kX) / 10) * 10,
-    m = (kA * kT * kH * (how === 'cure' ? 1.6 : 1)) / 1.05;
+    // 評価ランク：到着・処置と搬送の速さ・容体に、処置の的確さ（合った処置の割合）を加味する
+    skR = q.totN ? (q.bestN || 0) / q.totN : 0.5,
+    m = ((kA * kT * kH * (how === 'cure' ? 1.6 : 1)) / 1.05) * (0.85 + 0.3 * skR),
+    rk = lost ? '✕' : how === 'yami' ? '闇' : m > 1.35 ? 'S' : m > 1 ? 'A' : m > 0.65 ? 'B' : 'C',
+    bonus = lost || how === 'yami' ? 0 : rk === 'S' ? 150 : rk === 'A' ? 80 : rk === 'B' ? 30 : 0,
+    pts = lost ? -200 : Math.round((base * kA * kT * kH * kX) / 10) * 10 + bonus;
   const r0 = rankIdx(G.career);
   G.career = Math.max(0, G.career + pts);
+  if (DUTY.bribeMin) G.career = Math.max(G.career, DUTY.bribeMin); // 賄賂の特進は勤務中に巻き戻さない
   store.set('career', G.career);
   const S = FIRE.shift;
   S.pts += pts;
+  if (FIRE.duty && !lost && how !== 'yami') S['rk' + rk] = (S['rk' + rk] || 0) + 1; // 勤務結果にランク別の件数を残す
+  if (!lost && (how === 'hosp' || how === 'cure')) ttlAdd('save');
+  mvpTrack(pts, inc.dist + ' ・ ' + inc.who);
   if (lost) S.dd++;
   else {
     S.an = (S.an || 0) + 1;
@@ -19578,7 +19760,7 @@ function aidDone(inc, how, s) {
   if (how === 'hosp') showBanner('搬送完了', s.name + 'へ引き渡した', '#4dd0e1');
   if (lost) showBanner('救えなかった…', inc.dist + ' ・ ' + inc.who, '#90a4ae');
   if (how === 'hosp' && player.spec.draw !== 'foot') hudExtra();
-  const res = { aid: how, rk: lost ? '✕' : how === 'yami' ? '闇' : m > 1.35 ? 'S' : m > 1 ? 'A' : m > 0.65 ? 'B' : 'C', pts, base, kA, kT, kH, kX, t, arr, dist: inc.dist, who: inc.who, hp: Math.max(0, q.hp), sv: 0, dd: 0, up: rankIdx(G.career) > r0 };
+  const res = { aid: how, rk, pts, base, kA, kT, kH, kX, bonus, skill: Math.round(skR * 100), t, arr, dist: inc.dist, who: inc.who, hp: Math.max(0, q.hp), sv: 0, dd: 0, up: rankIdx(G.career) > r0 };
   if (FIRE.duty) dutyToast(res);
   else {
     AID.res = res;
@@ -19864,6 +20046,7 @@ function updateDark(dt) {
   updatePress(dt);
   updateCop(dt);
   updateYakz(dt);
+  updateMate(dt);
   DARK.tribT -= dt;
   if (DARK.tribT <= 0) {
     DARK.tribT = 60;
@@ -20242,17 +20425,11 @@ function yakLk(fac) {
     L = F ? F.lk : { hd: 'regent', bd: 'sukajan', c1: '#2e7d32', c2: '#1d1d22', c3: '#ffca28', sc: [1, 1] };
   return Object.assign({}, L, { sk: pick(['#e9c39b', '#f0cfa8', '#d9ab80']), hc: L.hd === 'blond' ? '#e8c34a' : '#151210', it: null });
 }
-// 拠点火災（ghq）をロケットで爆破した時に呼ばれる。1件につき最大2回まで、1回に3〜4人
-function yakSpawnFrom(inc, o) {
-  if (!inc || inc.done || inc.kind !== 'ghq') return;
-  inc.yakN = (inc.yakN || 0) + 1;
-  if (inc.yakN > 2) return;
-  const pt = inc.pt || { lx: inc.x, ly: inc.y },
-    n = 3 + ((RR() * 2) | 0),
-    fac = o && o.site ? o.site.fac : null;
+// 組員を出す共通処理（拠点火災・抗争現場の複合出動で使う）。出たら一度だけラリアットへ自動で持ち替える
+function yakSpawnAt(inc, x, y, n, fac) {
   for (let i = 0; i < n; i++) {
     const a = (i / n) * 6.283 + RR() * 0.8,
-      f = mkFoe('yak', pt.lx + Math.cos(a) * (14 + RR() * 10), pt.ly + Math.sin(a) * (14 + RR() * 10), yakLk(fac));
+      f = mkFoe('yak', x + Math.cos(a) * (14 + RR() * 10), y + Math.sin(a) * (14 + RR() * 10), yakLk(fac));
     f.inc = inc;
     f.atkT = 0.5 + RR() * 0.5;
     f.dnT = 0;
@@ -20262,6 +20439,15 @@ function yakSpawnFrom(inc, o) {
   YAKZ.done = false;
   YAKZ.sw = true; // 出現したら一度だけラリアットへ自動で持ち替える（徒歩なら今すぐ、乗車中なら降車後。yakAutoSwitch）
   if (player.spec.draw === 'foot') yakAutoSwitch();
+}
+// 拠点火災（ghq）をロケットで爆破した時に呼ばれる。1件につき最大2回まで、1回に3〜4人
+function yakSpawnFrom(inc, o) {
+  if (!inc || inc.done || inc.kind !== 'ghq') return;
+  inc.yakN = (inc.yakN || 0) + 1;
+  if (inc.yakN > 2) return;
+  const pt = inc.pt || { lx: inc.x, ly: inc.y },
+    fac = o && o.site ? o.site.fac : null;
+  yakSpawnAt(inc, pt.lx, pt.ly, 3 + ((RR() * 2) | 0), fac);
   showBanner('🏚 ヤクザの拠点から組員が出てきた！', '武器はラリアットに持ち替えた。技で鎮圧 +' + YAK_PT + 'pt、倒した組員は手錠で逮捕 +' + YAK_ARREST_PT + 'pt', '#ff8a65');
   SND.alert();
 }
@@ -20282,16 +20468,18 @@ function yakAutoSwitch() {
 // 技で倒した（foeHit から）。疑惑は上げない（正当防衛）
 function yakDown(f) {
   YAKZ.n++;
+  ttlAdd('subdue');
   addScore(YAK_PT);
   floatText(f.x, f.y - 44, '+' + YAK_PT + 'pt', '#ffd54f', true);
   if (!YAKZ.list.some(foeUp)) {
     YAKZ.done = true;
-    showBanner('鎮圧完了！', '拠点の組員を全員のした（正当防衛：疑惑は上がらない）', '#ffee58');
+    showBanner('鎮圧完了！', '組員を全員のした（正当防衛：疑惑は上がらない）', '#ffee58');
   }
 }
 // 倒れている（または ひるんでいる）組員を手錠で逮捕した（sim/onfoot.js の tryCuff から）。鎮圧の点に上乗せ
 function yakArrest(f) {
   if (!f || f.gone) return;
+  ttlAdd('arrest');
   f.gone = true;
   YAKZ.list = YAKZ.list.filter(x => x !== f);
   addScore(YAK_ARREST_PT);
@@ -20301,7 +20489,7 @@ function yakArrest(f) {
   showMsg('🔗 組員を逮捕した！ +' + YAK_ARREST_PT + 'pt', 2.4);
   if (!YAKZ.list.length && !YAKZ.done) {
     YAKZ.done = true;
-    showBanner('鎮圧完了！', '拠点の組員を全員確保した（正当防衛：疑惑は上がらない）', '#ffee58');
+    showBanner('鎮圧完了！', '組員を全員確保した（正当防衛：疑惑は上がらない）', '#ffee58');
   }
   toolsRefresh();
 }
@@ -20346,6 +20534,53 @@ function updateYakz(dt) {
     if (!YAKZ.list.length) YAKZ.sw = false; // 組員がいなくなったら持ち替え予約も消す
     toolsRefresh();
   }
+}
+// ===== 隊員NPC（相棒）：勤務中についてきて、徒歩の放水を手伝う。複雑なAIは持たず、追従＋放水補助のみ
+const MATE = { list: [] };
+const MATE2_RK = 5; // 消防司令長から2名になる
+const mateLk = () => ({ hd: 'helmet', hc: '#d9dee2', sk: pick(['#e9c39b', '#f0cfa8', '#d9ab80']), bd: 'jersey', c1: '#d3231f', c2: '#7a1611', c3: '#f3efdc', it: null, sc: [1, 1] });
+function updateMate(dt) {
+  const p = player,
+    want = FIRE.duty && G.started && !FIRE.faint && !G.paused ? (curRk() >= MATE2_RK ? 2 : 1) : 0;
+  while (MATE.list.length < want) {
+    const m = mkFoe('mate', p.x - Math.cos(p.a) * 20, p.y - Math.sin(p.a) * 20, mateLk());
+    m.wT = 0;
+    MATE.list.push(m);
+  }
+  if (MATE.list.length > want) MATE.list.length = want;
+  const foot = p.spec.draw === 'foot';
+  MATE.list.forEach((m, i) => {
+    m.hide = !foot || !!G.site; // 乗車中は一緒に乗り込んだ扱い（消えて、降車時にそばへ戻る）
+    if (m.hide) return;
+    const side = i === 0 ? -14 : 14,
+      tx = p.x - Math.cos(p.a) * 17 - Math.sin(p.a) * side,
+      ty = p.y - Math.sin(p.a) * 17 + Math.cos(p.a) * side,
+      d = hyp(tx - m.x, ty - m.y);
+    if (d > 500) {
+      m.x = tx;
+      m.y = ty;
+    }
+    foeRun(m, tx, ty, d > 90 ? 135 : d > 26 ? 85 : 0, dt);
+    // 放水補助：プレイヤーが徒歩で放水していて狙い（FIRE.tg）が定まっている時だけ、同じ火へ水滴を送る。
+    // 水滴の間隔を倍にして威力は実質半分ほどに抑える。小便には付き合わない
+    m.wT -= dt;
+    const T = FIRE.tg,
+      k = FIRE.sprayK;
+    if (m.wT <= 0 && T && k && WPN[k] && WPN[k].water && k !== 'pee' && G.time - (FIRE.sprayT || -9) < 0.25) {
+      m.wT = 0.24;
+      const W = WPN[k],
+        dx = T.x - m.x,
+        dy = T.y - m.y,
+        dd = Math.max(20, hyp(dx, dy));
+      if (dd < W.rng + 60) {
+        const e = ballis(W.v, dd, T.h - 10),
+          cp = Math.cos(e),
+          aa = Math.atan2(dy, dx);
+        DROPS.push({ k, x: m.x, y: m.y, h: 10, vx: Math.cos(aa) * cp * W.v, vy: Math.sin(aa) * cp * W.v, vh: Math.sin(e) * W.v, t: 0, seed: RR(), tg: T.f.lm ? T : null, mate: 1 });
+        m.a = aa;
+      }
+    }
+  });
 }
 
 // 東京119 第3弾：大型機の乗り場・イージス艦への要請・め組・首都大火・名声と支配力・結末
@@ -20485,6 +20720,7 @@ function spotAct() {
     toFireSide();
     boardRobot();
   } else if (s.k === 'arm') armsTake();
+  else if (s.k === 'sun') openSun();
   else if (s.k === 'aegis') aegisBoard();
   else openMeg();
   return true;
@@ -32377,6 +32613,10 @@ function updateHUD() {
   hudFire();
   hudSet('rank', RANKS[rankIdx(G.career)][0]);
   hudSet('score', G.career.toLocaleString());
+  // 連続鎮火コンボ（スコアのとなり。45秒の残り時間つき）
+  const cmbN = FIRE.combo || 0,
+    cmbLeft = 45 - (G.time - (FIRE.comboT ?? -99));
+  hudSet('combo', cmbN >= 2 && cmbLeft > 0 ? `🔥${cmbN}連続 ×${Math.min(2, 1 + 0.1 * (cmbN - 1)).toFixed(1)}（${Math.ceil(cmbLeft)}秒）` : '');
   const hp = Math.ceil(OF.hp);
   hudSet('hpn', hp);
   if (OF.hp < HUDFX.hpLag - 0.5 && HUDFX.hpHold <= 0) HUDFX.hpHold = 0.24;
@@ -40672,6 +40912,30 @@ function drawMinimap(rot3) {
   ctx.textBaseline = 'middle';
   ctx.fillText('N', mx + nr * Math.sin(rot), my - nr * Math.cos(rot));
   ctx.restore();
+  // いちばん近い現場までの到着予想（ミニマップの下の小チップ。距離÷いまの速度の目安。車両ガイド帯とは別の新規表示）
+  if (G.started && !G.paused) {
+    const inc = nearInc();
+    if (inc && !inc.done && !inc.arrived) {
+      const d = hyp(inc.x - p.x, inc.y - p.y),
+        dm = Math.round(d * PX2M),
+        eta = d / Math.max(hyp(p.vx, p.vy), 55),
+        et = eta < 60 ? `約${Math.max(1, Math.round(eta))}秒` : `約${Math.floor(eta / 60)}分${String(Math.round(eta % 60)).padStart(2, '0')}秒`,
+        label = `${inc.dest ? '🏥' : incIc(inc)} ${dm}m ・ ${et}`;
+      ctx.save();
+      ctx.font = '700 10px "Noto Sans JP",sans-serif';
+      const w = ctx.measureText(label).width + 14;
+      ctx.fillStyle = 'rgba(10,16,24,.72)';
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(mx - w / 2, my + S / 2 + 5, w, 16, 8);
+      else ctx.rect(mx - w / 2, my + S / 2 + 5, w, 16);
+      ctx.fill();
+      ctx.fillStyle = '#e3f2fd';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, mx, my + S / 2 + 13.5);
+      ctx.restore();
+    }
+  }
   const lay = S + '_' + (W < 560) + '_' + W + 'x' + H + '_' + document.body.classList.contains('tablet');
   if (MM.lay !== lay) {
     MM.lay = lay;
@@ -40765,7 +41029,9 @@ function mmExtra(tx, ty, rot, S, mx, my) {
   for (const inc of INC) {
     if (inc.done) continue;
     const [x, y, e] = edgeP(tx(inc.x), ty(inc.y));
-    ctx.fillStyle = on ? 'rgba(255,40,40,.5)' : 'rgba(255,40,40,.22)';
+    // 事案の種別で色分け：火災＝橙、救急＝水色、抗争の救急＝紫、その他＝赤
+    const mc = inc.fire ? '255,87,34' : inc.gang ? '224,64,251' : inc.aid ? '38,198,218' : '255,40,40';
+    ctx.fillStyle = on ? `rgba(${mc},.55)` : `rgba(${mc},.25)`;
     ctx.beginPath();
     ctx.arc(x, y, e ? 8 : 12, 0, 6.3);
     ctx.fill();
@@ -60762,7 +61028,7 @@ function drawAid3D(R_, U_, vis) {
     }
   }
   // 記者と警官と、拠点から出てきたヤクザの組員
-  const foes = [...COP.men, ...COP.left, ...YAKZ.list.filter(f => !f.gone)];
+  const foes = [...COP.men, ...COP.left, ...YAKZ.list.filter(f => !f.gone), ...MATE.list.filter(f => !f.hide)];
   if (PRESS.q && !PRESS.gone) foes.push(PRESS.q);
   for (const f of foes) {
     const d = vis(f.x, f.y, 900);
@@ -64643,7 +64909,8 @@ function dutyBegin() {
   specialStart();
   callT = 3;
   OF.siren = false;
-  showBanner(s.name, RANKS[curRk()][0] + 'として勤務開始', '#ffd54f');
+  const wx = wxRoll(); // 勤務の顔ぶれ（通常／夜勤／雨天）
+  showBanner(s.name, RANKS[curRk()][0] + 'として勤務開始' + (wx === 'night' ? '（🌙 夜勤：火災は育ってから通報が入る）' : wx === 'rain' ? '（☔ 雨天：火災は少なく、交通事故の救急が増える）' : ''), '#ffd54f');
   showMsg((aid ? '🚑' : '🚒') + (aid || curRk() >= ROCKET_RK ? ' まもなく119番が入る。紫の線に沿って急行しよう' : ' まもなく119番が入る。早く昇進したいなら、消防署のとなりの🚀特殊装備庫へ'), 4.5);
   hudExtra();
 }
@@ -64703,8 +64970,8 @@ const AID_END = { cure: '一撃回復', hosp: '搬送完了', yami: '闇病院�
 // 勤務中の結果（画面を止めない）
 function dutyToast(r) {
   const el = $('toast119');
-  if (r.aid) el.innerHTML = `<b class="fcr r${r.rk}">${r.rk}</b><div><strong>${AID_END[r.aid]}</strong><span>${r.dist} ・ ${r.who}</span></div><em>${r.pts >= 0 ? '+' : ''}${r.pts.toLocaleString()}</em>`;
-  else el.innerHTML = `<b class="fcr r${'爆壊'.includes(r.rk) ? 'X' : r.rk}">${r.rk}</b><div><strong>${r.rk === '壊' ? '焼け落ちた' : r.rk === '爆' ? '爆破で鎮火' : '鎮火'}</strong><span>${r.dist}${r.sv ? ` ・ 救出${r.sv}人` : ''}${r.dd ? ` ・ 意識不明${r.dd}人` : ''}</span></div><em>${r.pts >= 0 ? '+' : ''}${r.pts.toLocaleString()}</em>`;
+  if (r.aid) el.innerHTML = `<b class="fcr r${r.rk}">${r.rk}</b><div><strong>${AID_END[r.aid]}</strong><span>${r.dist} ・ ${r.who}${r.bonus ? ` ・ 評価ボーナス+${r.bonus}` : ''}</span></div><em>${r.pts >= 0 ? '+' : ''}${r.pts.toLocaleString()}</em>`;
+  else el.innerHTML = `<b class="fcr r${'爆壊'.includes(r.rk) ? 'X' : r.rk}">${r.rk}</b><div><strong>${r.rk === '壊' ? '焼け落ちた' : r.rk === '爆' ? '爆破で鎮火' : '鎮火'}</strong><span>${r.dist}${r.sv ? ` ・ 救出${r.sv}人` : ''}${r.dd ? ` ・ 意識不明${r.dd}人` : ''}${r.cmb > 1 ? ` ・ 🔥${r.cmb}連続コンボ` : ''}${r.nosp ? ' ・ 延焼阻止' : ''}</span></div><em>${r.pts >= 0 ? '+' : ''}${r.pts.toLocaleString()}</em>`;
   el.hidden = false;
   clearTimeout(el._t);
   el._t = setTimeout(() => (el.hidden = true), 4200);
@@ -64727,6 +64994,7 @@ function awardShow(a) {
 }
 function shiftCard() {
   const s = FIRE.shift;
+  wxRestore(); // 勤務の天候・時刻を元に戻す
   fireCard({ shift: s });
 }
 $('startBtn').onclick = e => {
@@ -64780,7 +65048,7 @@ function menu119() {
   $('off119').hidden = !(G.started && FIRE.duty);
   $('v119').classList.toggle('v8', !ad);
   const k = curRk();
-  $('r119').innerHTML = `${RANKS[k][0]}<small>累計 ${G.career.toLocaleString()}pt${k < RANKS.length - 1 ? ` ・ ${RANKS[k + 1][0]}まで ${(RANKS[k + 1][1] - G.career).toLocaleString()}pt` : ''}${DARK.ura || DARK.sus >= 1 ? ` ・ 💴 ${manN(DARK.ura)} ・ 👁 疑惑${Math.round(DARK.sus)}%` : ''}${peeN ? ` ・ 💛 小便の表彰 ${peeN}回` : ''}</small><div class="fs119"><span>🌟 表の名声 <b>${fameV()}</b></span><span>🌑 裏の支配力 <b>${shadowV()}</b></span><small>${k >= GOV_RK ? '結末 ' + store.get('ends', []).length + '/3' : '都知事になった時、この2つで結末が変わる'}</small></div>`;
+  $('r119').innerHTML = `${RANKS[k][0]}<small>累計 ${G.career.toLocaleString()}pt${k < RANKS.length - 1 ? ` ・ ${RANKS[k + 1][0]}まで ${(RANKS[k + 1][1] - G.career).toLocaleString()}pt` : ''}${DARK.ura || DARK.sus >= 1 ? ` ・ 💴 ${manN(DARK.ura)} ・ 👁 疑惑${Math.round(DARK.sus)}%` : ''}${peeN ? ` ・ 💛 小便の表彰 ${peeN}回` : ''}${titleNow() ? ` ・ 🏅 ${titleNow()}` : ''}</small><div class="fs119"><span>🌟 表の名声 <b>${fameV()}</b></span><span>🌑 裏の支配力 <b>${shadowV()}</b></span><small>${k >= GOV_RK ? '結末 ' + store.get('ends', []).length + '/3' : '都知事になった時、この2つで結末が変わる'}</small></div>`;
 }
 $('off119').onclick = () => {
   $('menu').hidden = true;
@@ -64799,15 +65067,15 @@ function fireCard(r) {
     mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   const sh = r.shift;
   $('fcardB').innerHTML = sh
-    ? `<div class="fch"><div><div class="fct">勤務終了</div><div class="fcs">${RANKS[curRk()][0]}</div></div><b class="fcp1">${sh.pts >= 0 ? '+' : ''}${sh.pts.toLocaleString()}<small>pt</small></b></div><table><tr><td>消し止めた火災</td><td>${sh.n}件</td></tr>${sh.an ? `<tr><td>救急で助けた人</td><td>${sh.an}人${sh.cu ? `（一撃回復 ${sh.cu}）` : ''}</td></tr>` : ''}${sh.ura ? `<tr><td>裏金</td><td>+${manN(sh.ura)}</td></tr>` : ''}<tr><td>救出した人</td><td>${sh.sv}人</td></tr><tr><td>意識不明の人</td><td>${sh.dd}人</td></tr><tr><td>全壊した建物</td><td>${sh.lost}棟</td></tr>${sh.pee ? `<tr><td>💛 小便での表彰</td><td>${sh.pee}回</td></tr>` : ''}</table>`
+    ? `<div class="fch"><div><div class="fct">勤務終了</div><div class="fcs">${RANKS[curRk()][0]}</div></div><b class="fcp1">${sh.pts >= 0 ? '+' : ''}${sh.pts.toLocaleString()}<small>pt</small></b></div><table><tr><td>消し止めた火災</td><td>${sh.n}件</td></tr>${sh.an ? `<tr><td>救急で助けた人</td><td>${sh.an}人${sh.cu ? `（一撃回復 ${sh.cu}）` : ''}</td></tr>` : ''}${sh.rkS || sh.rkA || sh.rkB || sh.rkC ? `<tr><td>救急の評価</td><td>${['S', 'A', 'B', 'C'].filter(g => sh['rk' + g]).map(g => `${g} ${sh['rk' + g]}件`).join(' ・ ')}</td></tr>` : ''}${sh.ura ? `<tr><td>裏金</td><td>+${manN(sh.ura)}</td></tr>` : ''}<tr><td>救出した人</td><td>${sh.sv}人</td></tr><tr><td>意識不明の人</td><td>${sh.dd}人</td></tr><tr><td>全壊した建物</td><td>${sh.lost}棟</td></tr>${sh.pee ? `<tr><td>💛 小便での表彰</td><td>${sh.pee}回</td></tr>` : ''}${sh.mvp ? `<tr class="mvp"><td>📰 本日のMVP現場</td><td>${sh.mvp.label} +${sh.mvp.pts.toLocaleString()}pt</td></tr>` : ''}</table>`
     : r.jail
     ? `<div class="fct bad">逮捕された</div><p class="fcp">闇病院との関係が明るみに出た。${r.jail.from === r.jail.to ? '階級の点数が0に戻った' : r.jail.from + 'から' + r.jail.to + 'に降格'}。裏金 ${manN(r.jail.lost)} を没収。疑惑は30%に下がった。</p><p class="fcp">疑惑は、ふつうの消火と搬送、闇病院での口止めで下げられます。</p>`
     : r.aid
-    ? `<div class="fch"><span class="fcr r${r.rk}">${r.rk}</span><div><div class="fct">${AID_END[r.aid]}</div><div class="fcs">${r.dist} ・ ${r.who} ・ ${mmss(r.t)}</div></div><b class="fcp1">${r.pts >= 0 ? '+' : ''}${r.pts.toLocaleString()}<small>pt</small></b></div>${r.aid === 'lost' ? '<p class="fcp">容体のゲージが尽きる前に、応急処置をして病院へ運ぼう。</p>' : `<table><tr><td>基本点</td><td>${r.base}</td></tr><tr><td>到着の速さ</td><td>${f1(r.kA)}</td></tr><tr><td>処置と搬送の速さ</td><td>${f1(r.kT)}</td></tr><tr><td>容体 ${Math.round(r.hp)}%</td><td>${f1(r.kH)}</td></tr>${r.kX !== 1 ? `<tr class="${r.kX < 1 ? 'bad' : ''}"><td>${r.aid === 'cure' ? '一撃回復' : r.aid === 'yami' ? '搬送先を報告できない' : '気絶させて運んだ'}</td><td>${f1(r.kX)}</td></tr>` : ''}</table>`}${r.up ? `<div class="fcu">⬆ ${RANKS[rankIdx(G.career)][0]}に昇進</div>` : ''}`
+    ? `<div class="fch"><span class="fcr r${r.rk}">${r.rk}</span><div><div class="fct">${AID_END[r.aid]}</div><div class="fcs">${r.dist} ・ ${r.who} ・ ${mmss(r.t)}</div></div><b class="fcp1">${r.pts >= 0 ? '+' : ''}${r.pts.toLocaleString()}<small>pt</small></b></div>${r.aid === 'lost' ? '<p class="fcp">容体のゲージが尽きる前に、応急処置をして病院へ運ぼう。</p>' : `<table><tr><td>基本点</td><td>${r.base}</td></tr><tr><td>到着の速さ</td><td>${f1(r.kA)}</td></tr><tr><td>処置と搬送の速さ</td><td>${f1(r.kT)}</td></tr><tr><td>容体 ${Math.round(r.hp)}%</td><td>${f1(r.kH)}</td></tr><tr><td>処置の的確さ（合った処置 ${r.skill}%）</td><td>評価に反映</td></tr>${r.kX !== 1 ? `<tr class="${r.kX < 1 ? 'bad' : ''}"><td>${r.aid === 'cure' ? '一撃回復' : r.aid === 'yami' ? '搬送先を報告できない' : '気絶させて運んだ'}</td><td>${f1(r.kX)}</td></tr>` : ''}${r.bonus ? `<tr><td>評価ランク ${r.rk} ボーナス</td><td>+${r.bonus}pt</td></tr>` : ''}</table>`}${r.up ? `<div class="fcu">⬆ ${RANKS[rankIdx(G.career)][0]}に昇進</div>` : ''}`
     : r.faint
     ? '<div class="fct bad">過労で倒れた</div><p class="fcp">体力が尽き、救急車で運ばれた。炎の近くや小さな放水は体力を使います。🍚スタミナ丼で回復できます。</p>'
     : `<div class="fch"><span class="fcr r${r.rk === '爆' || r.rk === '壊' ? 'X' : r.rk}">${r.rk}</span><div><div class="fct">${r.rk === '壊' ? '焼け落ちた' : r.rk === '爆' ? '爆破で鎮火' : '鎮火'}</div><div class="fcs">${r.dist} ・ ${mmss(r.t)}${r.n > 1 ? ` ・ ${r.n}棟に延焼` : ''}</div></div><b class="fcp1">${r.pts >= 0 ? '+' : ''}${r.pts.toLocaleString()}<small>pt</small></b></div>
-<table><tr><td>基本点</td><td>${r.base}</td></tr><tr><td>到着の速さ</td><td>${f1(r.kA)}</td></tr><tr><td>鎮火の速さ</td><td>${f1(r.kT)}</td></tr>${r.rk === '爆' ? `<tr class="bad"><td>${r.kB > 0.5 ? '特殊装備で爆破' : '爆破で消火'}</td><td>${f1(r.kB)}</td></tr>` : r.meg ? '<tr class="bad"><td>め組が手伝った</td><td>×0.70</td></tr>' : `<tr><td>建物の残り ${Math.round(r.keep * 100)}%${r.lost ? `（全壊${r.lost}棟）` : ''}</td><td>${f1(r.kK)}</td></tr>`}</table>${r.sv ? `<div class="fcs">救出 ${r.sv}人 +${r.sv * 300}pt</div>` : ''}${r.dd ? `<div class="fcs">意識不明 ${r.dd}人 −${r.dd * 150}pt</div>` : ''}${r.aw ? `<div class="fcu">💛 表彰「${r.aw.name}」 +${r.aw.pt.toLocaleString()}pt</div>` : ''}${r.up ? `<div class="fcu">⬆ ${RANKS[rankIdx(G.career)][0]}に昇進</div>` : ''}`;
+<table><tr><td>基本点</td><td>${r.base}</td></tr><tr><td>到着の速さ</td><td>${f1(r.kA)}</td></tr><tr><td>鎮火の速さ</td><td>${f1(r.kT)}</td></tr>${r.rk === '爆' ? `<tr class="bad"><td>${r.kB > 0.5 ? '特殊装備で爆破' : '爆破で消火'}</td><td>${f1(r.kB)}</td></tr>` : r.meg ? '<tr class="bad"><td>め組が手伝った</td><td>×0.70</td></tr>' : `<tr><td>建物の残り ${Math.round(r.keep * 100)}%${r.lost ? `（全壊${r.lost}棟）` : ''}</td><td>${f1(r.kK)}</td></tr>`}${r.cmb > 1 ? `<tr><td>連続鎮火コンボ（${r.cmb}連続）</td><td>${f1(r.cmbM)}</td></tr>` : ''}${r.nosp ? `<tr><td>延焼阻止ボーナス</td><td>+${r.nosp}pt</td></tr>` : ''}</table>${r.sv ? `<div class="fcs">救出 ${r.sv}人 +${r.sv * 300}pt</div>` : ''}${r.dd ? `<div class="fcs">意識不明 ${r.dd}人 −${r.dd * 150}pt</div>` : ''}${r.aw ? `<div class="fcu">💛 表彰「${r.aw.name}」 +${r.aw.pt.toLocaleString()}pt</div>` : ''}${r.up ? `<div class="fcu">⬆ ${RANKS[rankIdx(G.career)][0]}に昇進</div>` : ''}`;
   $('fcardN').hidden = false;
   $('fcardN').textContent = sh ? '🏠 タイトルへ' : r.jail || r.faint || FIRE.duty ? (isAidSide() ? '🚑' : '🚒') + ' 勤務を始める' : '📻 次の通報を待つ';
   $('fcardN').onclick = () => {
@@ -64887,9 +65155,9 @@ function hudAid() {
     row.classList.toggle('hot', DARK.sus >= ACFG.cop.at);
     hudSet('susn', `${Math.round(DARK.sus)}%<small>${DARK.ura ? manN(DARK.ura) : ''}</small>`);
   }
-  let i = AID.carry ? AID.carry.inc : null;
+  let i = AID.carry ? AID.carry.inc : null,
+    bd = 1e18;
   if (!i) {
-    let bd = 1e18;
     for (const a of aidIncs()) {
       const d = (a.x - p.x) ** 2 + (a.y - p.y) ** 2;
       if (d < bd) {
@@ -64898,9 +65166,11 @@ function hudAid() {
       }
     }
   }
-  const el = $('apan');
-  if (el.hidden !== !i) el.hidden = !i;
-  if (i) {
+  // 患者パネルは、患者に関わっている時だけ出す（搬送中・処置中・処置済み・現場に着いて近い時）。道案内だけの間は隠して視界を空ける
+  const el = $('apan'),
+    inv = !!i && (AID.carry === i.q || (AID.act && AID.act.q === i.q) || i.q.ready || (i.arrived && bd < 330 * 330));
+  if (el.hidden !== !inv) el.hidden = !inv;
+  if (inv) {
     const q = i.q,
       C = COND[q.cond],
       ts = G.time - i.t0;
@@ -65010,7 +65280,7 @@ setSide(AID.side);
 applyUpg();
 DARK.lastBand = DARK.sus >= ACFG.cop.at ? 2 : DARK.sus >= ACFG.press.at ? 1 : 0;
 menu119();
-window.__F = { shots, SPX, armsWant, ARMS, CAP, MEG, END, ST119, SPOT119, fameV, shadowV, endKey, showEnding, capStart, megCall, updateFinal, openMeg, spotNear, spotAct, aegisRemote, aegisFire, AEGIS, takeVeh119, fireLock, updateMeg, AID, DARK, COP, PRESS, foeList, toolsRefresh, COND, aidStart, aidSpot, aidNext, aidCall, aidIncs, aidAct, aidMove, aidDone, aidArrive, aidPick, setSide, susAdd, yamiDeal, openYami, arrest119, nearSite, hospOK, updateAid, SITES, hudAid, hudFire, AIDV, AKIND, callCfg, CALLS, peeAward, awardShow, updateDuty119, callT: () => callT, dutyBegin, LMF, lmFire, rescueFind, rescueAct, RSQ, updateLadder, ladderTip, setCall: v => (callT = v), shiftCard, fireName, vehOK, p119, FIREV, FBS, FIRE, FCFG, HYD, DROPS, fbOf, fbOK, fireStart, firePick, fireStartAt, fireBegin, fireNext, fbTick, fbHurt, fbStage, fbBlast, fbWater, fbFlash, updateFire, fireReset, fireCard, fireIncs, hydNear };
+window.__F = { shots, SPX, armsWant, ARMS, CAP, MEG, END, ST119, SPOT119, fameV, shadowV, endKey, showEnding, capStart, megCall, updateFinal, openMeg, spotNear, spotAct, aegisRemote, aegisFire, AEGIS, takeVeh119, fireLock, updateMeg, AID, DARK, COP, PRESS, foeList, toolsRefresh, COND, aidStart, aidSpot, aidNext, aidCall, aidIncs, aidAct, aidMove, aidDone, aidArrive, aidPick, setSide, susAdd, yamiDeal, openYami, arrest119, nearSite, hospOK, updateAid, SITES, hudAid, hudFire, AIDV, AKIND, callCfg, CALLS, peeAward, awardShow, updateDuty119, callT: () => callT, dutyBegin, LMF, lmFire, rescueFind, rescueAct, RSQ, updateLadder, ladderTip, setCall: v => (callT = v), shiftCard, fireName, vehOK, p119, FIREV, FBS, FIRE, FCFG, HYD, DROPS, fbOf, fbOK, fireStart, firePick, fireStartAt, fireBegin, fireNext, fbTick, fbHurt, fbStage, fbBlast, fbWater, fbFlash, updateFire, fireReset, fireCard, fireIncs, hydNear, TTL, TITLES, titleNow, titleNext, WX119, wxRoll, gangStart, yakSpawnAt, MATE, openSun, sunSpot };
 
 // 東京119の「遊び方と階級」。ui/guide.js の画面（タブ・開閉）を使い、中身だけを差し替える。
 // 数値と一覧は設定（RANKS・CALLS・VEH・ACFG・UPG・ARMS・MEGC・CAPC・ENDC）から作るので、調整しても説明がずれない
@@ -65033,7 +65303,8 @@ function g119Start() {
       '最初は<b>ポンプ車</b>がおすすめ。乗ったまま、赤いボタンの長押しで放水できる',
       `体力が0になると過労で倒れ、勤務が終わる。<b>🍚スタミナ丼</b>（最大${BAL.anpan.n}杯）で${pctHP(BAL.anpan.heal)}回復`,
       `早く昇進したい時は<b>🚀特殊装備庫</b>へ。階級に関係なくロケットランチャーを${ARMS.n}発もらえる`,
-      '階級・裏金・疑惑は自動で保存される。勤務を終えるのは、一時停止の「🏁 勤務を終える」'
+      '階級・裏金・疑惑は自動で保存される。勤務を終えるのは、一時停止の「🏁 勤務を終える」',
+      '勤務ごとに<b>通常／🌙夜勤／☔雨天</b>のどれかになる（半分が通常）。夜勤は火災が育ってから通報が入り、雨天は火災が減って交通事故の救急が増える。開始のバナーで知らせる'
     ])
   );
 }
@@ -65064,6 +65335,12 @@ function g119Fire() {
         gRow('🚀特殊装備庫のロケットで爆破', `×${ARMS.kB}`)
       ]
     ) +
+    gSub('🔥 連続鎮火コンボと延焼阻止') +
+    gList([
+      '火災を消すとコンボが始まり、<b>45秒以内</b>に次の火災を消すと続く。基本点に <b>×1.0＋0.1×（コンボ数−1）</b>（最大×2.0）が掛かる。スコアの横に残り時間が出る',
+      '火が大きくなると風下へ濃い煙が流れ、<b>延焼の前兆</b>を知らせる。隣へ燃え移る前に消し切ると<b>延焼阻止ボーナス +100pt</b>（小火は除く）',
+      '勤務中は<b>隊員（相棒）</b>がついてきて、徒歩の放水を手伝ってくれる。' + rkN(5) + 'からは2名になる'
+    ]) +
     gSub('💛 小便での表彰') +
     gList([`ほとんど小便だけで消すと表彰。小火で+${PEE_PT.small}pt、名所なら+${PEE_PT.lm.toLocaleString()}pt。小火が狙い目`]) +
     gSub('🌋 首都大火') +
@@ -65097,6 +65374,17 @@ function g119Aid() {
         gRow('<b>要人</b>', '手当てして病院へ。または気絶させて闇病院へ')
       ]
     ) +
+    gSub('評価ランク') +
+    gList([
+      '救急の完了ごとに、到着の速さ・処置と搬送の速さ・容体・<b>処置の的確さ</b>（患者に合った処置を使った割合）で <b>S／A／B／C</b> の評価がつく',
+      'ボーナスは <b>S +150pt／A +80pt／B +30pt／C なし</b>。勤務結果にランク別の件数が残る',
+      '患者のパネルは、処置中・搬送中など患者に関わっている時だけ出る（向かっている間は視界を空けるため隠れる）'
+    ]) +
+    gSub('🐉 抗争現場への複合出動') +
+    gList([
+      rkN(1) + 'から、抗争の巻き添えで負傷者が出る現場に呼ばれることがある（患者1〜2名）',
+      '現場では組員2〜3名が襲ってくる。患者の手当てと搬送が本筋で、組員は技で鎮圧 <b>+200pt</b>、倒せば手錠で逮捕 <b>+150pt</b>'
+    ]) +
     gSub('コツ') +
     gList([
       '心臓マッサージは<b>拍に合わせて</b>押す。うまくいくと<b>一撃回復</b>で、搬送なしの点数2倍',
@@ -65141,6 +65429,12 @@ function g119Dark() {
         gRow(`特殊装備庫のロケットや大型兵器 ${s(ARMS.sus)}`, `闇病院で口止め ${s(-ACFG.hush.cut)}`)
       ]
     ).replace('gtb', 'gtb hf') +
+    gSub('💴 サンシャイン賄賂（池袋サンシャイン60）') +
+    gList([
+      '池袋サンシャイン60の入口（地図の黄色い四角）に近づいて◎を押すと、賄賂の話になる',
+      '<b>二階級特進</b>（階級の並びで2つ上）の代償に、<b>疑惑が90%まで上がり、裏金は全額没収</b>。1勤務に1回まで。残り2階級未満では使えない',
+      '特進した階級は、その勤務の減点では巻き戻らない。ただし疑惑90%のままなので、パトカーに捕まらないよう注意'
+    ]) +
     gSub('💪 記者と警官への反撃') +
     gList([
       `疑惑が${ACFG.press.at}%をこえると、消防でも<b>ラリアット・ドロップキック・スクリューパイルドライバー</b>を使える`,
@@ -65176,6 +65470,15 @@ function g119Rank() {
       '消防と救急の点数は合計され、必要な点数に届いたその場で昇進する',
       '失敗の減点でも階級は下がる。<b>逮捕されると1階級降格</b>',
       `早く上げるなら<b>🚀特殊装備庫</b>。通報がすぐ入り、爆破でも点数は${pc(ARMS.kB)}。疑惑は1件ごとに+${ARMS.sus}%`
+    ]) +
+    gSub('🏅 実績と称号') +
+    gList([
+      `通算の実績で称号がつく（ホーム画面の階級の横と、この画面に表示）。いまの実績：鎮火 <b>${TTL.fire}件</b> ・ 救命 <b>${TTL.save}人</b> ・ 逮捕 <b>${TTL.arrest}人</b> ・ 鎮圧 <b>${TTL.subdue}人</b>`,
+      titleNow() ? `現在の称号：<b>${titleNow()}</b>` : 'まだ称号はない',
+      ...(() => {
+        const nx = titleNext();
+        return nx ? [`次の称号は「${nx[2]}」（${{ fire: '鎮火', save: '救命', arrest: '逮捕', subdue: '鎮圧' }[nx[0]]} あと${nx[1] - TTL[nx[0]]}）`] : [];
+      })()
     ]) +
     gSub('🎬 3つの結末') +
     gList([
@@ -65240,6 +65543,7 @@ function g119Map() {
         gRow(dot('#ff9800') + `<b>スタミナ丼屋</b>（${n('don')}）`, '食べて体力全回復、持ち帰りの補充'),
         gRow(dot('#9c27b0') + `<b>闇病院</b>（${n('ym')}）`, '裏金、弱み、強化、口止め'),
         gRow(dot('#ff5722', 1) + `<b>🚀 特殊装備庫</b>（${m('arm')}）`, `消防署と本部のとなり。ロケットランチャー${ARMS.n}発。補充も無料`),
+        gRow(dot('#ffca28', 1) + '<b>💴 池袋サンシャイン60</b>', '賄賂で二階級特進（疑惑90%・裏金は全額没収）。勤務中だけ'),
         gRow(dot('#ef5350', 1) + `<b>🚁 ヘリポート</b>（${m('heli')}）`, `消防ヘリに乗る（${rkN(7)}から）`),
         gRow(dot('#ffb74d', 1) + '<b>🤖 お台場の立像</b>', `ガーディアンに乗る（${rkN(8)}から）`),
         gRow(dot('#90caf9', 1) + '<b>⚓ お台場の南の岸</b>', `イージス艦（${rkN(AEGIS_RK)}から）`),
