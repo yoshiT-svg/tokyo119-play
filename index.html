@@ -4573,7 +4573,7 @@ html[lang="en"] .np .rec dl {
 <script>
 (()=>{
 'use strict';
-const BUILD_ID='178553f033';window.__BUILD=BUILD_ID;
+const BUILD_ID='e2fe81d98d';window.__BUILD=BUILD_ID;
 // 共通の土台：DOM参照・保存(store)・乱数(RR)・数学ヘルパー
 const $ = id => document.getElementById(id);
 const cv = $('c');
@@ -5497,7 +5497,7 @@ i18nAdd({
   '（連続{0}回目）': ' (round {0})',
   '{0} {1} {2}（{3}/{4}）': '{0} {1} {2} ({3}/{4})',
   '🚁 ヘリコプターは【警視総監】以上で使用可能（チート装備なら階級に関係なく乗れる）': '🚁 Helicopters require the rank of Superintendent General or higher (any rank with cheat gear)',
-  '🔥 この車両は大破していて乗れない（警察拠点で別の車両を借りよう）': "🔥 This vehicle is wrecked and can't be used (get another one at a police base)",
+  '🔥 この車両は大破していて乗れない（消防署・本部で別の車両を借りよう）': "🔥 This vehicle is wrecked and can't be used (get another one at a fire station or HQ)",
   'ℹ️ ここではアクションできません（手錠・車両に乗る・交番／署／本部・公園の補給所・応援の切り替え場所・特別な店）': 'ℹ️ Nothing to do here (Action works for handcuffs, getting in vehicles, kobans / stations / HQ, park aid stations, backup spots and special shops)',
   '🚓 スピードを落としてから降りよう': '🚓 Slow down before getting out',
   '🔗 まだ手錠はかけられない：スタンガンでスタン・警察犬が噛みつく・HP25%以下のどれか（相手のHP {0}%）': "🔗 Can't cuff yet: stun them with the stun gun, let the police dog bite, or get them to 25% HP or less (their HP: {0}%)",
@@ -11897,7 +11897,7 @@ function doAction() {
     }
     const w = nearPV(true);
     if (w) {
-      showMsg('🔥 この車両は大破していて乗れない（警察拠点で別の車両を借りよう）', 2);
+      showMsg('🔥 この車両は大破していて乗れない（消防署・本部で別の車両を借りよう）', 2);
       return;
     }
     if (s0) {
