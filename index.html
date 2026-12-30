@@ -4659,7 +4659,7 @@ html[lang="en"] .np .rec dl {
 <script>
 (()=>{
 'use strict';
-const BUILD_ID='52c53c91fa';window.__BUILD=BUILD_ID;
+const BUILD_ID='cf9600095a';window.__BUILD=BUILD_ID;
 // 共通の土台：DOM参照・保存(store)・乱数(RR)・数学ヘルパー
 const $ = id => document.getElementById(id);
 const cv = $('c');
@@ -66915,6 +66915,106 @@ function renderThumb(k) {
     G.time = gt;
   }
 }
+// イージス艦のサムネイル：VEH の外の特殊枠で playerModel では描けないため、艦そのものの
+// 造形（render3d/aegis3d.js の buildAegis3D）を専用カメラで撮影する。
+// 艦は全長420と巨大なので、他車両と目の方向を揃えつつ大きく引き、投影計算で
+// 幅占有およそ76%・見切れなしを確認した値（中心の横ずれは艦の置き位置で補正）
+function renderThumbAegis() {
+  if (!gl3ok) return;
+  const TW = 640,
+    TH = 368;
+  let rt = null;
+  const gt = G.time;
+  G.time = 0;
+  try {
+    rt = mkRT(TW, TH, true);
+    if (!rt.ok) return;
+    const B = new GB(40000),
+      o = { vb: gl.createBuffer(), ib: gl.createBuffer(), n: 0, gen: GLGEN };
+    const px = new Uint8Array(TW * TH * 4),
+      c1 = document.createElement('canvas');
+    c1.width = TW;
+    c1.height = TH;
+    const x1 = c1.getContext('2d');
+    const c2 = document.createElement('canvas');
+    c2.width = TW / 2;
+    c2.height = TH / 2;
+    const x2 = c2.getContext('2d');
+    x2.imageSmoothingQuality = 'high';
+    const M = PR.main;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, rt.f);
+    gl.viewport(0, 0, TW, TH);
+    {
+      // 実在の停泊位置（world/police_sites.js の AEGIS_SHIP）と同じ相対寸法で原点付近に置く
+      const A = { a: 0, x: -40, y: 0, L: 420, W: 58, gx: -110, gy: -55, vls: { x: -40 + 420 * 0.27, y: 0, h: 14 } };
+      B.reset();
+      WM = null;
+      WSTEER = 0;
+      buildAegis3D(B, A);
+      upload(B, o);
+      const eye = [300, 190, -452],
+        VPm = mul4(persp((28 * Math.PI) / 180, TW / TH, 4, 3000), lookAt(eye, [0, 28, 0], [0, 1, 0]));
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      useProg(M, ['aP', 'aC', 'aU', 'aF', 'aN']);
+      gl.uniformMatrix4fv(M.uVP, false, VPm);
+      gl.uniformMatrix4fv(M.uLVP, false, VPm);
+      gl.uniform3fv(M.uEye, eye);
+      const sun2 = [0.55, 0.78, -0.35],
+        sl2 = Math.hypot(...sun2);
+      gl.uniform3f(M.uSunDir, sun2[0] / sl2, sun2[1] / sl2, sun2[2] / sl2);
+      gl.uniform3fv(M.uSunCol, [1.05, 0.98, 0.9]);
+      gl.uniform1f(M.uAmb, 0.54);
+      gl.uniform1f(M.uSun, 0.88);
+      gl.uniform3fv(M.uFog, [0.7, 0.8, 0.9]);
+      gl.uniform2fv(M.uFogR, [9000, 9999]);
+      gl.uniform1f(M.uNight, 0);
+      gl.uniform1f(M.uTod, 0);
+      gl.uniform1f(M.uTime, 1);
+      gl.uniform3fv(M.uTint, [1, 1, 1]);
+      gl.uniform1f(M.uShOn, 0);
+      gl.uniform1f(M.uShTx, 0);
+      gl.uniform1f(M.uRain, 0);
+      gl.uniform1f(M.uWet, 0);
+      gl.uniform1f(M.uCloud, 0);
+      gl.uniform4fv(M.uPL, new Float32Array(24));
+      gl.uniform1f(M.uNL, 0);
+      gl.uniform3fv(M.uPLC, new Float32Array(18));
+      gl.uniform1f(M.uSpI, 0);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, atlas.tex);
+      gl.uniform1i(M.uAtlas, 0);
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, atlas.tex);
+      gl.uniform1i(M.uShadow, 1);
+      gl.activeTexture(gl.TEXTURE2);
+      gl.bindTexture(gl.TEXTURE_2D, signAtlas.tex || atlas.tex);
+      gl.uniform1i(M.uSign, 2);
+      gl.enable(gl.DEPTH_TEST);
+      gl.depthMask(true);
+      gl.depthFunc(gl.LEQUAL);
+      gl.uniform1f(M.uPass, 2);
+      drawBuf(o);
+      gl.readPixels(0, 0, TW, TH, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      const im = x1.createImageData(TW, TH);
+      for (let y = 0; y < TH; y++) im.data.set(px.subarray((TH - 1 - y) * TW * 4, (TH - y) * TW * 4), y * TW * 4);
+      x1.putImageData(im, 0, 0);
+      x2.clearRect(0, 0, TW / 2, TH / 2);
+      x2.drawImage(c1, 0, 0, TW / 2, TH / 2);
+      THUMBS.aegis = c2.toDataURL('image/png');
+    }
+    gl.deleteBuffer(o.vb);
+    gl.deleteBuffer(o.ib);
+  } catch (e) {
+    console.warn('thumb', e);
+  } finally {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    if (rt) freeRT(rt);
+    WM = null;
+    WSTEER = 0;
+    G.time = gt;
+  }
+}
 // サムネイル：起動を待たせないよう、メニュー表示後に1枚ずつ撮影し、端末に保存して次回から再利用する（BUILD_IDが変わったら撮り直し）
 const TH_KEY = 't119_thumbs';
 let thQ = [],
@@ -66940,6 +67040,9 @@ function makeThumbs() {
     if (ok && c.im[k]) THUMBS[k] = c.im[k];
     else thQ.push(k);
   }
+  // イージス艦は VEH の外だがホームのカードに出るため、撮影の列に加える
+  if (ok && c.im.aegis) THUMBS.aegis = c.im.aegis;
+  else thQ.push('aegis');
 }
 function thumbPending(k) {
   return thQ.includes(k);
@@ -66949,7 +67052,8 @@ function thumbPump() {
   if (++thWait < 2) return;
   thWait = 0;
   const k = thQ.shift();
-  renderThumb(k);
+  if (k === 'aegis') renderThumbAegis();
+  else renderThumb(k);
   if (THUMBS[k])
     // 警視庁24時の #vsel と、東京119ホームの車両カード #v119 の両方のプレースホルダを実写サムネイルに差し替える
     document.querySelectorAll(`#vsel .vc[data-k="${k}"] .vth, #v119 .vc[data-k="${k}"] .vth`).forEach(el => {
