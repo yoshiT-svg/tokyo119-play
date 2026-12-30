@@ -4352,8 +4352,8 @@ html[lang="en"] .np .rec dl {
 
 /* ===== 東京119 */
 .mpanel>*{display:none!important}
-.mpanel>#m119{display:block!important}.mpanel>#startWrap{display:flex!important;margin-top:12px}.mpanel>#p119b{display:block!important}.mpanel>#off119:not([hidden]){display:block!important;width:100%;margin-top:8px}.mpanel>.opts{display:grid!important}
-.mpanel>#techoBtn{display:flex!important}.mpanel>#setH119{display:block!important}
+.mpanel>#m119{display:block!important}.mpanel>#startWrap{display:flex!important;margin-top:12px}.mpanel>#off119:not([hidden]){display:block!important;width:100%;margin-top:8px}.mpanel>.opts{display:grid!important}
+.mpanel>#r119col{display:block!important}.mpanel>#setH119{display:block!important}
 #startWrap>*:not(#startBtn){display:none!important}
 #startWrap>#quitBtn:not([hidden]){display:block!important}
 #m119{color:#fff}
@@ -4392,9 +4392,7 @@ html[lang="en"] .np .rec dl {
 @media (max-width:560px){#msg{bottom:auto!important;top:calc(236px + env(safe-area-inset-top))!important;max-width:86vw}}
 #fcard .panel{grid-template-rows:auto auto 1fr}
 @media (max-width:560px){#area{display:none}}
-#v119{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-#v119 .kb{min-height:52px}
-@media (max-width:560px){#v119{grid-template-columns:repeat(2,1fr)}.kb{min-height:62px}}
+@media (max-width:560px){.kb{min-height:62px}}
 #fpV{display:flex;gap:8px;font-size:12px;font-weight:700;margin-top:4px;white-space:nowrap}#fpV:empty{display:none}#fpV b{color:#fff176}#fpV .bm{color:#ff5252}
 #toast119{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:rgba(20,12,10,.86);border-radius:10px;padding:8px 16px 8px 8px;color:#fff;white-space:nowrap}#toast119[hidden]{display:none}
 #toast119 .fcr{width:44px;height:44px;font-size:32px}#toast119 strong{display:block;font-size:16px}#toast119 span{font-size:12px;opacity:.85}#toast119 em{font-style:normal;font-weight:900;font-size:20px;color:#ffd54f}
@@ -4419,23 +4417,21 @@ html[lang="en"] .np .rec dl {
 @media (max-width:560px){#apan{left:10px;transform:none;top:calc(128px + env(safe-area-inset-top));width:148px}body.sus #apan,body.sus #fpan{top:calc(146px + env(safe-area-inset-top))}#rhy{top:46%}.ydeal{grid-template-columns:1fr}}
 @media (max-height:480px){#rhy{width:120px;height:120px;top:52%}#rhyC{width:120px;height:120px}#side119{margin-top:6px}#side119 .b{padding:6px!important}}
 
-@media (min-width:561px){#v119.v5{grid-template-columns:repeat(5,1fr)}}
-#susRow[hidden]{display:none!important}#v119.v5 .kb span{font-size:12px}
+#susRow[hidden]{display:none!important}
 #hud:has(#apan:not([hidden])) #guide{top:calc(80px + env(safe-area-inset-top))!important}
 @media (max-width:560px){#hud:has(#apan:not([hidden])) #guide{top:calc(198px + env(safe-area-inset-top))!important}}
 @media (max-width:560px){#hud:has(#apan:not([hidden])) #msg{top:calc(270px + env(safe-area-inset-top))!important}}
 #tWpn small{white-space:nowrap;font-size:9px;letter-spacing:-.02em}
 
-#v119.v8 .kb span{font-size:12px}.fs119{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px;font-size:13px;color:#fff}.fs119 b{color:#ffd54f;font-variant-numeric:tabular-nums}.fs119 span+span b{color:#ce93d8}#r119 .fs119 small{margin:0}
+.fs119{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px;font-size:13px;color:#fff}.fs119 b{color:#ffd54f;font-variant-numeric:tabular-nums}.fs119 span+span b{color:#ce93d8}#r119 .fs119 small{margin:0}
 #capBar{position:absolute;left:50%;bottom:calc(58px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(70,12,4,.82);border-radius:8px;padding:6px 12px;color:#fff;font-size:12px;white-space:nowrap}#capBar[hidden]{display:none}#capBar b{color:#ff8a50;font-weight:900}#capBar em{font-style:normal;font-weight:900;margin-left:5px;color:#ffd54f}#capBar .o em{color:#80d8ff}#capBar .x em{color:#ff5252}#hud:has(#capBar:not([hidden])) #toast119{bottom:100px}
-@media (max-width:560px){#capBar{bottom:auto;top:calc(262px + env(safe-area-inset-top));gap:7px;font-size:11px;padding:5px 9px}#v119.v8{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){#capBar{bottom:auto;top:calc(262px + env(safe-area-inset-top));gap:7px;font-size:11px;padding:5px 9px}}
 #end119{background:#1a1410;overflow:auto;display:block!important;padding:14px;z-index:60}#end119[hidden]{display:none!important}
 .ep{max-width:820px;margin:0 auto;background:#f4ecd8;color:#231a12;padding:16px 22px 20px;font-family:'Noto Serif JP','Yu Mincho','Hiragino Mincho ProN',serif}.eh{display:flex;align-items:baseline;gap:12px;border-bottom:3px double #231a12;padding-bottom:6px}.eh b{background:#b3201a;color:#fff;padding:2px 14px;font-size:22px;letter-spacing:.2em}.eh span{margin-left:auto;font-size:14px}.ep h2{font-size:clamp(28px,6vw,46px);line-height:1.2;margin:12px 0;font-weight:900}.ea svg{display:block;width:100%;height:auto;max-height:46vh}.ep p{font-size:15px;line-height:1.9;margin:12px 0}.ep .eq{font-size:20px;font-weight:900;color:#8c1d13}.es{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-family:'Noto Sans JP',sans-serif;font-size:13px;font-weight:700}.es div{display:flex;align-items:center;gap:8px}.es i{flex:1;height:10px;background:#d9cdb2;border-radius:5px;overflow:hidden}.es u{display:block;height:100%;background:#e0662f}.es .d u{background:#8e3fb0}.ep .en{font-size:13px;opacity:.8}.ep .big{width:100%}
 @media (max-width:560px){.es{grid-template-columns:1fr;gap:8px}.ep{padding:12px 14px}}
 @media (max-width:560px){#capBar{left:10px;transform:none;top:calc(300px + env(safe-area-inset-top));flex-direction:column;align-items:stretch;gap:3px;width:170px}#capBar span{display:flex;justify-content:space-between;overflow:hidden}.ep .big{font-size:16px!important}}
 .kb.lk{opacity:1!important;filter:none;background:rgba(12,14,20,.72)!important;color:#b4bac6!important;border-style:dashed!important}.kb.lk small{opacity:1;color:#9aa1ae}
 @media (max-width:560px){#banner{top:calc(415px + env(safe-area-inset-top))!important}#msg{z-index:3}}
-.mpanel>#g119{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}#g119 .b{min-height:44px;font-size:14px;font-weight:800}
 #guideOv .gpanel{background:#12151d;border-color:#ff6a3d}#guideTabs .gtab{min-height:40px;font-size:13px;opacity:.85}#guideTabs .gtab.on{background:#7a2414;border-color:#ff6a3d}
 #guideBody{font-size:14px;line-height:1.6;color:#eef0f4}#guideBody .gsub{font-size:15px;margin:16px 0 6px;color:#ffc94d}#guideBody .gul li{margin:5px 0}
 .gtb th{font-size:12px}.gtb td{padding:6px 5px;vertical-align:top}.gdot{display:inline-block;width:11px;height:11px;margin-right:7px;vertical-align:-1px}
@@ -4459,6 +4455,31 @@ html[lang="en"] .np .rec dl {
 @media (max-width:560px){#toast119{bottom:auto!important;top:calc(494px + env(safe-area-inset-top))}.mpanel>#reset119{margin-bottom:44px}}
 .sitep .srow .big{font-size:15px;letter-spacing:.02em;padding-left:8px;padding-right:8px}
 #area small{display:block;font-size:11px;font-weight:700;letter-spacing:.02em;margin-top:2px}
+
+/* ===== ホーム配置の警視庁24時 v91 統一（2026-12-30）：右エリア＝バナー2段＋車両カード。
+   狭幅では左カラムの下に続く1カラム。広幅（タブレット・PC）では .mpanel 自体を2列グリッドにし、
+   #r119col だけを右列に置く（.mcol 方式の再構成は持ち込まない＝直下セレクタ前提を維持） */
+#r119col{margin-top:18px}
+#r119col .guideB{background:linear-gradient(180deg,rgba(64,24,15,.60),rgba(26,11,8,.66));border-color:rgba(255,122,61,.5)}
+#r119col .sect{color:#d8b7a8;margin-top:16px}
+#v119{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+@media (max-width:560px){#v119{grid-template-columns:repeat(2,1fr)}}
+#v119 .vc{background:linear-gradient(160deg,rgba(26,15,11,.72),rgba(10,6,5,.84));border-color:rgba(255,150,90,.2);color:#fff}
+#v119 .vc.sel{border-color:#ff6a3d;background:linear-gradient(160deg,rgba(122,36,20,.60),rgba(40,14,8,.84));box-shadow:0 0 14px rgba(255,90,40,.35)}
+#v119 .vc.lk{opacity:.72;cursor:default;border-style:dashed}
+#v119 .vc.lk .vth{filter:grayscale(.65)}
+#v119 .bar i{background:linear-gradient(90deg,#ff7a3d,#ffb03d)}
+#v119 .vtag{background:#ff8a3d;color:#20100a}
+#v119 .vtag.r{background:#ff5a3c;color:#fff}
+#v119 .vtag.e{background:#4fc3f7;color:#062033}
+#v119 .vth{height:60px}
+#v119 .vemo{display:flex;align-items:center;justify-content:center;font-size:38px;line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+@media (min-width:860px) and (min-height:560px){
+  .mpanel{width:min(1160px,100%);display:grid;grid-template-columns:minmax(330px,400px) minmax(0,1fr);column-gap:26px;align-items:start;padding-right:calc(18px + env(safe-area-inset-right))}
+  .mpanel>*{grid-column:1}
+  .mpanel>#r119col{grid-column:2;grid-row:1/span 16;align-self:start;margin-top:2px}
+  #v119{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+}
 </style>
 </head>
 <body>
@@ -4507,8 +4528,6 @@ html[lang="en"] .np .rec dl {
 <div id="menu" class="ov">
   <canvas id="menuRain"></canvas>
   <div class="mpanel"><div id="m119"><div class="t119"><h1>東京<b>119</b></h1></div><div id="r119"></div><div id="side119"></div><p id="p119t"></p></div>
-    <div id="g119"><button class="b" id="help119">📖 遊び方</button><button class="b" id="rank119">⬆ 階級の解説</button></div><button class="b guideB" id="techoBtn">🚒 勤務日誌<small>通算の成績と、これまでの勤務の記録</small></button>
-    <div id="p119b"><div class="s119">乗る車両</div><div id="v119"></div></div>
     <div class="mtop"><div class="logo"><div class="lg1">警視庁24時</div><div class="lg2">TOKYO KOSO RUSH</div><div class="lg3">警視庁 vs 東京の9勢力</div></div><div class="mtr"><div id="langSel" role="group" aria-label="言語 / Language"><button data-l="ja" lang="ja">日本語</button><button data-l="en" lang="en">English</button></div><div id="mRank"></div></div></div>
     <div class="tag" id="menuSub">警視庁の警察官として、6大ヤクザ・中国マフィア・アメリカンギャング・トクリュウが抗争する東京を守れ。110番に急行し、なるべく弱い武器で制圧・確保すれば表彰状。</div>
     <div id="modeSel"><button class="b" data-m="mission">🎯 ミッション<small>本日の指令3つ・10分</small></button><button class="b" data-m="free">🗺 フリー<small>指令なし・時間無制限</small></button></div>
@@ -4521,6 +4540,7 @@ html[lang="en"] .np .rec dl {
     <div class="sect" id="secDiff">DIFFICULTY / 難易度</div><div id="diffSel"><button data-d="easy">イージー</button><button data-d="normal">ノーマル</button><button data-d="hard">ハード</button></div><div id="diffInfo"></div>
     <div id="startWrap"><button class="b big" id="startBtn">▶ 出動</button><button class="b" id="restartBtn" hidden>🆕 最初から<small>巡査から</small></button><button class="b" id="offMBtn" hidden>🏁 勤務終了</button><button class="b" id="quitBtn" hidden>🏠 記録せずにホームへ</button></div><button class="b" id="off119" hidden>🏁 勤務終了</button><button class="b" id="reset119" hidden></button><div class="s119" id="setH119">設定</div>
     <div class="opts"><button class="b" id="viewMBtn">視点</button><button class="b" id="todBtn">時間帯</button><button class="b" id="qBtn">画質</button><button class="b" id="sndBtn">音</button><button class="b" id="ctrlBtn">操作</button><button class="b" id="sensBtn">ハンドル感度</button><button class="b" id="wxBtn">天気</button><button class="b" id="hapBtn">振動</button><button class="b" id="plockBtn">FPSマウス</button><button class="b" id="fsBtn">⛶ 全画面</button><button class="b" id="langBtn">🌐 言語：日本語</button></div>
+    <div id="r119col"><button class="b guideB" id="guide119B">📖 ガイド<small>遊び方・階級の解説</small></button><button class="b guideB" id="techoBtn">🚒 勤務日誌<small>通算の成績と、これまでの勤務の記録</small></button><div class="sect" id="secVeh119">VEHICLE / 乗る車両</div><div id="v119"></div></div>
     
     <details id="mDetails">
       <summary>くわしい説明（全部）</summary>
@@ -4639,7 +4659,7 @@ html[lang="en"] .np .rec dl {
 <script>
 (()=>{
 'use strict';
-const BUILD_ID='a6a8b45273';window.__BUILD=BUILD_ID;
+const BUILD_ID='94e230af32';window.__BUILD=BUILD_ID;
 // 共通の土台：DOM参照・保存(store)・乱数(RR)・数学ヘルパー
 const $ = id => document.getElementById(id);
 const cv = $('c');
@@ -9457,6 +9477,13 @@ i18nAdd({
   '時間切れ': "time's up",
   '（達成 {0}）': ' (done in {0})',
   '<div class="gsub">これまでの勤務（新しい順・最大{0}件）</div><div class="tlist">{1}</div>': '<div class="gsub">Past shifts (newest first, up to {0})</div><div class="tlist">{1}</div>'
+});
+// ホーム右エリア（バナー・車両カード）の文言
+i18nAdd({
+  '📖 ガイド': '📖 Guide',
+  '遊び方・階級の解説': 'How to play & the ranks',
+  'VEHICLE / 乗る車両': 'VEHICLE / Your Vehicle',
+  '速度': 'Speed'
 });
 
 // 英語の辞書：勤務中の文（通知・バナー・映像の字幕・管制画面・店・応援・小さな事案・指令）
@@ -66895,14 +66922,16 @@ function thumbPump() {
   thWait = 0;
   const k = thQ.shift();
   renderThumb(k);
-  const el = document.querySelector(`#vsel .vc[data-k="${k}"] .vth`);
-  if (el && THUMBS[k]) {
-    const im = document.createElement('img');
-    im.className = 'vth';
-    im.src = THUMBS[k];
-    im.alt = '';
-    el.replaceWith(im);
-  }
+  if (THUMBS[k])
+    // 警視庁24時の #vsel と、東京119ホームの車両カード #v119 の両方のプレースホルダを実写サムネイルに差し替える
+    document.querySelectorAll(`#vsel .vc[data-k="${k}"] .vth, #v119 .vc[data-k="${k}"] .vth`).forEach(el => {
+      if (el.tagName === 'IMG') return;
+      const im = document.createElement('img');
+      im.className = 'vth';
+      im.src = THUMBS[k];
+      im.alt = '';
+      el.replaceWith(im);
+    });
   if (!thQ.length) {
     try {
       localStorage.setItem(TH_KEY, JSON.stringify({ v: BUILD_ID, im: THUMBS }));
@@ -69494,10 +69523,28 @@ const p119 = {
     cap: ['🌋', '首都大火', '3か所が同時に炎上']
   }
 };
-const vehBtns = () => (isAidSide() ? AIDV : [...FIREV, 'aegis']).map(k => {
-    const ok = vehOK(k);
-    return `<button class="b kb ${ok ? ((isAidSide() ? p119.av : p119.veh) === k ? 'on' : '') : 'lk'}" data-w="${k}"${ok ? '' : ' disabled'}><span>${ok ? '' : '🔒 '}${k === 'aegis' ? 'イージス艦' : VEH[k].sn}</span><small>${ok ? VEH_TIP[k] : RANKS[k === 'aegis' ? AEGIS_RK : VEH[k].rk][0] + 'から'}</small></button>`;
-  }).join('');
+// ホーム右エリアの車両カード（警視庁24時 v91 の .vc カードと同じ構成：画像＋車名＋速度/耐久バー＋注記）。
+// 数値は config の実値から：速度＝VEH.max×KMH（km/h表示値）、ブースト帯＝VEH.bst、耐久＝VEH.hp（バーは消防戦車の840基準の平方根）。
+// 画像は実行時に撮影される3Dサムネイル（THUMBS、thumbs.js）。未撮影の間は車両ごとの絵文字を同じ枠に大きく出す
+const VEH_EMO = { fbike: '🏍️', pumper: '🚒', chem: '🫧', ladder: '🪜', tank: '🛡️', heli: '🚁', guardian: '🤖', aegis: '⚓', bscoot: '🛵', amb: '🚑', sbike: '🏍️', scar: '🏎️', limo: '🚘' };
+const VEH_TAG = { fbike: ['二輪', ''], chem: ['泡', 'e'], ladder: ['高所', 'e'], tank: ['主砲', 'r'], heli: ['空中', 'e'], guardian: ['ロボ', 'r'], aegis: ['艦', 'r'], bscoot: ['二輪', ''], sbike: ['二輪', ''], limo: ['VIP', 'e'] };
+const VMAX119 = 800; // 速度バーの基準（消防ヘリ・ガーディアンの最高速＝満タン）
+const vehBtns = () =>
+  (isAidSide() ? AIDV : [...FIREV, 'aegis'])
+    .map(k => {
+      const ok = vehOK(k),
+        sel = (isAidSide() ? p119.av : p119.veh) === k,
+        tg = VEH_TAG[k] ? `<span class="vtag ${VEH_TAG[k][1]}">${VEH_TAG[k][0]}</span>` : '',
+        th = THUMBS[k] ? `<img class="vth" src="${THUMBS[k]}" alt="">` : `<div class="vth vemo">${VEH_EMO[k] || '🚒'}</div>`,
+        barE = `<div class="bar"></div>`;
+      if (k === 'aegis')
+        // イージス艦は VEH の外（乗艦してトマホークを撃つ特殊枠）なので速度・耐久の実値が無い。バーは空で数値は「－」
+        return `<div class="vc${sel ? ' sel' : ''}${ok ? '' : ' lk'}" data-k="aegis"${ok ? ' data-w="aegis"' : ''}>${th}<div class="nm">イージス艦${tg}</div><div class="st2"><span>${T_('速度')}</span>${barE}<b class="kmh">－</b></div><div class="st2"><span>${T_('耐久')}</span>${barE}<b class="kmh">－</b></div><div class="bst">${ok ? '⚡ ' + VEH_TIP.aegis : '🔒 ' + RANKS[AEGIS_RK][0] + 'から'}</div></div>`;
+      const s = VEH[k],
+        str = Math.min(100, Math.sqrt(s.hp / VEH.tank.hp) * 100);
+      return `<div class="vc${sel ? ' sel' : ''}${ok ? '' : ' lk'}" data-k="${k}"${ok ? ` data-w="${k}"` : ''}>${th}<div class="nm${s.sn.length > 6 ? ' ln' : ''}">${ok ? '' : '🔒 '}${s.sn}${tg}</div><div class="st2"><span>${T_('速度')}</span><div class="bar"><i style="width:${(s.max / VMAX119) * 100}%"></i><i class="ext" style="left:${(s.max / VMAX119) * 100}%;width:${Math.max(0, (s.bst / KMH - s.max) / VMAX119) * 100}%"></i></div><b class="kmh">${Math.round(s.max * KMH)}</b></div><div class="st2"><span>${T_('耐久')}</span><div class="bar"><i style="width:${str}%"></i></div><b class="kmh">${s.hp >= 99999 ? '∞' : s.hp}</b></div><div class="bst">${ok ? `⚡${s.bst}km・${VEH_TIP[k]}` : '🔒 ' + RANKS[s.rk][0] + 'から'}</div></div>`;
+    })
+    .join('');
 // 降格などで使えなくなった選択を、基本の車両に戻す
 function pickFix() {
   if (!vehOK(p119.veh)) p119.veh = 'pumper';
@@ -69702,7 +69749,6 @@ function menu119() {
     );
   $('p119t').textContent = ad ? '患者のそばで降りて応急処置、◎でおんぶして病院へ。拍に合わせた心臓マッサージやAEDで一撃回復も。組長や警察幹部は、気絶させて紫の闇病院へ運ぶ手もある。' : '119番に急行し、火を消し、人を助けて階級を上げる。赤いボタンの長押しで放水、◎で乗り降り・救出・消防署へ入る。';
   $('v119').innerHTML = vehBtns();
-  $('v119').classList.toggle('v5', ad);
   $('v119')
     .querySelectorAll('[data-w]')
     .forEach(
@@ -69717,7 +69763,6 @@ function menu119() {
   $('startBtn').innerHTML = G.started ? T_('▶ 再開') : T_('▶ 出動');
   $('off119').hidden = !(G.started && FIRE.duty);
   $('quitBtn').hidden = !G.started; // 勤務中だけ「記録せずにホームへ」を出す
-  $('v119').classList.toggle('v8', !ad);
   resetArm(false);
   const k = curRk();
   $('r119').innerHTML = `${RANKS[k][0]}<small>累計 ${G.career.toLocaleString()}pt${k < RANKS.length - 1 ? ` ・ ${RANKS[k + 1][0]}まで ${(RANKS[k + 1][1] - G.career).toLocaleString()}pt` : ''}${DARK.ura || DARK.sus >= 1 ? ` ・ 💴 ${manN(DARK.ura)} ・ 👁 疑惑${Math.round(DARK.sus)}%` : ''}${peeN ? ` ・ 💛 小便の表彰 ${peeN}回` : ''}${titleNow() ? ` ・ 🏅 ${titleNow()}` : ''}</small><div class="fs119"><span>🌟 表の名声 <b>${fameV()}</b></span><span>🌑 裏の支配力 <b>${shadowV()}</b></span><small>${k >= GOV_RK ? '結末 ' + store.get('ends', []).length + '/3' : '都知事になった時、この2つで結末が変わる'}</small></div>`;
@@ -70309,8 +70354,7 @@ GUIDE_TABS.length = 0;
 GUIDE_TABS.push(['start', '🔰 はじめに'], ['rank', '⬆ 階級'], ['fire', '🚒 消防'], ['aid', '🚑 救急'], ['dark', '🌑 裏の顔'], ['gear', '🧰 車両'], ['map', '🗺 施設'], ['ctrl', '🎮 操作']);
 GUIDE_TAB = 'start';
 Object.assign(GUIDE_FN, { start: g119Start, rank: g119Rank, fire: g119Fire, aid: g119Aid, dark: g119Dark, gear: g119Gear, map: g119Map, ctrl: g119Ctrl });
-$('help119').onclick = () => openGuide('start');
-$('rank119').onclick = () => openGuide('rank');
+$('guide119B').onclick = () => openGuide('start');
 
 // 起動処理と毎フレームのループ frame()
 // 出勤の位置：警視庁本部の前（受付パッドの道路側）。徒歩なら歩道、車両なら車線
