@@ -4586,7 +4586,7 @@ html[lang="en"] .np .rec dl {
 <script>
 (()=>{
 'use strict';
-const BUILD_ID='e6fef264d5';window.__BUILD=BUILD_ID;
+const BUILD_ID='d52e1113ff';window.__BUILD=BUILD_ID;
 // 共通の土台：DOM参照・保存(store)・乱数(RR)・数学ヘルパー
 const $ = id => document.getElementById(id);
 const cv = $('c');
@@ -64691,6 +64691,10 @@ const MENU_LEFT = [
 ];
 const MENU_WIDE = '(min-width: 860px) and (min-height: 560px)';
 function menuLayout() {
+  // 東京119：ホームの表示切替は .mpanel 直下の子要素を前提にしている（style.css の
+  // .mpanel>*{display:none} と .mpanel>#m119 等の再表示）。2カラム化で子要素を
+  // .mcol の中へ移すと再表示が効かずボタンが全て消えるため、119では再構成しない
+  if (document.getElementById('m119')) return;
   const mp = document.querySelector('#menu .mpanel');
   const wide = matchMedia(MENU_WIDE).matches;
   if (wide === mp.classList.contains('wide')) return;
