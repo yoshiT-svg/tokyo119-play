@@ -4659,7 +4659,7 @@ html[lang="en"] .np .rec dl {
 <script>
 (()=>{
 'use strict';
-const BUILD_ID='94e230af32';window.__BUILD=BUILD_ID;
+const BUILD_ID='52c53c91fa';window.__BUILD=BUILD_ID;
 // 共通の土台：DOM参照・保存(store)・乱数(RR)・数学ヘルパー
 const $ = id => document.getElementById(id);
 const cv = $('c');
@@ -66727,10 +66727,27 @@ function fxTick(dt) {
 // 車両選択のサムネイル（後回し撮影・保存）
 // ---- 車両サムネイル（メニュー用に実際の3Dモデルを撮影）
 const THUMBS = {};
+// 車両ごとの撮影の目安（注視点の高さ・距離の倍率）：119の車両は警視庁24時の車両と
+// 高さ・長さが違うため、基準作の固定値のままだと背の高い車両は上が見切れ、
+// 二輪は乗員の頭が切れていた。1台ずつ画面いっぱいに収まるよう調整（東京タクシーで実績のある方式）
+// 値はモデル実寸からの投影計算で裏付け済み：見切れなし・高さ占有およそ9割以上を目標にした
+const THUMB_CAM = {
+  fbike: [11.8, 1.08], // 消防バイク：乗員の頭頂（y≈24.6）が収まる注視点
+  pumper: [13.5, 0.97], // ポンプ車：屋根＋赤色灯バー（y≈27.6）
+  chem: [15.5, 0.98], // 大型化学車：ポンプ車の1.16倍（y≈32）
+  ladder: [16.5, 1.0], // はしご消防車：回転台＋はしご（y≈35）
+  heli: [12, 1.02], // 消防ヘリ：ロータードーム（y≈25.5）
+  guardian: [38, 3.1], // 湾岸ガーディアン：全高≈79（VEH.l=30と実寸が大きく違うため大幅に引く）
+  bscoot: [11.8, 1.08], // ビッグスクーター：隊員の頭頂（y≈24.9）
+  amb: [13.5, 0.95], // 救急車：箱＋赤色灯バー（y≈27.2）
+  sbike: [11.8, 1.08], // 緑のスーパーバイク：隊員の頭頂（y≈24.9）
+  scar: [6.8, 0.95], // 赤いスーパーカー
+  limo: [9.5, 0.95] // リムジン
+};
 function renderThumb(k) {
   if (!gl3ok) return;
-  const TW = 520,
-    TH = 300;
+  const TW = 640,
+    TH = 368;
   let rt = null;
   const gt = G.time;
   G.time = 0;
@@ -66803,7 +66820,8 @@ function renderThumb(k) {
       const yk = s.draw === 'yoko',
         tk = s.draw === 'tank';
       const hs = s.draw === 'horse',
-        d = yk ? 74 : tk ? s.l * 1.15 + 26 : hs ? 72 : s.l * 1.06 + 22,
+        tc = THUMB_CAM[k],
+        d = (yk ? 74 : tk ? s.l * 1.15 + 26 : hs ? 72 : s.l * 1.06 + 22) * (tc && !yk && !tk && !hs ? tc[1] : 1),
         eye = [d * 0.82, d * 0.38 + (yk ? 14 : 5), -d * 0.62],
         VPm = mul4(
           persp((28 * Math.PI) / 180, TW / TH, 4, 2000),
@@ -66811,7 +66829,17 @@ function renderThumb(k) {
             eye,
             [
               tk ? s.l * 0.26 : s.l * 0.05,
-              yk || hs ? 15 : tk ? 12.5 : s.draw === 'super' ? 6.2 : s.draw === 'hummer' ? 11.5 : 9.2,
+              tc && !yk && !tk && !hs
+                ? tc[0]
+                : yk || hs
+                  ? 15
+                  : tk
+                    ? 12.5
+                    : s.draw === 'super'
+                      ? 6.2
+                      : s.draw === 'hummer'
+                        ? 11.5
+                        : 9.2,
               0
             ],
             [0, 1, 0]
