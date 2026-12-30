@@ -4586,7 +4586,7 @@ html[lang="en"] .np .rec dl {
 <script>
 (()=>{
 'use strict';
-const BUILD_ID='3d20ff8258';window.__BUILD=BUILD_ID;
+const BUILD_ID='e6fef264d5';window.__BUILD=BUILD_ID;
 // 共通の土台：DOM参照・保存(store)・乱数(RR)・数学ヘルパー
 const $ = id => document.getElementById(id);
 const cv = $('c');
@@ -17391,6 +17391,9 @@ function fbMake(o, b, H, nf0) {
     seed: (o.x0 * 0.0137 + o.y0 * 0.0071) % 50,
     ups: o.lmf ? [] : b.blds.filter(q => q !== o && q.baseH && q.cx > o.x0 && q.cx < o.x1 && q.cy > o.y0 && q.cy < o.y1),
     puffs: [],
+    rubF: [], // がれきの残り火（警視庁24時v89移植。倒壊後に小さな炎が燃え続ける）
+    gndF: [], // 足元の落ち火（警視庁24時v89移植。火の粉が落ちて地面で燃える）
+    gndT: 0,
     nb: null,
     inc: null,
     sz: clamp(Math.sqrt((W0 * D0 * H) / (75 * 75 * 130)), 0.45, 2.6)
@@ -17661,7 +17664,22 @@ function fbStage(f, st, blast) {
       const s = [RR() * f.H, hh * (0.6 + RR() * 0.6)][big ? 0 : 1];
       emit('chunk', p.x + p.ax * 4, p.y + p.ay * 4, 1, { sp: 50, vx: p.ax * 45, vy: p.ay * 45, life: 4, size: 5 + RR() * 5, h: s, vh: 30, color: pick(['#8d8a85', '#6a665f', '#4a4642', o.wall3]) });
     }
+    // 崩れる瞬間の火花の噴き上がり（警視庁24時v89移植。配置は fHash で決め乱数消費を増やさない）
+    for (let i = 0, spN = big ? 42 : 18; i < spN; i++) {
+      const a = fHash(f.seed + st, i * 1.7) * 6.283,
+        rr2 = fHash(f.seed, i * 2.3) * 0.8;
+      emit('ember', o.cx + Math.cos(a) * (o.x1 - o.x0) * 0.3 * rr2, o.cy + Math.sin(a) * (o.y1 - o.y0) * 0.3 * rr2, 1, {
+        sp: 26,
+        vx: Math.cos(a) * (30 + 70 * fHash(i, 4)),
+        vy: Math.sin(a) * (30 + 70 * fHash(i, 4)),
+        life: 1.6 + 1.6 * fHash(i, 6),
+        size: 1.5,
+        h: f.H * (0.25 + 0.55 * fHash(i, 8)),
+        vh: big ? 150 + 130 * fHash(i, 9) : 80 + 70 * fHash(i, 9)
+      });
+    }
     fireDust(f, big ? 46 : 18, big);
+    if (big) fireDustRing(f);
     G.shake = Math.max(G.shake, big ? 20 : 9);
     SND.boom(o.cx, o.cy);
     HAP.play('boom', big ? 1 : 0.5);
@@ -17678,6 +17696,19 @@ function fbStage(f, st, blast) {
     const gone = f.lm ? f.lm.sol : [o, ...f.ups];
     f.goneS = f.b.solids.filter(s => gone.includes(s));
     f.b.solids = f.b.solids.filter(s => !gone.includes(s));
+    // がれきの残り火（警視庁24時v89移植。倒壊後も小さな炎があちこちで燃え続け、少しずつ小さくなる。配置は建物の内側に寄せた範囲から fHash で決める）
+    f.rubF = [];
+    const rdx = (o.x1 - o.x0) * 0.12,
+      rdy = (o.y1 - o.y0) * 0.12,
+      rn = 10 + ((fHash(f.seed, 77) * 6) | 0);
+    for (let i = 0; i < rn; i++)
+      f.rubF.push({
+        x: o.x0 + rdx + fHash(f.seed + i, 31) * (o.x1 - o.x0 - rdx * 2),
+        z: o.y0 + rdy + fHash(f.seed + i, 47) * (o.y1 - o.y0 - rdy * 2),
+        h: 1.5 + fHash(i, 53) * Math.min(14, 4 + f.H * 0.05),
+        q: 0.55 + 0.45 * fHash(i, 59),
+        sd: fHash(i, 61) * 10
+      });
     // 倒れた衝撃：近くの建物も傷む
     for (const e of fbNear(f)) if (!e.o.fbGone && blast) fbHurt(fbOf(e.o), 14, true);
     const d = rectDist(player.x, player.y, o);
@@ -17751,7 +17782,40 @@ function fbWater(f, x, y, h, pw, R) {
       f.w[i] = Math.min(1, f.w[i] + pw * e * 1.6);
     }
   }
+  fbDoseFx(f, x, y, pw, R);
   return hot;
+}
+// がれきの残り火・足元の落ち火に水がかかった分（東京119独自。警視庁24時には放水がないので本家にはない処理）
+function fbDoseFx(f, x, y, pw, R) {
+  if (f.rubF.length)
+    for (let i = f.rubF.length - 1; i >= 0; i--) {
+      const s = f.rubF[i];
+      if (Math.hypot(s.x - x, s.z - y) < R + 6) {
+        s.q -= pw * 2.2;
+        if (s.q <= 0.05) f.rubF.splice(i, 1);
+      }
+    }
+  if (f.gndF.length)
+    for (let i = f.gndF.length - 1; i >= 0; i--) {
+      const s = f.gndF[i];
+      if (Math.hypot(s.x - x, s.z - y) < R + 4) {
+        s.t += pw * 40;
+        if (s.t >= s.m) f.gndF.splice(i, 1);
+      }
+    }
+}
+// 倒壊の土煙：地面を外へ転がっていく輪（警視庁24時v89移植）
+function fireDustRing(f) {
+  const o = f.o,
+    hw = (o.x1 - o.x0) / 2,
+    hz = (o.y1 - o.y0) / 2;
+  for (let i = 0; i < 26; i++) {
+    const a = (i / 26) * 6.283 + fHash(f.seed, i) * 0.3,
+      ca = Math.cos(a),
+      sa = Math.sin(a),
+      sp = 120 * (0.7 + 0.6 * fHash(i, f.seed));
+    emit('tsmoke', o.cx + ca * hw * 0.7, o.cy + sa * hz * 0.7, 1, { sp: 8, vx: ca * sp, vy: sa * sp, life: 7.5, size: 34, color: pick(['#b5aea3', '#a39a8d', '#c8c1b4']), h: 3 + 6 * fHash(i, 3), vh: 5, g: -1, jit: 10 });
+  }
 }
 function fireDust(f, n, big) {
   const o = f.o;
@@ -17831,6 +17895,20 @@ function updateFire(dt) {
         G.shake = Math.max(G.shake, 7 * s);
       }
     }
+  for (const f of FBS) {
+    // がれきの残り火は約1分で消えていく（警視庁24時v89移植）
+    if (f.rubF.length)
+      for (let i = f.rubF.length - 1; i >= 0; i--) {
+        f.rubF[i].q -= dt / 60;
+        if (f.rubF[i].q <= 0.05) f.rubF.splice(i, 1);
+      }
+    // 足元の落ち火の寿命（警視庁24時v89移植）
+    if (f.gndF.length)
+      for (let i = f.gndF.length - 1; i >= 0; i--) {
+        f.gndF[i].t += dt;
+        if (f.gndF[i].t >= f.gndF[i].m) f.gndF.splice(i, 1);
+      }
+  }
   for (let i = JETS.length - 1; i >= 0; i--) {
     const j = JETS[i];
     j.t += dt;
@@ -17857,6 +17935,12 @@ function updateFire(dt) {
         if (v < 0.25) continue;
         const c = f.PK[k * f.nr + r];
         emit('ember', c.x + c.ax * 5, c.y + c.ay * 5, 1, { sp: 16, vx: wx + c.ax * 14, vy: wy + c.ay * 14, life: 2.6, size: 1.2, h: (k + 0.6) * f.ch, vh: 30 });
+      }
+      // 落ちた火の粉で、建物の足元に小さな火がつく（警視庁24時v89移植）
+      if (f.burn > 0.12 && f.gndF.length < (G.q === 'low' ? 5 : 10) && RR() < 0.3) {
+        const gp = f.P[(RR() * f.nr) | 0],
+          gd = 4 + RR() * 7;
+        f.gndF.push({ x: gp.x + gp.ax * gd, z: gp.y + gp.ay * gd, q: 0.7 + RR() * 0.3, m: 5 + RR() * 5, t: 0, sd: RR() * 10 });
       }
       // 延焼の前兆の見た目：火が大きくなると、風下へ濃い煙が流れ出す
       if (f.burn > 0.28 && RR() < 0.6) emit('tsmoke', f.o.cx + Math.cos(FIRE.wind.a) * 26, f.o.cy + Math.sin(FIRE.wind.a) * 26, 1, { sp: 10, vx: wx * 0.8, vy: wy * 0.8, life: 2.6, size: 11, color: '#5d5850', h: f.H * 0.45, vh: 10, g: -3, jit: 16 });
@@ -18124,7 +18208,9 @@ function updateWater(dt) {
           emit('tsmoke', wx, wy, 1, { sp: 16, life: 2.2, size: 8 + hot * 7, color: '#f4f6f7', h: d.h, vh: 26, g: -8, jit: 8 });
         }
       }
-    }
+    } else if (gr)
+      // 地面に落ちた水も、がれきの残り火・足元の落ち火にはかかる（倒壊した建物は当たり判定が外れているため）
+      for (const f of FBS) if (f.rubF.length || f.gndF.length) fbDoseFx(f, wx, wy, W.pw * waterK(), W.R);
   }
 }
 // ===== 現場の選び方：low 低層・mid 中層・high 高層
@@ -18178,7 +18264,7 @@ function fireReset() {
     f.c.fill(0);
     if (f.fu0) f.fu.set(f.fu0);
     else f.fu.fill(1);
-    Object.assign(f, { str: 100, st: 0, sink: 1, lit: 0, burn: 0, lv: 0, flash: 0, flashed: false, blast: 0, inc: null, peak: 0, puffs: [], warned: 0 });
+    Object.assign(f, { str: 100, st: 0, sink: 1, lit: 0, burn: 0, lv: 0, flash: 0, flashed: false, blast: 0, inc: null, peak: 0, puffs: [], rubF: [], gndF: [], warned: 0 });
     if (f.rows) f.rows = null;
     fbMesh(f);
   }
@@ -60783,7 +60869,7 @@ function drawFire3D(R_, U_, vis) {
       }
     }
     // 煙：燃えている区画から立ちのぼり、風に流れる
-    const want = f.st >= 4 ? (f.sinkT < 60 ? 7 : 0) : hot.length ? Math.min(low ? 26 : 54, 10 + hot.length * 0.9) : 0;
+    const want = f.st >= 4 ? (f.sinkT < 60 || (f.rubF && f.rubF.length) ? 7 : 0) : hot.length ? Math.min(low ? 26 : 54, 10 + hot.length * 0.9) : 0;
     while (f.puffs.length < want) f.puffs.push({ t: 99, m: 1 });
     for (let i = f.puffs.length - 1; i >= 0; i--) {
       const s = f.puffs[i];
@@ -60813,6 +60899,14 @@ function drawFire3D(R_, U_, vis) {
         g = 0.1 + 0.13 * s.g + 0.2 * u;
       bill(ALP, x, y, z, (8 + 11 * s.q) * (1 + u * 4.4), [g, g * 0.96, g * 0.93, Math.min(1, u * 9) * Math.pow(1 - u, 1.1) * (0.6 + 0.35 * s.q)], 4, R_, U_);
     }
+    // がれきの残り火（警視庁24時v89移植。倒壊後も小さな炎が点々と燃える）
+    if (seen && f.rubF) for (const s of f.rubF) flame(s.x, s.h, s.z, 4.5 + 5 * s.q, 9 + 15 * s.q, s.sd, R_, s.q, [0, 0]);
+    // 足元の落ち火（警視庁24時v89移植。燃え広がっては消える小さな炎）
+    if (seen && f.gndF)
+      for (const s of f.gndF) {
+        const qq = s.q * Math.pow(Math.sin(Math.PI * Math.min(1, s.t / s.m)), 0.6);
+        if (qq > 0.05) flame(s.x, 0.4, s.z, 3 + 3.5 * qq, 6 + 9 * qq, s.sd, R_, qq, [0, 0]);
+      }
     if (seen && f.lit && (G.tod > 0 || G.weather === 'rain')) fan(ADD, o.cx, o.cy, 0.6, 130 + f.burn * 170, [1, 0.42, 0.1, 0.1 + 0.3 * f.burn], 2, 18);
   }
   for (const j of JETS) {
@@ -60870,7 +60964,11 @@ const HYDC = C('#d42a20'),
 // 炎の明かり（近くの道や壁を照らす）
 function fireLights(add) {
   for (const f of FBS) {
-    if (!f.lit) continue;
+    if (!f.lit) {
+      // がれきの残り火の明かり（警視庁24時v89移植）
+      if (f.rubF && f.rubF.length) add(f.o.cx, 14, f.o.cy, 140, 0.62, 0.23, 0.05, 7);
+      continue;
+    }
     let bx = 0,
       by = 0,
       bh = 0,
