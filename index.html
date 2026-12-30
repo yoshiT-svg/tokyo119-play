@@ -3036,7 +3036,7 @@ body.tablet.mis #area {
     transform: translate(-50%, -62%) scale(0.95);
   }
 }
-/* ===== 警察手帳 */
+/* ===== 勤務日誌 */
 #techoOv {
   z-index: 12;
   background: rgba(0, 0, 0, 0.55);
@@ -4305,8 +4305,9 @@ html[lang="en"] .np .rec dl {
 /* ===== 東京119 */
 .mpanel>*{display:none!important}
 .mpanel>#m119{display:block!important}.mpanel>#startWrap{display:flex!important;margin-top:12px}.mpanel>#p119b{display:block!important}.mpanel>#off119:not([hidden]){display:block!important;width:100%;margin-top:8px}.mpanel>.opts{display:grid!important}
+.mpanel>#techoBtn{display:flex!important}.mpanel>#setH119{display:block!important}
 #startWrap>*:not(#startBtn){display:none!important}
-#ctrlBtn,#langBtn,#sensBtn{display:none!important}
+#startWrap>#quitBtn:not([hidden]){display:block!important}
 #m119{color:#fff}
 .t119{display:flex;align-items:flex-end;gap:12px;justify-content:space-between;flex-direction:row-reverse}
 .t119 h1{font-size:clamp(40px,11vw,64px);line-height:1;margin:0;font-weight:900;letter-spacing:.02em}
@@ -4425,7 +4426,7 @@ html[lang="en"] .np .rec dl {
     <div class="br"><span class="k" id="wname">🔫 拳銃</span><b id="ammo">12/12</b></div>
     <div class="br"><span class="k" id="secK">治安</span><div class="bar s"><i id="secbar"></i></div><b id="secn">80%</b></div>
     <div id="stats" class="sm"></div>
-    <div id="tlBtns"><button id="pauseBtn" class="hb" aria-label="一時停止"><svg class="ico" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg></button><button id="viewBtn" class="hb">🎥</button><button id="offBtn" class="hb" hidden title="勤務を終える"><svg class="ico" viewBox="0 0 24 24"><path d="M5 4v16M5 5h12l-2.5 4L17 13H5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>終了</button></div>
+    <div id="tlBtns"><button id="pauseBtn" class="hb" aria-label="一時停止"><svg class="ico" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg></button><button id="viewBtn" class="hb">🎥</button><button id="offBtn" class="hb" hidden title="勤務終了"><svg class="ico" viewBox="0 0 24 24"><path d="M5 4v16M5 5h12l-2.5 4L17 13H5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>終了</button></div>
   </div>
   <div id="guide"><div id="garrow">↑</div><div><div id="gtext">110番を待機中</div><div id="gsub"></div></div></div>
   <div id="fpan" hidden><div id="fpT"></div><div class="fr"><span>火</span><i><u id="fpF"></u></i></div><div class="fr"><span>建物</span><i><u id="fpS"></u></i><em id="fpD"></em></div><div class="fr" id="fpTk" hidden><span>水</span><i><u id="fpK"></u></i><em id="fpKn"></em></div><div id="fpV"></div><div id="fpWb"><div id="fpW">➤</div><small id="fpWn"></small></div></div><div id="apan" hidden><div id="apT"></div><div class="fr"><span>容体</span><i><u id="apH"></u></i><em id="apHn"></em></div><div class="fr" id="apAr"><span>処置</span><i><u id="apA"></u></i><em id="apAn"></em></div><div class="fr" id="apKr" hidden><span>気絶</span><i><u id="apK"></u></i><em id="apKn"></em></div><div id="apV"></div></div><div id="rhy" hidden><canvas id="rhyC" width="240" height="240"></canvas><b id="rhyT"></b></div><div id="combo"></div><div id="capBar" hidden></div><div id="toast119" hidden></div><div id="award119" hidden></div><div id="invBar" hidden></div>
@@ -4457,23 +4458,26 @@ html[lang="en"] .np .rec dl {
 </div>
 <div id="menu" class="ov">
   <div class="mpanel"><div id="m119"><div class="t119"><h1>東京<b>119</b></h1></div><div id="r119"></div><div id="side119"></div><p id="p119t"></p></div>
+    <div id="g119"><button class="b" id="help119">📖 遊び方</button><button class="b" id="rank119">⬆ 階級の解説</button></div><button class="b guideB" id="techoBtn">🚒 勤務日誌<small>通算の成績と、これまでの勤務の記録</small></button>
+    <div id="p119b"><div class="s119">乗る車両</div><div id="v119"></div></div>
     <div class="mtop"><div class="logo"><div class="lg1">警視庁24時</div><div class="lg2">TOKYO KOSO RUSH</div><div class="lg3">警視庁 vs 東京の9勢力</div></div><div class="mtr"><div id="langSel" role="group" aria-label="言語 / Language"><button data-l="ja" lang="ja">日本語</button><button data-l="en" lang="en">English</button></div><div id="mRank"></div></div></div>
     <div class="tag" id="menuSub">警視庁の警察官として、6大ヤクザ・中国マフィア・アメリカンギャング・トクリュウが抗争する東京を守れ。110番に急行し、なるべく弱い武器で制圧・確保すれば表彰状。</div>
     <div id="modeSel"><button class="b" data-m="mission">🎯 ミッション<small>本日の指令3つ・10分</small></button><button class="b" data-m="free">🗺 フリー<small>指令なし・時間無制限</small></button></div>
     <button class="b guideB" id="guideBtn">📖 ゲームガイド<small>遊び方・敵・武器と回復・車両・拠点・階級・操作</small></button>
-    <button class="b guideB" id="techoBtn">📒 警察手帳<small>通算の成績と、これまでの勤務の記録</small></button>
+    
     <div class="sect" id="secVeh">VEHICLE / 出動車両</div>
     <div id="vsel"></div>
     <div class="sect" id="secArm">EQUIPMENT / 装備</div>
     <div id="asel"></div>
     <div class="sect" id="secDiff">DIFFICULTY / 難易度</div><div id="diffSel"><button data-d="easy">イージー</button><button data-d="normal">ノーマル</button><button data-d="hard">ハード</button></div><div id="diffInfo"></div>
-    <div id="startWrap"><button class="b big" id="startBtn">▶ 出勤</button><button class="b" id="restartBtn" hidden>🆕 最初から<small>巡査から</small></button><button class="b" id="offMBtn" hidden>🏁 非番（勤務終了）</button><button class="b" id="quitBtn" hidden>🏠 記録せずにホームへ</button></div><button class="b" id="off119" hidden>🏁 勤務を終える</button><div id="g119"><button class="b" id="help119">📖 遊び方</button><button class="b" id="rank119">⬆ 階級の解説</button></div><div id="p119b"><div class="s119">乗る車両</div><div id="v119"></div><div class="s119">設定</div></div>
-    <div class="opts"><button class="b" id="viewMBtn">視点</button><button class="b" id="todBtn">時間帯</button><button class="b" id="qBtn">画質</button><button class="b" id="sndBtn">音</button><button class="b" id="ctrlBtn">操作</button><button class="b" id="sensBtn">ハンドル感度</button><button class="b" id="wxBtn">天気</button><button class="b" id="hapBtn">振動</button><button class="b" id="plockBtn">FPSマウス</button><button class="b" id="fsBtn">⛶ 全画面</button><button class="b" id="langBtn">🌐 言語：日本語</button></div><button class="b" id="reset119" hidden></button>
+    <div id="startWrap"><button class="b big" id="startBtn">▶ 出動</button><button class="b" id="restartBtn" hidden>🆕 最初から<small>巡査から</small></button><button class="b" id="offMBtn" hidden>🏁 勤務終了</button><button class="b" id="quitBtn" hidden>🏠 記録せずにホームへ</button></div><button class="b" id="off119" hidden>🏁 勤務終了</button><button class="b" id="reset119" hidden></button><div class="s119" id="setH119">設定</div>
+    <div class="opts"><button class="b" id="viewMBtn">視点</button><button class="b" id="todBtn">時間帯</button><button class="b" id="qBtn">画質</button><button class="b" id="sndBtn">音</button><button class="b" id="ctrlBtn">操作</button><button class="b" id="sensBtn">ハンドル感度</button><button class="b" id="wxBtn">天気</button><button class="b" id="hapBtn">振動</button><button class="b" id="plockBtn">FPSマウス</button><button class="b" id="fsBtn">⛶ 全画面</button><button class="b" id="langBtn">🌐 言語：日本語</button></div>
+    
     <details id="mDetails">
       <summary>くわしい説明（全部）</summary>
       <div data-i18n-html>
       ・<b>🎯ミッション／🗺フリー</b>（ホーム画面のいちばん上で選ぶ）：ミッションは1勤務に「本日の指令」3つ（確保◯人・事案◯件解決・市民の被害0で解決・45秒以内に着いて解決・始末書なしで解決・拠点の制圧・表彰状・地区を◯つ取り戻す・小さな事案◯件・カーチェイス・◯連続の確保と制圧・首領の確保などから。数は階級で変わる）と制限時間10分。1つ達成で+500pt、3つで+1000pt。3つ達成すると「連続勤務」（HP半分回復・弾を補充・新しい指令・ボーナスの倍率+0.2）か「この勤務で終える」を選ぶ。時間切れで勤務終了。フリーは指令も時間制限もなし。<br>
-      ・<b>⚡連鎖</b>：4秒以内に撃破・確保が続くと点数が×1.2・×1.4…（最大×2.0）。撃破の瞬間は一瞬止まり、幹部・首領はスローとテロップ。<b>📒警察手帳</b>（ホーム画面）で通算の成績とこれまでの勤務（最大50件）を見られる。画質は「🤖自動」にすると端末に合わせて上げ下げする。<br>
+      ・<b>⚡連鎖</b>：4秒以内に撃破・確保が続くと点数が×1.2・×1.4…（最大×2.0）。撃破の瞬間は一瞬止まり、幹部・首領はスローとテロップ。<b>🚒勤務日誌</b>（ホーム画面）で通算の成績とこれまでの勤務（最大50件）を見られる。画質は「🤖自動」にすると端末に合わせて上げ下げする。<br>
       ・<b>110番通報</b>（同時に最大3件・地図のどこでも起きる。大規模抗争はときどき組の拠点の前で）：ミニマップの🚨・画面の矢印へ急行。現場から80m以内に入ると「現場到着」で、そこから本格的な決着・逃走が始まる。全員を制圧・確保（またはトクリュウが逃亡）で事案解決。規模は市民保護／小／中／大規模（1勢力あたり最大4人・街の敵は同時に最大64人）。<br>
       ・<b>❓小さな事案</b>（110番とは別枠・同時2件まで・自分の近くで起きる。ミニマップの黄色い印）：❓職務質問（徒歩で近づいてアクション。異常なし／所持品から違法な物で現行犯逮捕／逃走）・👜ひったくり（犯人が走って逃げる）・🍺酔っぱらい保護（近づいてアクション）・🏎速度違反（赤色灯をつけて後ろにつくと止まる。近くで止まってアクションで交通切符）。逃げる犯人は徒歩で追いつく（犯人27km/h）・スタンガン・警察犬で止めて手錠。車両で迫ると観念する。撃つ・はねると始末書。<br>
       ・<b>🚔カーチェイス</b>：強盗の逃走車、または止まらずに逃げた速度違反の車。体当たりと拳銃・ARのタイヤ撃ちで耐久を0にするか、追い詰めて止めると犯人が降りる（半分は降参・半分は走って逃げる）→ 手錠。ロケラン・主砲で爆破すると始末書・点数25%。400m以上離されて15秒で逃げられる。小さな事案の治安の回復は、フリーは全部・ミッションは半分。<br>
@@ -4494,7 +4498,7 @@ html[lang="en"] .np .rec dl {
       ・<b>🏅表彰状</b>：その事案で使った一番強い武器が弱いほど表彰されやすい（スタンガン＋手錠＝模範警察官賞 など）。<b>📝始末書</b>：市民誤射・市民をはねる・拠点への先制攻撃・ロケラン/戦車の器物損壊・乱暴な体当たり。<br>
       ・<b>🚨サイレン</b>：赤色灯とサイレン音は別。押すと両方ON／もう一度で両方OFF。事案を解決すると音だけ自然に止まり、赤色灯は点いたまま（その時に押すと両方OFF）。一般車が道を譲るのは音が鳴っている時だけ。<br>
       ・<b>BGM</b>：エリアで曲が変わる（銀座・丸の内などはクラシック、浅草・両国などは三味線と太鼓、新宿・六本木はジャズ、渋谷・原宿はヒップホップ、秋葉原は8ビット、豊洲・品川はシティポップ、上野は二胡、池袋・高田馬場はパンク、皇居・霞が関・靖国神社の周りは行進曲）。110番が起きただけでは曲は変わらず、現場の赤い線（80m）の中と、交戦中（自分の攻撃が当たった・撃たれてから10秒、相手が生きている間）だけ抗争の曲。馬に乗ると騎馬の曲、右翼・左翼・チンピラと戦うと乱闘の曲（150m以内か交戦中）、将軍の登場はジングル。イージス艦の中はソナーの響くCICの曲、トマホークの映像は太鼓と金管の専用の曲（乗艦と下船は汽笛、発射はハッチと点火の轟音、着弾まで3・2・1の電子音、着弾は大爆発、次が撃てるとチャイム）。<br>
-      ・<b>🗾地区ごとの治安</b>（37地区。全体の治安はその平均。左上はいる地区の治安）：事案を解決するとその地区が上がる（市民保護+8%・小規模+10%・中規模+14%・大規模/テロ+20%・拠点襲撃+30%・総理級+36%・厳戒令+40%、到着から45秒以内の解決はさらに+4%。その地区には3倍、となりの地区にもそのまま）。放置・遅れ・市民の被害はその地区（ととなり）から下がる。治安の悪い地区ほど110番が多く、大きな抗争や幹部・増援が増える（0%でもゲームオーバーにはならない）。勤務の始めは組の縄張りが低め（平均80%）。解決して90%以上にした地区は「取り戻した」。全地区を取り戻すと🗾全地区奪還（+3000pt・警察手帳に記録。勤務は続く）。ゲームオーバーは殉職だけ。いつでも「🏁 非番」で勤務日報へ。<br>
+      ・<b>🗾地区ごとの治安</b>（37地区。全体の治安はその平均。左上はいる地区の治安）：事案を解決するとその地区が上がる（市民保護+8%・小規模+10%・中規模+14%・大規模/テロ+20%・拠点襲撃+30%・総理級+36%・厳戒令+40%、到着から45秒以内の解決はさらに+4%。その地区には3倍、となりの地区にもそのまま）。放置・遅れ・市民の被害はその地区（ととなり）から下がる。治安の悪い地区ほど110番が多く、大きな抗争や幹部・増援が増える（0%でもゲームオーバーにはならない）。勤務の始めは組の縄張りが低め（平均80%）。解決して90%以上にした地区は「取り戻した」。全地区を取り戻すと🗾全地区奪還（+3000pt・勤務日誌に記録。勤務は続く）。ゲームオーバーは殉職だけ。いつでも「🏁 非番」で勤務日報へ。<br>
       ・<b>⚡緊急急行ブースト</b>：皇居前の道路の⚡で3回分チャージ（40秒で再出現）。8秒間、最高速と加速がアップ（徒歩40→80km・パトカー180→270km・戦車80→220km など）。<br>
       ・<b>🌳4大公園</b>（代々木・新宿御苑・上野・日比谷）は市民の憩いの場：徒歩でも車両でも入れる（ベンチ・街灯・花壇・噴水・遊具・トイレ・入口の看板）。🪖防衛省の敷地は東西南北の4つの門から入れる。<br>・<b>近くの風景・人・車</b>：近くの建物のベランダ・袖看板・室外機・足元の陰り、電柱と電線、マンホール、自転車、葉の茂った木、人の顔（鼻・口・眉・耳・前髪）・肩の丸み・ベルト・袖口・靴底・親指、車のホイール・ドアの継ぎ目と取っ手・グリル・フォグランプ・ワイパー・ナンバーなどは、歩いている時や車でゆっくり走っている時だけ細かく描く（遠く・速く走っている間は従来の形で、動きの軽さを優先。画質「低」では描かない。自分の体と車両はいつも細かい）。<br>
       ・<b>視点</b>：🎥ボタン / C / パッドY で切替。徒歩も乗車中も「一人称 → 追跡 → 上空」（2D表示は3Dが使えない端末だけ）。乗車中の一人称は運転席（戦車は砲手席）から砲・ランチャーの向いている方を見る（見回すと砲も回る）。車を降りると一人称、乗ると直前の車両の視点に自動で戻る。徒歩の一人称・追跡は画面の中央（クロスヘア）を狙う。乗車中の武器は照準の近くの敵に自動で狙いが合う（照準が赤く「LOCK」）。<br>
@@ -4512,7 +4516,7 @@ html[lang="en"] .np .rec dl {
 <div id="end119" class="ov" hidden></div>
 <div id="fcard" class="ov" hidden><div class="panel"><div id="fcardB"></div><button class="b big" id="fcardN">📻 次の通報を待つ</button></div></div>
 <div id="cine" hidden><div class="lb t"></div><div class="lb b"></div><div id="cineCap"></div><button id="cineSkip">スキップ ▶▶</button></div>
-<div id="techoOv" class="ov" hidden><div class="panel gpanel"><div class="ghead"><b>📒 警察手帳</b><button class="b" id="techoClose">✕ 閉じる</button></div><div id="techoBody"></div></div></div>
+<div id="techoOv" class="ov" hidden><div class="panel gpanel"><div class="ghead"><b>🚒 勤務日誌</b><button class="b" id="techoClose">✕ 閉じる</button></div><div id="techoBody"></div></div></div>
 <div id="site" class="ov" hidden><div class="panel sitep" id="siteBody"></div></div>
 <div id="result" class="ov" hidden><div class="panel res" id="resBody"></div></div>
 <div id="loading"><svg id="ldart" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -4586,7 +4590,7 @@ html[lang="en"] .np .rec dl {
 <script>
 (()=>{
 'use strict';
-const BUILD_ID='d52e1113ff';window.__BUILD=BUILD_ID;
+const BUILD_ID='f2239c39a0';window.__BUILD=BUILD_ID;
 // 共通の土台：DOM参照・保存(store)・乱数(RR)・数学ヘルパー
 const $ = id => document.getElementById(id);
 const cv = $('c');
@@ -4943,14 +4947,14 @@ i18nAdd({
   '指令なし・時間無制限': 'No orders, no time limit',
   '📖 ゲームガイド': '📖 Game Guide',
   '遊び方・敵・武器と回復・車両・拠点・階級・操作': 'How to play, enemies, weapons, vehicles, places, ranks, controls',
-  '📒 警察手帳': '📒 Police Notebook',
+  '🚒 勤務日誌': '🚒 Duty Log',
   '通算の成績と、これまでの勤務の記録': 'Career totals and past shifts',
   'VEHICLE / 出動車両': 'VEHICLE',
   'EQUIPMENT / 装備': 'EQUIPMENT',
   'DIFFICULTY / 難易度': 'DIFFICULTY',
   '🆕 最初から': '🆕 New Career',
   '巡査から': 'from Police Officer',
-  '🏁 非番（勤務終了）': '🏁 Off Duty (end shift)',
+  '🏁 勤務終了': '🏁 End Shift',
   '視点': 'View',
   '時間帯': 'Time of day',
   '画質': 'Quality',
@@ -4974,7 +4978,7 @@ i18nAdd({
   'コピー': 'Copy',
   '📱 横向きにするとより快適に遊べます': '📱 Turn your phone sideways for a better experience',
   '・<b>🎯ミッション／🗺フリー</b>（ホーム画面のいちばん上で選ぶ）：ミッションは1勤務に「本日の指令」3つ（確保◯人・事案◯件解決・市民の被害0で解決・45秒以内に着いて解決・始末書なしで解決・拠点の制圧・表彰状・地区を◯つ取り戻す・小さな事案◯件・カーチェイス・◯連続の確保と制圧・首領の確保などから。数は階級で変わる）と制限時間10分。1つ達成で+500pt、3つで+1000pt。3つ達成すると「連続勤務」（HP半分回復・弾を補充・新しい指令・ボーナスの倍率+0.2）か「この勤務で終える」を選ぶ。時間切れで勤務終了。フリーは指令も時間制限もなし。': '· <b>🎯 Mission / 🗺 Free</b> (choose at the top of the home screen): a Mission shift gives you 3 orders for the day (arrests, incidents resolved, no civilian casualties, arriving and resolving within 45 sec, no reprimands, capturing bases, commendations, reclaiming districts, minor incidents, car chases, arrest/takedown chains, arresting a boss and so on; the numbers depend on your rank) and a 10-minute limit. +500pt per order, +1000pt for all 3. After all 3, choose to keep going (half HP back, ammo refilled, new orders, bonus multiplier +0.2) or end the shift. The shift ends when time runs out. Free mode has no orders and no limit.',
-  '・<b>⚡連鎖</b>：4秒以内に撃破・確保が続くと点数が×1.2・×1.4…（最大×2.0）。撃破の瞬間は一瞬止まり、幹部・首領はスローとテロップ。<b>📒警察手帳</b>（ホーム画面）で通算の成績とこれまでの勤務（最大50件）を見られる。画質は「🤖自動」にすると端末に合わせて上げ下げする。': '· <b>⚡ Chain</b>: takedowns and arrests within 4 sec of each other multiply points ×1.2, ×1.4… (up to ×2.0). The game freezes for an instant on a takedown; lieutenants and bosses trigger slow motion and a caption. The <b>📒 Police Notebook</b> (home screen) shows your career totals and past shifts (up to 50). Set quality to "🤖 Auto" to adjust it to your device.',
+  '・<b>⚡連鎖</b>：4秒以内に撃破・確保が続くと点数が×1.2・×1.4…（最大×2.0）。撃破の瞬間は一瞬止まり、幹部・首領はスローとテロップ。<b>🚒勤務日誌</b>（ホーム画面）で通算の成績とこれまでの勤務（最大50件）を見られる。画質は「🤖自動」にすると端末に合わせて上げ下げする。': '· <b>⚡ Chain</b>: takedowns and arrests within 4 sec of each other multiply points ×1.2, ×1.4… (up to ×2.0). The game freezes for an instant on a takedown; lieutenants and bosses trigger slow motion and a caption. The <b>🚒 Duty Log</b> (home screen) shows your career totals and past shifts (up to 50). Set quality to "🤖 Auto" to adjust it to your device.',
   '・<b>110番通報</b>（同時に最大3件・地図のどこでも起きる。大規模抗争はときどき組の拠点の前で）：ミニマップの🚨・画面の矢印へ急行。現場から80m以内に入ると「現場到着」で、そこから本格的な決着・逃走が始まる。全員を制圧・確保（またはトクリュウが逃亡）で事案解決。規模は市民保護／小／中／大規模（1勢力あたり最大4人・街の敵は同時に最大64人）。': '· <b>110 calls</b> (up to 3 at a time, anywhere on the map; major gang wars sometimes break out in front of a gang base): rush to the 🚨 on the minimap, following the on-screen arrow. Within 80m you are "On the scene", and the real fighting and fleeing begins. The incident is resolved when everyone is taken down or arrested (or the Tokuryu escape). Sizes: civilian rescue / small / medium / major (up to 4 per gang, up to 64 enemies in the city).',
   '・<b>❓小さな事案</b>（110番とは別枠・同時2件まで・自分の近くで起きる。ミニマップの黄色い印）：❓職務質問（徒歩で近づいてアクション。異常なし／所持品から違法な物で現行犯逮捕／逃走）・👜ひったくり（犯人が走って逃げる）・🍺酔っぱらい保護（近づいてアクション）・🏎速度違反（赤色灯をつけて後ろにつくと止まる。近くで止まってアクションで交通切符）。逃げる犯人は徒歩で追いつく（犯人27km/h）・スタンガン・警察犬で止めて手錠。車両で迫ると観念する。撃つ・はねると始末書。': '· <b>❓ Minor incidents</b> (separate from 110 calls, up to 2 at a time, near you; yellow marks on the minimap): ❓ questioning (walk up and press Action: all clear / illegal items and an arrest on the spot / they run), 👜 bag snatching (the thief flees on foot), 🍺 drunk assistance (get close and press Action), 🏎 speeding (get behind with your red lights on and it stops; stop nearby and press Action for a ticket). Catch fleeing suspects on foot (they run 27km/h) or stop them with the stun gun or police dog, then cuff. Close in by vehicle and they give up. Shooting or running them over earns a reprimand.',
   '・<b>🚔カーチェイス</b>：強盗の逃走車、または止まらずに逃げた速度違反の車。体当たりと拳銃・ARのタイヤ撃ちで耐久を0にするか、追い詰めて止めると犯人が降りる（半分は降参・半分は走って逃げる）→ 手錠。ロケラン・主砲で爆破すると始末書・点数25%。400m以上離されて15秒で逃げられる。小さな事案の治安の回復は、フリーは全部・ミッションは半分。': "· <b>🚔 Car chases</b>: robbers' getaway cars, or speeders who refused to stop. Bring durability to 0 by ramming or shooting the tires with the pistol or AR, or corner the car, and the suspects get out (half surrender, half run) → cuff them. Blowing it up with rockets or the main gun earns a reprimand and only 25% points. Fall 400m or more behind for 15 sec and they escape. Minor incidents restore full safety in Free mode and half in Mission mode.",
@@ -5001,7 +5005,7 @@ i18nAdd({
   '・<b>🏅表彰状</b>：その事案で使った一番強い武器が弱いほど表彰されやすい（スタンガン＋手錠＝模範警察官賞 など）。<b>📝始末書</b>：市民誤射・市民をはねる・拠点への先制攻撃・ロケラン/戦車の器物損壊・乱暴な体当たり。': '· <b>🏅 Commendations</b>: the weaker the strongest weapon you used in an incident, the better your odds (stun gun + handcuffs = Model Officer Award, etc.). <b>📝 Reprimands</b>: shooting civilians, running over civilians, attacking a gang base first, property damage with rockets or the tank, reckless ramming.',
   '・<b>🚨サイレン</b>：赤色灯とサイレン音は別。押すと両方ON／もう一度で両方OFF。事案を解決すると音だけ自然に止まり、赤色灯は点いたまま（その時に押すと両方OFF）。一般車が道を譲るのは音が鳴っている時だけ。': '· <b>🚨 Siren</b>: red lights and siren sound are separate. Press once for both ON, again for both OFF. When an incident is resolved only the sound stops and the lights stay on (press then to turn both off). Traffic gives way only while the sound is on.',
   '・<b>BGM</b>：エリアで曲が変わる（銀座・丸の内などはクラシック、浅草・両国などは三味線と太鼓、新宿・六本木はジャズ、渋谷・原宿はヒップホップ、秋葉原は8ビット、豊洲・品川はシティポップ、上野は二胡、池袋・高田馬場はパンク、皇居・霞が関・靖国神社の周りは行進曲）。110番が起きただけでは曲は変わらず、現場の赤い線（80m）の中と、交戦中（自分の攻撃が当たった・撃たれてから10秒、相手が生きている間）だけ抗争の曲。馬に乗ると騎馬の曲、右翼・左翼・チンピラと戦うと乱闘の曲（150m以内か交戦中）、将軍の登場はジングル。イージス艦の中はソナーの響くCICの曲、トマホークの映像は太鼓と金管の専用の曲（乗艦と下船は汽笛、発射はハッチと点火の轟音、着弾まで3・2・1の電子音、着弾は大爆発、次が撃てるとチャイム）。': "· <b>Music</b>: changes by area (classical in [[銀座]] and [[丸の内]], shamisen and drums in [[浅草]] and [[両国]], jazz in [[新宿]] and [[六本木]], hip-hop in [[渋谷]] and [[原宿]], 8-bit in [[秋葉原]], city pop in [[豊洲]] and [[品川]], erhu in [[上野]], punk in [[池袋]] and [[高田馬場]], marches around the Palace, [[霞が関]] and Yasukuni Shrine). A 110 call alone doesn't change it; war music plays only inside the red line at a scene (80m) or in combat (10 sec after you hit someone or get shot, while they are alive). There are separate tracks for riding a horse, brawling with right-/left-wing groups and punks (within 150m or in combat), the Shogun's entrance, the Aegis CIC (with sonar) and Tomahawk launches.",
-  '・<b>🗾地区ごとの治安</b>（37地区。全体の治安はその平均。左上はいる地区の治安）：事案を解決するとその地区が上がる（市民保護+8%・小規模+10%・中規模+14%・大規模/テロ+20%・拠点襲撃+30%・総理級+36%・厳戒令+40%、到着から45秒以内の解決はさらに+4%。その地区には3倍、となりの地区にもそのまま）。放置・遅れ・市民の被害はその地区（ととなり）から下がる。治安の悪い地区ほど110番が多く、大きな抗争や幹部・増援が増える（0%でもゲームオーバーにはならない）。勤務の始めは組の縄張りが低め（平均80%）。解決して90%以上にした地区は「取り戻した」。全地区を取り戻すと🗾全地区奪還（+3000pt・警察手帳に記録。勤務は続く）。ゲームオーバーは殉職だけ。いつでも「🏁 非番」で勤務日報へ。': '· <b>🗾 District safety</b> (37 districts; overall safety is their average. The top left shows the district you are in): resolving an incident raises it (civilian rescue +8%, small +10%, medium +14%, major/terror +20%, base raid +30%, PM-level +36%, martial law +40%, plus 4% if resolved within 45 sec of arrival. 3× in that district, 1× in its neighbors). Ignoring calls, delays and civilian casualties lower it there and next door. Unsafe districts get more 110 calls, bigger wars and more lieutenants and reinforcements (0% isn\'t game over). Gang turf starts lower (average 80%). Resolve an incident to bring a district to 90% or more and it is reclaimed. Reclaim them all for 🗾 All districts reclaimed (+3000pt, recorded in your Police Notebook; the shift goes on). Only death ends the game. Go "🏁 Off Duty" any time for your daily report.',
+  '・<b>🗾地区ごとの治安</b>（37地区。全体の治安はその平均。左上はいる地区の治安）：事案を解決するとその地区が上がる（市民保護+8%・小規模+10%・中規模+14%・大規模/テロ+20%・拠点襲撃+30%・総理級+36%・厳戒令+40%、到着から45秒以内の解決はさらに+4%。その地区には3倍、となりの地区にもそのまま）。放置・遅れ・市民の被害はその地区（ととなり）から下がる。治安の悪い地区ほど110番が多く、大きな抗争や幹部・増援が増える（0%でもゲームオーバーにはならない）。勤務の始めは組の縄張りが低め（平均80%）。解決して90%以上にした地区は「取り戻した」。全地区を取り戻すと🗾全地区奪還（+3000pt・勤務日誌に記録。勤務は続く）。ゲームオーバーは殉職だけ。いつでも「🏁 非番」で勤務日報へ。': '· <b>🗾 District safety</b> (37 districts; overall safety is their average. The top left shows the district you are in): resolving an incident raises it (civilian rescue +8%, small +10%, medium +14%, major/terror +20%, base raid +30%, PM-level +36%, martial law +40%, plus 4% if resolved within 45 sec of arrival. 3× in that district, 1× in its neighbors). Ignoring calls, delays and civilian casualties lower it there and next door. Unsafe districts get more 110 calls, bigger wars and more lieutenants and reinforcements (0% isn\'t game over). Gang turf starts lower (average 80%). Resolve an incident to bring a district to 90% or more and it is reclaimed. Reclaim them all for 🗾 All districts reclaimed (+3000pt, recorded in your Duty Log; the shift goes on). Only death ends the game. Go "🏁 Off Duty" any time for your daily report.',
   '・<b>⚡緊急急行ブースト</b>：皇居前の道路の⚡で3回分チャージ（40秒で再出現）。8秒間、最高速と加速がアップ（徒歩40→80km・パトカー180→270km・戦車80→220km など）。': '· <b>⚡ Emergency boost</b>: the ⚡ on the road in front of the Palace gives 3 charges (respawns in 40 sec). 8 sec of higher top speed and acceleration (on foot 40→80km/h, patrol car 180→270km/h, tank 80→220km/h, etc.).',
   '・<b>🌳4大公園</b>（代々木・新宿御苑・上野・日比谷）は市民の憩いの場：徒歩でも車両でも入れる（ベンチ・街灯・花壇・噴水・遊具・トイレ・入口の看板）。🪖防衛省の敷地は東西南北の4つの門から入れる。': '· <b>🌳 The 4 big parks</b> ([[代々木]], Shinjuku Gyoen, [[上野]], [[日比谷]]) are places to relax: enter on foot or by vehicle (benches, lamps, flower beds, fountains, playgrounds, toilets, signs). 🪖 The Ministry of Defense grounds have gates on all 4 sides.',
   '・<b>近くの風景・人・車</b>：近くの建物のベランダ・袖看板・室外機・足元の陰り、電柱と電線、マンホール、自転車、葉の茂った木、人の顔（鼻・口・眉・耳・前髪）・肩の丸み・ベルト・袖口・靴底・親指、車のホイール・ドアの継ぎ目と取っ手・グリル・フォグランプ・ワイパー・ナンバーなどは、歩いている時や車でゆっくり走っている時だけ細かく描く（遠く・速く走っている間は従来の形で、動きの軽さを優先。画質「低」では描かない。自分の体と車両はいつも細かい）。': '· <b>Nearby scenery, people and cars</b>: balconies, shop signs, AC units, utility poles, manholes, bicycles, leafy trees, faces, clothing details, wheels, door seams, grilles, license plates and so on are drawn in detail only while you walk or drive slowly (farther away or at speed, simpler shapes keep the game smooth. Not drawn on low quality; your own body and vehicle are always detailed).',
@@ -5212,7 +5216,7 @@ i18nPat({
   '暴動（{0}）': 'Riot ({0~})'
 });
 
-// 英語の辞書：HUD・ボタン・メニュー・警察手帳・密着ハイライト
+// 英語の辞書：HUD・ボタン・メニュー・勤務日誌・密着ハイライト
 i18nAdd({
   '{0}{1}時{2}分': '{1}:{2} {0}',
   '午前': 'AM',
@@ -5332,6 +5336,18 @@ i18nAdd({
   '▶ 勤務に戻る': '▶ Back to Duty',
   '▶ 続きから出勤<small>{0}</small>': '▶ Continue<small>{0}</small>',
   '▶ 出勤': '▶ Go on Duty',
+  '▶ 出動': '▶ Dispatch',
+  '▶ 再開': '▶ Resume',
+  '🏁 勤務終了': '🏁 End Shift',
+  '消し止めた火災': 'Fires Extinguished',
+  '救急で助けた人': 'People Helped (Ambulance)',
+  '救出した人': 'People Rescued',
+  '意識不明の人': 'People Found Unconscious',
+  '全壊した建物': 'Buildings Burned Down',
+  '裏金': 'Dark Money',
+  '{0}棟': '{0}',
+  '（一撃回復 {0}人）': ' ({0} instant recoveries)',
+  '📰 本日のMVP現場': '📰 Best Scene of the Day',
   '階級 <b>{0}</b><br><small>累計 {1}pt{2}</small>': 'Rank <b>{0}</b><br><small>Career {1}pt{2}</small>',
   '・次まで {0}': ' · next in {0}',
   '殉職（{0}・国葬）': 'KIA ({0}, state funeral)',
@@ -5882,7 +5898,7 @@ i18nAdd({
   '🗾 {0}を取り戻した': '🗾 {0} reclaimed',
   '🗾 全地区奪還！': '🗾 All districts reclaimed!',
   '{0}地区すべての治安を取り戻した（+{1}pt）': 'Safety restored in all {0} districts (+{1}pt)',
-  '🗾 全地区奪還！ {0}で{1}地区すべての治安を{2}%以上に（警察手帳に記録・勤務は続く）': '🗾 All districts reclaimed! All {1} districts at {2}%+ safety in {0} (recorded in your Police Notebook; the shift goes on)',
+  '🗾 全地区奪還！ {0}で{1}地区すべての治安を{2}%以上に（勤務日誌に記録・勤務は続く）': '🗾 All districts reclaimed! All {1} districts at {2}%+ safety in {0} (recorded in your Duty Log; the shift goes on)',
   '🗾 全地区奪還！ {0}地区の治安を取り戻した': '🗾 All districts reclaimed! Safety restored in {0} districts',
   '逃亡成立…': 'Escaped…',
   '🏃 {0}の{1}に逃げられた…（{2}の治安が下がった）': '🏃 {0}: a {1~} got away… (safety down in {2})',
@@ -6126,7 +6142,7 @@ i18nAdd({
   '弱い武器・手錠で解決するほど<b>🏅表彰</b>されやすい。市民を撃つと<b>📝始末書</b>・治安ダウン': 'The weaker the weapon you use (or handcuffs), the better your chance of a <b>🏅 commendation</b>. Shooting civilians earns a <b>📝 reprimand</b> and lowers safety',
   '<b>🗾地区ごとの治安</b>（{0}地区。全体はその平均）：左上はいる地区の治安。解決するとその地区に3倍・となりの地区にも回復（例：小規模+10%→その地区+30%・となり+10%）。': '<b>🗾 District safety</b> ({0} districts; the overall value is their average): the top left shows the district you are in. Resolving an incident restores 3× there and 1× in neighboring districts (e.g. small +10% → +30% there, +10% next door). ',
   '放置・遅れ・市民の被害はその地区から下がる。治安の悪い地区ほど事件が多く、抗争が大きく・幹部や増援が増える。全体マップで色分け（赤→黄→緑）': 'Ignoring calls, delays and civilian casualties lower it. The less safe a district, the more incidents, the bigger the wars and the more lieutenants and reinforcements. The city map is color-coded (red → yellow → green)',
-  '<b>地区を取り戻す</b>：解決してその地区を{0}%以上にすると「取り戻した」（全体マップに✔・名前が緑）。全地区を取り戻すと<b>🗾全地区奪還</b>（+{1}pt・警察手帳に記録。勤務は続く）。': '<b>Reclaim districts</b>: resolve an incident and bring its district to {0}% or more to reclaim it (✔ and a green name on the city map). Reclaim them all for <b>🗾 All districts reclaimed</b> (+{1}pt, recorded in your Police Notebook; the shift goes on). ',
+  '<b>地区を取り戻す</b>：解決してその地区を{0}%以上にすると「取り戻した」（全体マップに✔・名前が緑）。全地区を取り戻すと<b>🗾全地区奪還</b>（+{1}pt・勤務日誌に記録。勤務は続く）。': '<b>Reclaim districts</b>: resolve an incident and bring its district to {0}% or more to reclaim it (✔ and a green name on the city map). Reclaim them all for <b>🗾 All districts reclaimed</b> (+{1}pt, recorded in your Duty Log; the shift goes on). ',
   '売人・賄賂・怪しい店の治安は全地区に効く': 'The dealer, the bribe and the Shady Shop change safety in every district',
   '<b>❓小さな事案</b>（110番とは別に近くで起きる。同時{0}件まで）：<b>❓職務質問</b>（徒歩で近づいてアクション。異常なし・現行犯逮捕・逃走）、<b>👜ひったくり</b>（走って逃げる犯人を追う）、': '<b>❓ Minor incidents</b> (happen near you, separate from 110 calls; up to {0} at a time): <b>❓ Questioning</b> (walk up and press Action: all clear, arrest on the spot, or they run), <b>👜 Bag snatching</b> (chase the thief on foot), ',
   '<b>🍺酔っぱらい保護</b>（近づいてアクション）、<b>🏎速度違反</b>（赤色灯をつけて後ろにつくと止まる → 近くでアクションで切符）': '<b>🍺 Drunk assistance</b> (get close and press Action), <b>🏎 Speeding</b> (get behind with your red lights on and it stops → press Action nearby to write a ticket)',
@@ -6139,7 +6155,7 @@ i18nAdd({
   '<b>🚨サイレン</b>：赤色灯と音は別。事案を解決すると音だけ止まる（灯は点いたまま）。一般車が道を譲るのは音がある時だけ': '<b>🚨 Siren</b>: red lights and sound are separate. When an incident is resolved only the sound stops (the lights stay on). Traffic gives way only while the sound is on',
   '<b>🎯ミッション／🗺フリー</b>（ホーム画面のいちばん上で選ぶ）：ミッションは1勤務に<b>本日の指令3つ</b>と制限時間{0}分。1つ達成で+{1}pt、3つで+{2}pt。3つ達成すると<b>連続勤務</b>（HP半分回復・新しい指令・ボーナス倍率+{3}）か終えるかを選ぶ。時間切れで勤務終了。フリーは指令も時間制限もなし': '<b>🎯 Mission / 🗺 Free</b> (choose at the top of the home screen): a Mission shift has <b>3 orders for the day</b> and a {0}-minute limit. +{1}pt per order, +{2}pt for all 3. After all 3, choose to <b>keep going</b> (half HP back, new orders, bonus multiplier +{3}) or finish. The shift ends when time runs out. Free mode has no orders and no limit',
   '<b>⚡連鎖</b>：{0}秒以内に撃破・確保が続くと点数×1.2・×1.4…（最大×{1}）。幹部・首領はスローとテロップ': '<b>⚡ Chain</b>: takedowns and arrests within {0} sec of each other multiply points ×1.2, ×1.4… (up to ×{1}). Lieutenants and bosses trigger slow motion and a caption',
-  '<b>📒警察手帳</b>（ホーム画面）：通算の成績と、これまでの勤務（最大50件）の詳しい記録': '<b>📒 Police Notebook</b> (home screen): career totals and detailed records of your past shifts (up to 50)',
+  '<b>🚒勤務日誌</b>（ホーム画面）：通算の成績と、これまでの勤務（最大50件）の詳しい記録': '<b>🚒 Duty Log</b> (home screen): career totals and detailed records of your past shifts (up to 50)',
   '<b>⚓イージス艦</b>（お台場の南の岸）：{0}以上（チート装備なら誰でも）が乗艦できる。CIC（全体マップ）で抗争を選んで<b>🚀トマホーク</b>。{1}秒ごとに発射でき、発射から着弾までの映像は10秒以内。': '<b>⚓ Aegis ship</b> (south shore of [[お台場]]): {0} or higher (anyone with cheat gear). In the CIC, pick a gang war on the city map and launch a <b>🚀 Tomahawk</b>. One every {1} sec; launch to impact is shown in under 10 sec. ',
   '1〜2発で鎮圧（敵・敵の車・逃走車を吹き飛ばす。市民は吹き飛ぶだけ）。ヘリのミサイルと同じチート扱い（点数25%・治安回復は半分・表彰なし）': '1–2 hits quell it (enemies, their cars and getaway cars are blown away; civilians are only thrown back). Counts as cheating, like helicopter missiles (25% points, half safety, no commendation)',
   '<b>🛸ドローン基地</b>（文京）：階級制限なし。入口でアクション→管制室の全体マップで目標を選んで出撃（{0}秒ごと・約8〜11秒で到着する映像とプロペラ音）。': "<b>🛸 Drone base</b> ([[文京]]): no rank limit. Press Action at the entrance → pick a target on the control room's city map (every {0} sec, arrives in about 8–11 sec). ",
@@ -10481,7 +10497,7 @@ function dsecShow() {
     '#ffd54f'
   );
   showMsg(
-    T_`🗾 全地区奪還！ ${fmtDur(DUTY.allT)}で${DSEC.length}地区すべての治安を${BAL.dsec.line}%以上に（警察手帳に記録・勤務は続く）`,
+    T_`🗾 全地区奪還！ ${fmtDur(DUTY.allT)}で${DSEC.length}地区すべての治安を${BAL.dsec.line}%以上に（勤務日誌に記録・勤務は続く）`,
     4
   );
   hlSnap('all', T_`🗾 全地区奪還！ ${DSEC.length}地区の治安を取り戻した`, 9);
@@ -23897,7 +23913,7 @@ function endShift(kind) {
     rk: RANKS[r1][0],
     r0: RANKS[r0][0]
   };
-  // 警察手帳の詳しい記録
+  // 勤務日誌の詳しい記録
   misClose(kind);
   Object.assign(rec, {
     m: MIS.on ? 'mission' : 'free',
@@ -64462,6 +64478,11 @@ function offDuty() {
   if (!$('menu').hidden || b.classList.contains('arm')) {
     b.classList.remove('arm');
     $('menu').hidden = true;
+    // 東京119：勤務の終了は119側（勤務終了カード＋勤務日誌への記録）に一本化する
+    if (typeof FIRE !== 'undefined' && FIRE.duty && typeof shiftCard === 'function') {
+      shiftCard();
+      return;
+    }
     endShift('off');
     return;
   }
@@ -64755,7 +64776,7 @@ function guidePlay() {
     T_('弱い武器・手錠で解決するほど<b>🏅表彰</b>されやすい。市民を撃つと<b>📝始末書</b>・治安ダウン'),
     T_`<b>🗾地区ごとの治安</b>（${DSEC.length}地区。全体はその平均）：左上はいる地区の治安。解決するとその地区に3倍・となりの地区にも回復（例：小規模+10%→その地区+30%・となり+10%）。` +
       T_`放置・遅れ・市民の被害はその地区から下がる。治安の悪い地区ほど事件が多く、抗争が大きく・幹部や増援が増える。全体マップで色分け（赤→黄→緑）`,
-    T_`<b>地区を取り戻す</b>：解決してその地区を${BAL.dsec.line}%以上にすると「取り戻した」（全体マップに✔・名前が緑）。全地区を取り戻すと<b>🗾全地区奪還</b>（+${BAL.dsec.all}pt・警察手帳に記録。勤務は続く）。` +
+    T_`<b>地区を取り戻す</b>：解決してその地区を${BAL.dsec.line}%以上にすると「取り戻した」（全体マップに✔・名前が緑）。全地区を取り戻すと<b>🗾全地区奪還</b>（+${BAL.dsec.all}pt・勤務日誌に記録。勤務は続く）。` +
       T_('売人・賄賂・怪しい店の治安は全地区に効く'),
     T_`<b>❓小さな事案</b>（110番とは別に近くで起きる。同時${BAL.cs.max}件まで）：<b>❓職務質問</b>（徒歩で近づいてアクション。異常なし・現行犯逮捕・逃走）、<b>👜ひったくり</b>（走って逃げる犯人を追う）、` +
       T_('<b>🍺酔っぱらい保護</b>（近づいてアクション）、<b>🏎速度違反</b>（赤色灯をつけて後ろにつくと止まる → 近くでアクションで切符）'),
@@ -64768,7 +64789,7 @@ function guidePlay() {
     T_('<b>🚨サイレン</b>：赤色灯と音は別。事案を解決すると音だけ止まる（灯は点いたまま）。一般車が道を譲るのは音がある時だけ'),
     T_`<b>🎯ミッション／🗺フリー</b>（ホーム画面のいちばん上で選ぶ）：ミッションは1勤務に<b>本日の指令3つ</b>と制限時間${Math.round(BAL.mis.lim / 60)}分。1つ達成で+${BAL.mis.each}pt、3つで+${BAL.mis.all}pt。3つ達成すると<b>連続勤務</b>（HP半分回復・新しい指令・ボーナス倍率+${BAL.mis.step}）か終えるかを選ぶ。時間切れで勤務終了。フリーは指令も時間制限もなし`,
     T_`<b>⚡連鎖</b>：${BAL.chain.win}秒以内に撃破・確保が続くと点数×1.2・×1.4…（最大×${BAL.chain.max}）。幹部・首領はスローとテロップ`,
-    T_('<b>📒警察手帳</b>（ホーム画面）：通算の成績と、これまでの勤務（最大50件）の詳しい記録'),
+    T_('<b>🚒勤務日誌</b>（ホーム画面）：通算の成績と、これまでの勤務（最大50件）の詳しい記録'),
     T_('<b>⚓特別兵器</b>：イージス艦・ドローン基地・米軍（F-22・SLCM）・湾岸ガーディアンの使い方は「特別兵器」のタブ'),
     T_('<b>🏚建物の破損</b>：戦車の主砲・ヘリのハイドラ70／JAGM・トマホークが当たると、建物に焦げ跡・穴・がれき・煙。警察や組の<b>拠点の建物</b>は損傷→一部崩落→半壊の3段階。勤務の間だけ残り、次の出勤で元どおり（通れる所は変わらない）'),
     T_('<b>📺密着ハイライト</b>：首領・幹部の確保、大きな抗争の解決、カーチェイス、トマホークの着弾、全地区奪還などの瞬間を撮っておき、勤務日報（殉職は号外）でテレビ風のテロップつきで見せる'),
@@ -65106,10 +65127,10 @@ $('guideOv').addEventListener('click', e => {
   if (e.target === $('guideOv')) closeGuide();
 });
 
-// ===== 警察手帳：通算の成績と、これまでの勤務の記録（新しい順・最大 TECHO_MAX 件）。1件をタップすると詳しく見られる
-// 記録は endShift() の rec（sim/duty.js）。通算 G.totals は記録の件数とは別にずっと残す（k24_totals）
+// ===== 勤務日誌：通算の成績と、これまでの勤務の記録（新しい順・最大 TECHO_MAX 件）。1件をタップすると詳しく見られる
+// 記録は endShift() の rec（sim/duty.js）と、東京119の recShift119()（ui/ui119.js）。通算 G.totals は記録の件数とは別にずっと残す（k24_totals）
 const TECHO_MAX = 50;
-const TECHO_END = { off: '🏁 非番', kia: '🕯 殉職', mis: '🎯 指令達成', time: '⏰ 時間切れ' };
+const TECHO_END = { off: '🏁 勤務終了', kia: '🕯 殉職', mis: '🎯 指令達成', time: '⏰ 時間切れ' };
 G.totals = store.get('totals', null);
 // 前の版の記録しかない時は、残っている記録から通算を作る
 if (!G.totals) {
@@ -65165,7 +65186,7 @@ function recDate(r) {
   return `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 }
 function recEnd(r) {
-  return r.k === 'kia' ? '🕯' + kiaLabel(r) : T_(TECHO_END[r.k] || '🏁 非番');
+  return r.k === 'kia' ? '🕯' + kiaLabel(r) : T_(TECHO_END[r.k] || '🏁 勤務終了');
 }
 // 一覧（1件1行。タップで詳しく）
 function shiftsHTML(list) {
@@ -65188,16 +65209,18 @@ function techoTotals() {
     cell(T_('通算スコア'), `${T.sc.toLocaleString()}pt`) +
     cell(T_('最高スコア'), `${T.best.toLocaleString()}pt`) +
     // 解決のバナーと同じ字だが、英語では複数形にする（鍵を分けるため空の値を埋め込む）
-    cell(T_`事案解決${''}`, T_`${T.inc}件（拠点${T.rd}）`) +
-    cell(T_('小さな事案'), T_`${T.cs || 0}件（カーチェイス${T.cc || 0}）`) +
+    cell(T_`事案解決${''}`, T.rd ? T_`${T.inc}件（拠点${T.rd}）` : T_`${T.inc}件`) +
+    (T.cs || T.cc ? cell(T_('小さな事案'), T_`${T.cs || 0}件（カーチェイス${T.cc || 0}）`) : '') +
     cell(T_('確保／制圧'), T_`${T.ar}人／${T.su}人`) +
     cell(T_('表彰状／始末書'), T_`${T.aw}枚／${T.sh}枚`) +
     cell(T_('殉職'), T_`${T.kia}回`) +
-    cell(T_('指令の達成'), T_`${T.sets}回（最長の連続${T.streak}回）`) +
-    cell(
-      T_('🗾 全地区奪還'),
-      T.ac ? T_`${T.ac}回（最速${fmtDur(T.acBest)}）` : T_`まだ（最高${T.rcm || 0}/${DSEC.length}地区）`
-    ) +
+    (T.sets || T.streak ? cell(T_('指令の達成'), T_`${T.sets}回（最長の連続${T.streak}回）`) : '') +
+    (T.ac || T.rcm
+      ? cell(
+          T_('🗾 全地区奪還'),
+          T.ac ? T_`${T.ac}回（最速${fmtDur(T.acBest)}）` : T_`まだ（最高${T.rcm || 0}/${DSEC.length}地区）`
+        )
+      : '') +
     (T.def ? cell(T_('🎖 首都防衛'), T_`${T.def}回（救国の総理）`) : '') +
     cell(T_('勤務時間'), fmtDur(T.t)) +
     `</dl>`
@@ -65218,14 +65241,22 @@ function techoDetail(r) {
     (r.k === 'kia' ? row(T_('殉職の扱い'), kiaLabel(r).replace(LANG === 'ja' ? /^殉職（|）$/g : /^KIA \(|\)$/g, '')) : '') +
     row(T_('勤務時間'), fmtDur(r.t || 0)) +
     row(T_('スコア'), `${(r.sc || 0).toLocaleString()}pt`) +
-    row(T_('事案解決（拠点制圧）'), T_`${r.inc}件（${r.rd || 0}）`) +
+    (r.an != null
+      ? row(T_('消し止めた火災'), T_`${r.inc}件`) +
+        row(T_('救急で助けた人'), T_`${r.an}人${r.cu ? T_`（一撃回復 ${r.cu}人）` : ''}`) +
+        row(T_('救出した人'), T_`${r.sv || 0}人`) +
+        row(T_('意識不明の人'), T_`${r.dd || 0}人`) +
+        row(T_('全壊した建物'), T_`${r.lost || 0}棟`) +
+        (r.ura ? row(T_('裏金'), `+${manN(r.ura)}`) : '') +
+        (r.mvp ? row(T_('📰 本日のMVP現場'), T_(r.mvp)) : '')
+      : row(T_('事案解決（拠点制圧）'), T_`${r.inc}件（${r.rd || 0}）`)) +
     (r.cs != null ? row(T_('❓ 小さな事案（カーチェイス）'), T_`${r.cs}件（${r.cc || 0}）`) : '') +
     row(T_('🔗 確保／✋ 制圧'), T_`${r.ar}人／${r.su}人`) +
-    row(T_('🏃 取り逃がし'), T_`${r.es || 0}人`) +
+    (r.es != null ? row(T_('🏃 取り逃がし'), T_`${r.es || 0}人`) : '') +
     (r.cv != null ? row(T_('🚑 市民の被害（誤射）'), T_`${r.cv}人（${r.mf || 0}）`) : '') +
     row(T_('🏅 表彰状'), T_`${r.aw}枚${r.awl && r.awl.length ? `<br><small>${r.awl.map(x => T_(x)).join(T_('・'))}</small>` : ''}`) +
-    row(T_('📝 始末書'), T_`${r.sh}枚${shl ? `<br><small>${shl}</small>` : ''}`) +
-    row(T_('治安'), r.s0 != null ? `${r.s0}% → ${r.sec}%` : `${r.sec}%`) +
+    (r.sh || shl ? row(T_('📝 始末書'), T_`${r.sh}枚${shl ? `<br><small>${shl}</small>` : ''}`) : '') +
+    (r.sec != null ? row(T_('治安'), r.s0 != null ? `${r.s0}% → ${r.sec}%` : `${r.sec}%`) : '') +
     (r.rc != null
       ? row(
           T_('🗾 取り戻した地区'),
@@ -65375,7 +65406,7 @@ function fireGo(duty) {
   $('fcard').hidden = $('toast119').hidden = $('award119').hidden = true;
   $('wasted').style.display = 'none';
   FIRE.duty = duty;
-  FIRE.shift = { n: 0, sv: 0, dd: 0, pts: 0, lost: 0 };
+  FIRE.shift = { n: 0, sv: 0, dd: 0, pts: 0, lost: 0, t0: G.time, rk0: RANKS[curRk()][0] };
   RSQ.v = null;
   SPX.n = 0;
   G.view = G.vehView = 'chase';
@@ -65493,8 +65524,42 @@ function awardShow(a) {
   clearTimeout(el._t);
   el._t = setTimeout(() => (el.hidden = true), 5400);
 }
+// 勤務日誌への記録（techo.js が表示する形式。119の成績で埋める。二重書き防止に _rec を立てる）
+function recShift119(s) {
+  if (!s || s._rec) return;
+  s._rec = 1;
+  if (!Array.isArray(G.shifts)) G.shifts = [];
+  const rec = {
+    k: 'off',
+    d: Date.now(),
+    m: 'free',
+    t: Math.max(0, Math.round(G.time - (s.t0 != null ? s.t0 : G.time))),
+    sc: Math.max(0, Math.round(s.pts || 0)),
+    rk: RANKS[curRk()][0],
+    r0: s.rk0 || RANKS[curRk()][0],
+    inc: s.n || 0, // 消し止めた火災
+    rd: 0,
+    ar: s.ya || 0, // 組員の逮捕
+    su: s.yk || 0, // 組員の鎮圧
+    aw: s.pee || 0, // 表彰状（小便での表彰）
+    sh: 0,
+    an: s.an || 0, // 救急で助けた人
+    cu: s.cu || 0, // 一撃回復
+    sv: s.sv || 0, // 救出した人
+    dd: s.dd || 0, // 意識不明・救えなかった人
+    lost: s.lost || 0, // 全壊した建物
+    ura: s.ura || 0, // 裏金
+    side: typeof AID !== 'undefined' ? AID.side : 'fire'
+  };
+  if (s.mvp) rec.mvp = s.mvp.label; // 本日のMVP現場
+  G.shifts.unshift(rec);
+  G.shifts.length = Math.min(G.shifts.length, TECHO_MAX);
+  store.set('shifts', G.shifts);
+  if (typeof totalsAdd === 'function') totalsAdd(rec);
+}
 function shiftCard() {
   const s = FIRE.shift;
+  recShift119(s); // 勤務日誌に記録する
   wxRestore(); // 勤務の天候・時刻を元に戻す
   fireCard({ shift: s });
 }
@@ -65545,8 +65610,9 @@ function menu119() {
           menu119();
         })
     );
-  $('startBtn').innerHTML = G.started ? '▶ 再開' : ad ? '🚑 勤務を始める' : '🚒 勤務を始める';
+  $('startBtn').innerHTML = G.started ? T_('▶ 再開') : T_('▶ 出動');
   $('off119').hidden = !(G.started && FIRE.duty);
+  $('quitBtn').hidden = !G.started; // 勤務中だけ「記録せずにホームへ」を出す
   $('v119').classList.toggle('v8', !ad);
   resetArm(false);
   const k = curRk();
@@ -65568,8 +65634,9 @@ function fireCard(r) {
   const f1 = v => '×' + v.toFixed(2),
     mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   const sh = r.shift;
+  const rkN = sh ? curRk() : 0; // 結果画面に同居させる通算（現在の階級・累計・次階級まで）
   $('fcardB').innerHTML = sh
-    ? `<div class="fch"><div><div class="fct">勤務終了</div><div class="fcs">${RANKS[curRk()][0]}</div></div><b class="fcp1">${sh.pts >= 0 ? '+' : ''}${sh.pts.toLocaleString()}<small>pt</small></b></div><table><tr><td>消し止めた火災</td><td>${sh.n}件</td></tr>${sh.an ? `<tr><td>救急で助けた人</td><td>${sh.an}人${sh.cu ? `（一撃回復 ${sh.cu}）` : ''}</td></tr>` : ''}${sh.rkS || sh.rkA || sh.rkB || sh.rkC ? `<tr><td>救急の評価</td><td>${['S', 'A', 'B', 'C'].filter(g => sh['rk' + g]).map(g => `${g} ${sh['rk' + g]}件`).join(' ・ ')}</td></tr>` : ''}${sh.ura ? `<tr><td>裏金</td><td>+${manN(sh.ura)}</td></tr>` : ''}<tr><td>救出した人</td><td>${sh.sv}人</td></tr><tr><td>意識不明の人</td><td>${sh.dd}人</td></tr><tr><td>全壊した建物</td><td>${sh.lost}棟</td></tr>${sh.yk || sh.ya ? `<tr><td>組員の鎮圧・逮捕</td><td>${sh.yk || 0}人 ・ ${sh.ya || 0}人</td></tr>` : ''}${sh.pee ? `<tr><td>💛 小便での表彰</td><td>${sh.pee}回</td></tr>` : ''}${sh.mvp ? `<tr class="mvp"><td>📰 本日のMVP現場</td><td>${sh.mvp.label} +${sh.mvp.pts.toLocaleString()}pt</td></tr>` : ''}</table>`
+    ? `<div class="fch"><div><div class="fct">勤務終了</div><div class="fcs">${RANKS[curRk()][0]}</div></div><b class="fcp1">${sh.pts >= 0 ? '+' : ''}${sh.pts.toLocaleString()}<small>pt</small></b></div><table><tr><td>消し止めた火災</td><td>${sh.n}件</td></tr>${sh.an ? `<tr><td>救急で助けた人</td><td>${sh.an}人${sh.cu ? `（一撃回復 ${sh.cu}）` : ''}</td></tr>` : ''}${sh.rkS || sh.rkA || sh.rkB || sh.rkC ? `<tr><td>救急の評価</td><td>${['S', 'A', 'B', 'C'].filter(g => sh['rk' + g]).map(g => `${g} ${sh['rk' + g]}件`).join(' ・ ')}</td></tr>` : ''}${sh.ura ? `<tr><td>裏金</td><td>+${manN(sh.ura)}</td></tr>` : ''}<tr><td>救出した人</td><td>${sh.sv}人</td></tr><tr><td>意識不明の人</td><td>${sh.dd}人</td></tr><tr><td>全壊した建物</td><td>${sh.lost}棟</td></tr>${sh.yk || sh.ya ? `<tr><td>組員の鎮圧・逮捕</td><td>${sh.yk || 0}人 ・ ${sh.ya || 0}人</td></tr>` : ''}${sh.pee ? `<tr><td>💛 小便での表彰</td><td>${sh.pee}回</td></tr>` : ''}${sh.mvp ? `<tr class="mvp"><td>📰 本日のMVP現場</td><td>${sh.mvp.label} +${sh.mvp.pts.toLocaleString()}pt</td></tr>` : ''}<tr><td>累計（通算）</td><td>${G.career.toLocaleString()}pt${rkN < RANKS.length - 1 ? `（${RANKS[rkN + 1][0]}まで あと${(RANKS[rkN + 1][1] - G.career).toLocaleString()}pt）` : '（最高階級）'}</td></tr></table>`
     : r.jail
     ? `<div class="fct bad">逮捕された</div><p class="fcp">闇病院との関係が明るみに出た。${r.jail.from === r.jail.to ? '階級の点数が0に戻った' : r.jail.from + 'から' + r.jail.to + 'に降格'}。裏金 ${manN(r.jail.lost)} を没収。疑惑は30%に下がった。</p><p class="fcp">疑惑は、ふつうの消火と搬送、闇病院での口止めで下げられます。</p>`
     : r.aid
@@ -65835,7 +65902,7 @@ function g119Start() {
       '最初は<b>ポンプ車</b>がおすすめ。乗ったまま、赤いボタンの長押しで放水できる',
       `体力が0になると過労で倒れ、勤務が終わる。<b>🍚スタミナ丼</b>（最大${BAL.anpan.n}杯）で${pctHP(BAL.anpan.heal)}回復`,
       `早く昇進したい時は<b>🚀特殊装備庫</b>へ。階級に関係なくロケットランチャーを${ARMS.n}発もらえる`,
-      '階級・裏金・疑惑は自動で保存される。勤務を終えるのは、一時停止の「🏁 勤務を終える」',
+      '階級・裏金・疑惑は自動で保存される。勤務を終えるのは、一時停止の「🏁 勤務終了」',
       '勤務ごとに<b>通常／🌙夜勤／☔雨天</b>のどれかになる（半分が通常）。夜勤は火災が育ってから通報が入り、雨天は火災が減って交通事故の救急が増える。開始のバナーで知らせる'
     ])
   );
